@@ -32,18 +32,28 @@ colors:
   error-dark: "#F08A7B"
   syntax-keyword-light: "#236B70"
   syntax-string-light: "#9C5233"
+  syntax-property-light: "#16272C"
   syntax-number-light: "#7A5618"
   syntax-comment-light: "#687B80"
   syntax-keyword-dark: "#85CED1"
   syntax-string-dark: "#E2A48E"
+  syntax-property-dark: "#DCE7E8"
   syntax-number-dark: "#E6C98C"
   syntax-comment-dark: "#6F878C"
+  accent-wash-text-light: "#16464A"
+  accent-wash-text-dark: "#A7DFE1"
+  border-subtle-light: "rgba(27, 45, 50, 0.11)"
+  border-subtle-dark: "rgba(236, 243, 243, 0.09)"
+  border-strong-light: "rgba(27, 45, 50, 0.20)"
+  border-strong-dark: "rgba(236, 243, 243, 0.18)"
+  border-control-light: "#75888D"
+  border-control-dark: "#657E83"
 typography:
   display:
     fontFamily: "Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     fontSize: "clamp(2.25rem, 4.6vw, 3.5rem)"
     fontWeight: 700
-    lineHeight: 1.12
+    lineHeight: 1.08
   title:
     fontFamily: "Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     fontSize: "1.125rem"
@@ -54,6 +64,11 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
+  button:
+    fontFamily: "Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1
   label:
     fontFamily: "Fira Code, ui-monospace, SFMono-Regular, Consolas, monospace"
     fontSize: "0.8125rem"
@@ -80,7 +95,7 @@ components:
   button-primary:
     backgroundColor: "{colors.aqua-splash}"
     textColor: "{colors.aqua-ink-light}"
-    typography: "{typography.title}"
+    typography: "{typography.button}"
     rounded: "{rounded.button}"
     padding: "0 20px"
     height: "44px"
@@ -139,7 +154,7 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 ### Neutral
 - **Surfaces:** Canvas (`#FAF7F0` / `#152227`), Sidebar (`#F5F1E7` / `#121E23`), Chrome (`#F1ECE1` / `#101A1E`; Light Status Bar `#EDF6F6` + `#265358` ink), Elevated (`#FFFFFF` / `#1B2B31`).
 - **Ink:** Primary (`#16272C` / `#F5F3EC`; `#12262B` / `#0E1B1F` on `#85CED1`, >8.7:1 AAA), Secondary (`#53666B` / `#99B0B5`), Muted (`#5C6E73` / `#7D969B`, ≥4.7:1).
-- **Borders & States:** Hairline (`rgba(27, 45, 50, 0.11)` / `rgba(236, 243, 243, 0.09)`), Success (`#1F7A5C` / `#5CD1A7`), Warning (`#9A6316` / `#E6C98C`), Error (`#B83B2E` / `#F08A7B`).
+- **Borders & States:** Hairline `--border-subtle` (`rgba(27, 45, 50, 0.11)` / `rgba(236, 243, 243, 0.09)`), Strong `--border-strong` (`rgba(27, 45, 50, 0.20)` / `rgba(236, 243, 243, 0.18)`; card hover, secondary buttons, scrollbars), Control `--border-control` (`#75888D` / `#657E83`; checkbox and text input borders, at least 3:1 against every surface they sit on), Accent-wash ink `--accent-wash-text` (`#16464A` / `#A7DFE1`) for text on Tidal Wash, Success (`#1F7A5C` / `#5CD1A7`), Warning (`#9A6316` / `#E6C98C`), Error (`#B83B2E` / `#F08A7B`).
 
 ### Named Rules
 **The Surface-vs-Ink Accent Rule.** Never place `#85CED1` text on light grounds (1.67:1); pair `#85CED1` fills with `#12262B` ink and use `#236B70` for light-mode accent text.
@@ -152,18 +167,18 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 **Character:** `Figtree` brings warm editorial clarity to prose; `Fira Code` frames the IDE shell and syntax blocks.
 
 ### Hierarchy
-- **Display** (`Figtree` 700, `clamp(2.25rem, 4.6vw, 3.5rem)`, 1.12), **Headline** (650, `clamp(1.35rem, 2vw, 1.75rem)`, 1.24), **Title** (600, `1.125rem`, 1.35), **Body** (400, `1rem`, 1.62, max `62ch`), **IDE & Code** (`Fira Code` 400–600, `0.75rem–0.875rem`, 1.5).
+- **Display** (`Figtree` 700, `clamp(2.25rem, 4.6vw, 3.5rem)`, 1.08), **Headline** (650, `clamp(1.35rem, 2vw, 1.75rem)`, 1.24), **Title** (600, `1.125rem`, 1.35), **Body** (400, `1rem`, 1.62, max `62ch`), **IDE & Code** (`Fira Code` 400–600, `0.75rem–0.875rem`, 1.5).
 
 ### Named Rules
 **The Chrome-vs-Canvas Font Split Rule.** `Fira Code` is restricted to IDE chrome, filenames, syntax blocks, `//` eyebrows, and chips.
 
 ## Layout
 
-Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `38px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects use `repeat(auto-fill, minmax(300px, 1fr))` (`24px` gap). Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar and stacks split views.
+Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects use `repeat(auto-fill, minmax(300px, 1fr))` (`24px` gap). Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar and stacks split views.
 
 ## Elevation & Depth
 
-Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 39, 44, 0.10)` Light / `0 12px 28px -6px rgba(6, 14, 17, 0.45)` Dark) + `translateY(-2px)` on cards.
+Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 39, 44, 0.10)` Light / `0 12px 28px -6px rgba(6, 14, 17, 0.45)` Dark) and a `--border-strong` border on project cards (hover and `:focus-within`), with the front screenshot crossfading to the back one; cards do not move.
 
 ### Named Rules
 **The No-Neon-Glow Rule.** No accent glow shadows; reserve accent outlines for `2px` `:focus-visible` rings.
@@ -176,7 +191,7 @@ Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 3
 
 ### Buttons
 - **Shape:** `8px` radius on Welcome and Project actions, `6px` on form controls; `44px` minimum height (touch target).
-- **Primary:** Aqua Splash fill with `#12262B` ink (Light) / `#0E1B1F` (Dark), `Figtree` 600, `0 20px` padding. Hover shifts to the `--accent-fill-hover` step; no glow.
+- **Primary:** Aqua Splash fill with `#12262B` ink (Light) / `#0E1B1F` (Dark), `Figtree` 600 at `1rem` (`0.9375rem` on the Welcome actions), `0 20px` padding. Hover shifts to the `--accent-fill-hover` step; no glow.
 - **Secondary:** Elevated fill, `1px solid var(--border-strong)`, primary ink; hover uses the `--bg-hover` wash.
 - **Focus:** `2px solid var(--accent-text)` outline at `2px` offset on every interactive element. Disabled and sending states keep the shape and dim to `0.8`.
 
@@ -185,10 +200,10 @@ Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 3
 
 ### Cards / Containers
 - **Corner Style:** `8px` for About Me, success and code-preview cards; `12px` for project cards.
-- **Background:** `--bg-elevated` on `--bg-canvas`, divided by `1px solid var(--border-subtle)`. No resting drop shadow; the hover lift is the only shadow.
+- **Background:** `--bg-elevated` on `--bg-canvas`, divided by `1px solid var(--border-subtle)`. No resting drop shadow; the hover shadow is the only one.
 
 ### Inputs / Fields
-- **Style:** `--bg-elevated` fill, `1px solid var(--border-strong)`, `6px` radius, `Figtree` `1rem` text, `44px` minimum height; labels are `Fira Code` code-style names (`_name`, `_email`, `_message`).
+- **Style:** `--bg-elevated` fill, `1px solid var(--border-control)`, `6px` radius, `Figtree` `1rem` text, `44px` minimum height; labels are `Fira Code` code-style names (`_name`, `_email`, `_message`).
 - **Focus:** `2px` `--accent-text` outline with an `--accent-text` border.
 - **Error / Disabled:** `aria-invalid="true"` swaps the border to `--status-error` and shows the message below the field. A failed send shows a `role="alert"` banner with a `--status-error` border; a slow send shows a `role="status"` banner with a `--status-warning` border. Typed values are never cleared on failure.
 
@@ -196,7 +211,7 @@ Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 3
 - **Style:** `Fira Code` chrome. Activity Bar buttons are `--text-muted` when idle and `--text-primary` when active, with a `2.5px` Aqua Splash marker. Tabs use the same marker; sidebar rows are `32px`-`36px` tall with `6px` radius and a `--bg-hover` wash. Below `768px` the Sidebar becomes an overlay drawer.
 
 ### Live Code Preview
-The Contact view mirrors the typed form values as a JavaScript snippet. Highlight classes map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property`, so the block follows both themes without a bundled highlight.js stylesheet.
+The Contact view mirrors the typed form values as a JavaScript snippet. Highlight classes map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property` (`#16272C` / `#DCE7E8`), so the block follows both themes without a bundled highlight.js stylesheet.
 
 ## Do's and Don'ts
 

@@ -239,7 +239,7 @@
       "refersTo": "input-field",
       "description": "Contact form input with a code-style mono label.",
       "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-name\">_name</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" value=\"Recruiter\"></div>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:6px}.ds-label{font:0.8125rem var(--font-mono);color:var(--text-primary)}.ds-input{min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg-elevated);color:var(--text-primary);font:1rem var(--font-sans)}.ds-input:hover{border-color:var(--text-muted)}.ds-input:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-color:var(--accent-text)}"
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px}.ds-label{font:0.8125rem var(--font-mono);color:var(--text-primary)}.ds-input{min-height:44px;padding:10px 12px;border:1px solid var(--border-control);border-radius:6px;background:var(--bg-elevated);color:var(--text-primary);font:1rem var(--font-sans)}.ds-input:hover{border-color:var(--text-muted)}.ds-input:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-color:var(--accent-text)}"
     },
     {
       "name": "Tech Chip",
