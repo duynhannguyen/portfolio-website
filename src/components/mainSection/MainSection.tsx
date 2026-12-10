@@ -5,6 +5,7 @@ import "./MainSection.css";
 import FolderStructure from "../folderStructure/FolderStructure";
 import {
   ChildrenType,
+  ProjectCounts,
   TabFileKey,
   WORKSPACE_FILES,
   fileList,
@@ -24,6 +25,7 @@ import { isNarrowViewport } from "./viewport";
 
 export type MainSectionProps = {
   onActiveFileChange?: (fileKey: TabFileKey) => void;
+  onVisibleProjectsChange?: (counts: ProjectCounts) => void;
 };
 
 /** Activity Bar views that open their own file when selected. */
@@ -59,7 +61,10 @@ const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
   }
 };
 
-const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
+const MainSection = ({
+  onActiveFileChange,
+  onVisibleProjectsChange,
+}: MainSectionProps) => {
   const [folderTitle, setFolderTitle] = useState("");
   const [tabs, setTabs] = useState<ChildrenType[]>([]);
   const [fillterOptions, setFillterOptions] = useState<string[]>([]);
@@ -79,6 +84,14 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
   useEffect(() => {
     onActiveFileChange?.(activeFileKey);
   }, [activeFileKey, onActiveFileChange]);
+
+  const visibleProjectCount = myProjects.length;
+  useEffect(() => {
+    onVisibleProjectsChange?.({
+      shown: visibleProjectCount,
+      total: projectList.length,
+    });
+  }, [visibleProjectCount, onVisibleProjectsChange]);
 
   /** Keeps an open sidebar on the section that owns the newly active file. */
   const syncSidebarTo = (fileKey: TabFileKey) => {

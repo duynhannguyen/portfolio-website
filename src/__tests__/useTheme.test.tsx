@@ -52,4 +52,20 @@ describe("useTheme + IDE Titlebar & Status Bar", () => {
     expect(screen.getByText("MD")).toBeInTheDocument();
     expect(screen.getByText(/open to frontend roles/i)).toBeInTheDocument();
   });
+
+  it("shows the project count only on projects.tsx and only when counts are given", () => {
+    const counts = { shown: 3, total: 10 };
+    const { rerender } = render(
+      <Footer activeFileKey="projects" theme="light" onToggleTheme={() => {}} projectCounts={counts} />
+    );
+    expect(screen.getByText("3 / 10 projects")).toBeInTheDocument();
+
+    rerender(
+      <Footer activeFileKey="about-me" theme="light" onToggleTheme={() => {}} projectCounts={counts} />
+    );
+    expect(screen.queryByText(/projects$/)).not.toBeInTheDocument();
+
+    rerender(<Footer activeFileKey="projects" theme="light" onToggleTheme={() => {}} />);
+    expect(screen.queryByText(/projects$/)).not.toBeInTheDocument();
+  });
 });

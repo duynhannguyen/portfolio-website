@@ -118,6 +118,8 @@ export const WORKSPACE_FILES: Record<TabFileKey, WorkspaceFileMeta> = {
   },
 };
 
+export type ProjectCounts = { shown: number; total: number };
+
 export const IDE_CHROME_COPY = {
   workspaceTitle: "nguyen-duy-nhan — cousins-ide",
   statusAvailability: "Open to Frontend Roles",
@@ -130,6 +132,8 @@ export const IDE_CHROME_COPY = {
   closeSidebarLabel: "Close sidebar",
   openFilesLabel: "Open files",
   closeTabLabel: (title: string) => `Close ${title}`,
+  projectCountLabel: (shown: number, total: number) =>
+    `${shown} / ${total} projects`,
   themeLabels: {
     light: "Morning",
     dark: "Midnight",

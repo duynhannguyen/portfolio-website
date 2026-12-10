@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import App from "../App";
 import MainSection from "../components/mainSection/MainSection";
 import { closeTab, openOrFocusTab } from "../components/mainSection/workspaceTabs";
 import { fileList, type ChildrenType } from "../constants/constants";
@@ -52,6 +53,49 @@ describe("Workspace IDE navigation & immutable tab lifecycle", () => {
     await user.click(screen.getByRole("button", { name: /close about-me\.md/i }));
     expect(onActiveFileChange).toHaveBeenLastCalledWith("contact");
     expect(screen.getAllByRole("tab")).toHaveLength(2);
+  });
+});
+
+describe("visible project counts", () => {
+  it("reports shown and total projects, and follows the stack filter", async () => {
+    const onVisibleProjectsChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onVisibleProjectsChange={onVisibleProjectsChange} />);
+
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    expect(onVisibleProjectsChange).toHaveBeenLastCalledWith({ shown: 10, total: 10 });
+
+    await user.click(screen.getByLabelText("MongoDB"));
+    const { shown, total } = onVisibleProjectsChange.mock.lastCall![0];
+    expect(total).toBe(10);
+    expect(shown).toBeGreaterThan(0);
+    expect(shown).toBeLessThan(10);
+
+    await user.click(screen.getByLabelText("MongoDB"));
+    expect(onVisibleProjectsChange).toHaveBeenLastCalledWith({ shown: 10, total: 10 });
+  });
+});
+
+describe("status bar project count in App", () => {
+  it("shows the count on projects.tsx, follows the filter, and hides on other tabs", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const footer = () => within(screen.getByRole("contentinfo"));
+
+    expect(footer().queryByText(/ projects$/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    expect(footer().getByText("10 / 10 projects")).toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("MongoDB"));
+    const label = footer().getByText(/^\d+ \/ 10 projects$/);
+    expect(label).not.toHaveTextContent("10 / 10");
+
+    await user.click(screen.getByRole("button", { name: /contact/i }));
+    expect(footer().queryByText(/ projects$/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "projects.tsx" }));
+    expect(footer().getByText(/^\d+ \/ 10 projects$/)).toBeInTheDocument();
   });
 });
 

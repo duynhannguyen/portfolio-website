@@ -1,15 +1,21 @@
 import { FiGitBranch, FiMoon, FiSun } from "react-icons/fi";
 import { IDE_CHROME_COPY, WORKSPACE_FILES } from "../../constants/constants";
-import type { TabFileKey, ThemeMode } from "../../constants/constants";
+import type { ProjectCounts, TabFileKey, ThemeMode } from "../../constants/constants";
 import "./Footer.css";
 
 type FooterProps = {
   activeFileKey: TabFileKey;
   theme: ThemeMode;
   onToggleTheme: () => void;
+  projectCounts?: ProjectCounts;
 };
 
-const Footer = ({ activeFileKey, theme, onToggleTheme }: FooterProps) => {
+const Footer = ({
+  activeFileKey,
+  theme,
+  onToggleTheme,
+  projectCounts,
+}: FooterProps) => {
   const isDark = theme === "dark";
   const activeFile = WORKSPACE_FILES[activeFileKey];
   const ThemeIcon = isDark ? FiMoon : FiSun;
@@ -25,6 +31,14 @@ const Footer = ({ activeFileKey, theme, onToggleTheme }: FooterProps) => {
           <FiGitBranch className="footer-icon" aria-hidden="true" />
           {IDE_CHROME_COPY.gitBranch}
         </span>
+        {activeFileKey === "projects" && projectCounts && (
+          <span className="footer-item">
+            {IDE_CHROME_COPY.projectCountLabel(
+              projectCounts.shown,
+              projectCounts.total
+            )}
+          </span>
+        )}
       </div>
       <div className="footer-cluster">
         <span className="footer-item footer-file" title={activeFile.filename}>

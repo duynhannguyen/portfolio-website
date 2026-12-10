@@ -5,6 +5,7 @@ import AboutMe from "../components/aboutMe/AboutMe";
 
 import type {
   AboutMeSection as PortfolioAboutMeSection,
+  ProjectCounts as PortfolioProjectCounts,
   TabFileKey as PortfolioTabFileKey,
   TabLanguage as PortfolioTabLanguage,
   ThemeMode as PortfolioThemeMode,
@@ -38,6 +39,7 @@ export {
 
 export type ContactFormStatus = PortfolioContactFormStatus;
 export type AboutMeSection = PortfolioAboutMeSection;
+export type ProjectCounts = PortfolioProjectCounts;
 export type TabFileKey = PortfolioTabFileKey;
 export type TabLanguage = PortfolioTabLanguage;
 export type ThemeMode = PortfolioThemeMode;
