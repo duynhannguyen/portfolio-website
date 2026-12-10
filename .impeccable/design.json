@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T14:09:43Z",
+  "title": "Design System: Nguyen Duy Nhan — Cousins Coastal IDE Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "aqua-splash": {
+        "role": "primary",
+        "displayName": "Aqua Splash",
+        "canonical": "#85CED1",
+        "tonalRamp": [
+          "#2F4849",
+          "#426768",
+          "#568688",
+          "#6AA5A7",
+          "#85CED1",
+          "#9DD8DA",
+          "#B6E2E3",
+          "#CEEBED"
+        ]
+      },
+      "lagoon-text-light": {
+        "role": "primary",
+        "displayName": "Deep Lagoon Teal (Light accent text)",
+        "canonical": "#236B70",
+        "tonalRamp": [
+          "#0C2527",
+          "#123638",
+          "#174649",
+          "#1C565A",
+          "#236B70",
+          "#4F898D",
+          "#7BA6A9",
+          "#A7C4C6"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Sunlit Sand Canvas",
+        "canonical": "#FAF7F0",
+        "tonalRamp": [
+          "#585654",
+          "#7D7C78",
+          "#A2A19C",
+          "#C8C6C0",
+          "#FAF7F0",
+          "#FBF9F3",
+          "#FCFAF6",
+          "#FDFCF9"
+        ]
+      },
+      "chrome-light": {
+        "role": "neutral",
+        "displayName": "Driftwood Chrome",
+        "canonical": "#F1ECE1",
+        "tonalRamp": [
+          "#54534F",
+          "#787670",
+          "#9D9992",
+          "#C1BDB4",
+          "#F1ECE1",
+          "#F4F0E7",
+          "#F7F4ED",
+          "#F9F7F3"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Deep Tide Ink",
+        "canonical": "#16272C",
+        "tonalRamp": [
+          "#080E0F",
+          "#0B1416",
+          "#0E191D",
+          "#121F23",
+          "#16272C",
+          "#455256",
+          "#737D80",
+          "#A2A9AB"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Midnight Swim Canvas",
+        "canonical": "#152227",
+        "tonalRamp": [
+          "#070C0E",
+          "#0A1114",
+          "#0E1619",
+          "#111B1F",
+          "#152227",
+          "#444E52",
+          "#737A7D",
+          "#A1A7A9"
+        ]
+      },
+      "elevated-dark": {
+        "role": "neutral",
+        "displayName": "Moonlit Panel",
+        "canonical": "#1B2B31",
+        "tonalRamp": [
+          "#090F11",
+          "#0E1618",
+          "#121C20",
+          "#162227",
+          "#1B2B31",
+          "#49555A",
+          "#768083",
+          "#A4AAAD"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Foam Ink",
+        "canonical": "#F5F3EC",
+        "tonalRamp": [
+          "#565553",
+          "#7A7A76",
+          "#9F9E99",
+          "#C4C2BD",
+          "#F5F3EC",
+          "#F7F5F0",
+          "#F9F8F4",
+          "#FBFAF7"
+        ]
+      },
+      "error-light": {
+        "role": "status",
+        "displayName": "Coral Error",
+        "canonical": "#B83B2E",
+        "tonalRamp": [
+          "#401510",
+          "#5C1E17",
+          "#78261E",
+          "#932F25",
+          "#B83B2E",
+          "#C66258",
+          "#D48982",
+          "#E3B1AB"
+        ]
+      },
+      "success-light": {
+        "role": "status",
+        "displayName": "Seagrass Success",
+        "canonical": "#1F7A5C",
+        "tonalRamp": [
+          "#0B2B20",
+          "#103D2E",
+          "#144F3C",
+          "#19624A",
+          "#1F7A5C",
+          "#4C957D",
+          "#79AF9D",
+          "#A5CABE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Welcome and page headings in Figtree 700."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and form input text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "IDE chrome, filenames, code-style form labels."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Syntax blocks and live previews."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover-light",
+        "value": "0 10px 24px -6px rgba(22, 39, 44, 0.10)",
+        "purpose": "Hover lift on project cards (Light)."
+      },
+      {
+        "name": "card-hover-dark",
+        "value": "0 12px 28px -6px rgba(6, 14, 17, 0.45)",
+        "purpose": "Hover lift on project cards (Dark)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade-in",
+        "value": "0.25s ease-out",
+        "purpose": "View and form enter; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "state-transition",
+        "value": "0.15s ease",
+        "purpose": "Border and background colour changes on controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "contact-stack",
+        "value": "860px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aqua Splash call to action (View Projects, Send message).",
+      "html": "<button class=\"ds-btn-primary\">Send message</button>",
+      "css": ".ds-btn-primary{background:var(--accent-fill);color:var(--accent-on-fill);min-height:44px;padding:0 20px;border:0;border-radius:8px;font:600 1rem var(--font-sans);cursor:pointer}.ds-btn-primary:hover{background:var(--accent-fill-hover)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Elevated button with a strong hairline (About Me, Send another message).",
+      "html": "<button class=\"ds-btn-secondary\">About Me</button>",
+      "css": ".ds-btn-secondary{background:var(--bg-elevated);color:var(--text-primary);min-height:44px;padding:0 20px;border:1px solid var(--border-strong);border-radius:8px;font:600 1rem var(--font-sans);cursor:pointer}.ds-btn-secondary:hover{background:var(--bg-hover)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact form input with a code-style mono label.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-name\">_name</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" value=\"Recruiter\"></div>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px}.ds-label{font:0.8125rem var(--font-mono);color:var(--text-primary)}.ds-input{min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg-elevated);color:var(--text-primary);font:1rem var(--font-sans)}.ds-input:hover{border-color:var(--text-muted)}.ds-input:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-color:var(--accent-text)}"
+    },
+    {
+      "name": "Tech Chip",
+      "kind": "chip",
+      "refersTo": "card",
+      "description": "Project tag; first chip uses the accent wash, others the neutral tag fill.",
+      "html": "<span class=\"ds-chip ds-chip-accent\">React</span> <span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--tag-neutral-bg);color:var(--text-secondary);font:11px var(--font-mono)}.ds-chip-accent{background:var(--accent-wash);color:var(--accent-wash-text)}"
+    },
+    {
+      "name": "Elevated Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hairline-bordered card with no resting shadow (About Me, success).",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Frontend Development</h3><p class=\"ds-card-body\">Clean, responsive interfaces with React and TypeScript.</p></div>",
+      "css": ".ds-card{padding:20px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:8px}.ds-card-title{font:600 1.0625rem var(--font-sans);color:var(--text-primary)}.ds-card-body{margin-top:8px;color:var(--text-secondary);font:400 1rem var(--font-sans)}"
+    },
+    {
+      "name": "Live Code Preview",
+      "kind": "custom",
+      "refersTo": "code-preview",
+      "description": "Contact payload preview coloured by --syntax-* tokens in both themes.",
+      "html": "<pre class=\"ds-code\"><span class=\"ds-kw\">const</span> message = {\n  name: <span class=\"ds-str\">\"Recruiter\"</span>,\n  date: <span class=\"ds-str\">\"Thu, Dec 10\"</span>,\n};</pre>",
+      "css": ".ds-code{margin:0;padding:20px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:8px;color:var(--syntax-property);font:0.8125rem/1.7 var(--font-mono);white-space:pre-wrap}.ds-kw{color:var(--syntax-keyword)}.ds-str{color:var(--syntax-string)}"
+    },
+    {
+      "name": "Status Banner",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Inline form feedback: error uses role=alert, slow send uses role=status.",
+      "html": "<p class=\"ds-banner\" role=\"alert\">Unable to send your message right now. Your text is still here, so please try again in a moment.</p>",
+      "css": ".ds-banner{padding:12px 14px;border:1px solid var(--status-error);border-radius:6px;background:var(--bg-elevated);color:var(--text-primary);font:0.9375rem/1.5 var(--font-sans)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Coastal Workspace",
+    "overview": "Reimagines the single-viewport IDE portfolio as a sun-washed coastal studio inspired by Cousins Beach (*The Summer I Turned Pretty*), anchored on **PANTONE 14-4812 TCX Aqua Splash (`#85CED1`)**. Three-tier tonal planes and 1px hairlines occupy 90–95% of every screen across two themes: **Cousins Beach Morning** (Light, default) and **Midnight Swim at Cousins** (Dark, toggled on the Status Bar and saved in `localStorage`).\n\nRejections: no violet/purple/lavender, no neon glow shadows, no 2px saturated borders, and no wall-to-wall monospace prose.",
+    "keyCharacteristics": [
+      "Dual themes (`:root` Light + `[data-theme=\"dark\"]` Dark) via CSS custom properties",
+      "Single accent (**Aqua Splash `#85CED1`**) for primary CTAs, `2.5px` active bars, and status dots",
+      "`Figtree` for headings and prose; `Fira Code` strictly for IDE chrome, filenames, code, and chips"
+    ],
+    "rules": [
+      {
+        "name": "The Surface-vs-Ink Accent Rule",
+        "body": "Never place `#85CED1` text on light grounds (1.67:1); pair `#85CED1` fills with `#12262B` ink and use `#236B70` for light-mode accent text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Chrome-vs-Canvas Font Split Rule",
+        "body": "`Fira Code` is restricted to IDE chrome, filenames, syntax blocks, `//` eyebrows, and chips.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Neon-Glow Rule",
+        "body": "No accent glow shadows; reserve accent outlines for `2px` `:focus-visible` rings.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pair `#85CED1` fills with `#12262B` / `#0E1B1F` ink and sync Ant Design `Tree` + syntax blocks to CSS variables."
+    ],
+    "donts": [
+      "Don't place `#85CED1` text on light surfaces or retain legacy purple/neon tokens and `width` / `scale(0)` animations."
+    ]
+  }
+}

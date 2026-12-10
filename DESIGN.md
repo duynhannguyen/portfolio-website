@@ -1,7 +1,115 @@
-<!-- SEED: established with the user before implementation; re-run $impeccable document once there's code to capture the actual tokens and components. -->
 ---
 name: Nguyen Duy Nhan — Cousins Coastal IDE Portfolio
 description: Sunlit coastal calm meets precision multi-tab code workspace, anchored on PANTONE 14-4812 Aqua Splash.
+colors:
+  aqua-splash: "#85CED1"
+  aqua-splash-hover-light: "#6EC0C4"
+  aqua-splash-hover-dark: "#9AD8DB"
+  aqua-ink-light: "#12262B"
+  aqua-ink-dark: "#0E1B1F"
+  lagoon-text-light: "#236B70"
+  lagoon-text-dark: "#85CED1"
+  canvas-light: "#FAF7F0"
+  sidebar-light: "#F5F1E7"
+  chrome-light: "#F1ECE1"
+  statusbar-light: "#EDF6F6"
+  elevated-light: "#FFFFFF"
+  ink-light: "#16272C"
+  ink-secondary-light: "#53666B"
+  ink-muted-light: "#5C6E73"
+  canvas-dark: "#152227"
+  sidebar-dark: "#121E23"
+  chrome-dark: "#101A1E"
+  elevated-dark: "#1B2B31"
+  ink-dark: "#F5F3EC"
+  ink-secondary-dark: "#99B0B5"
+  ink-muted-dark: "#7D969B"
+  success-light: "#1F7A5C"
+  success-dark: "#5CD1A7"
+  warning-light: "#9A6316"
+  warning-dark: "#E6C98C"
+  error-light: "#B83B2E"
+  error-dark: "#F08A7B"
+  syntax-keyword-light: "#236B70"
+  syntax-string-light: "#9C5233"
+  syntax-number-light: "#7A5618"
+  syntax-comment-light: "#687B80"
+  syntax-keyword-dark: "#85CED1"
+  syntax-string-dark: "#E2A48E"
+  syntax-number-dark: "#E6C98C"
+  syntax-comment-dark: "#6F878C"
+typography:
+  display:
+    fontFamily: "Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "clamp(2.25rem, 4.6vw, 3.5rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+  title:
+    fontFamily: "Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.35
+  body:
+    fontFamily: "Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Fira Code, ui-monospace, SFMono-Regular, Consolas, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  code:
+    fontFamily: "Fira Code, ui-monospace, SFMono-Regular, Consolas, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.7
+rounded:
+  chip: "4px"
+  control: "6px"
+  button: "8px"
+  card: "8px"
+  card-project: "12px"
+spacing:
+  xs: "8px"
+  sm: "12px"
+  md: "20px"
+  lg: "32px"
+  xl: "40px"
+components:
+  button-primary:
+    backgroundColor: "{colors.aqua-splash}"
+    textColor: "{colors.aqua-ink-light}"
+    typography: "{typography.title}"
+    rounded: "{rounded.button}"
+    padding: "0 20px"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.aqua-splash-hover-light}"
+  button-secondary:
+    backgroundColor: "{colors.elevated-light}"
+    textColor: "{colors.ink-light}"
+    rounded: "{rounded.button}"
+    padding: "0 20px"
+    height: "44px"
+  input-field:
+    backgroundColor: "{colors.elevated-light}"
+    textColor: "{colors.ink-light}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
+    height: "44px"
+  card:
+    backgroundColor: "{colors.elevated-light}"
+    textColor: "{colors.ink-secondary-light}"
+    rounded: "{rounded.card}"
+    padding: "20px"
+  code-preview:
+    backgroundColor: "{colors.elevated-light}"
+    textColor: "{colors.ink-light}"
+    typography: "{typography.code}"
+    rounded: "{rounded.card}"
+    padding: "20px"
 ---
 
 # Design System: Nguyen Duy Nhan — Cousins Coastal IDE Portfolio
@@ -44,7 +152,7 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 **Character:** `Figtree` brings warm editorial clarity to prose; `Fira Code` frames the IDE shell and syntax blocks.
 
 ### Hierarchy
-- **Display** (`Figtree` 700, `clamp(2.25rem, 3.6vw, 3.25rem)`, 1.12), **Headline** (650, `clamp(1.35rem, 2vw, 1.75rem)`, 1.24), **Title** (600, `1.125rem`, 1.35), **Body** (400, `1rem`, 1.62, max `62ch`), **IDE & Code** (`Fira Code` 400–600, `0.75rem–0.875rem`, 1.5).
+- **Display** (`Figtree` 700, `clamp(2.25rem, 4.6vw, 3.5rem)`, 1.12), **Headline** (650, `clamp(1.35rem, 2vw, 1.75rem)`, 1.24), **Title** (600, `1.125rem`, 1.35), **Body** (400, `1rem`, 1.62, max `62ch`), **IDE & Code** (`Fira Code` 400–600, `0.75rem–0.875rem`, 1.5).
 
 ### Named Rules
 **The Chrome-vs-Canvas Font Split Rule.** `Fira Code` is restricted to IDE chrome, filenames, syntax blocks, `//` eyebrows, and chips.
@@ -63,6 +171,32 @@ Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 3
 ## Shapes
 
 `0px` flush IDE panes; `6px–8px` controls and chips; `10px–12px` cards (`16:10` `object-fit: cover`); `2.5px` `#85CED1` active bars.
+
+## Components
+
+### Buttons
+- **Shape:** `8px` radius on Welcome and Project actions, `6px` on form controls; `44px` minimum height (touch target).
+- **Primary:** Aqua Splash fill with `#12262B` ink (Light) / `#0E1B1F` (Dark), `Figtree` 600, `0 20px` padding. Hover shifts to the `--accent-fill-hover` step; no glow.
+- **Secondary:** Elevated fill, `1px solid var(--border-strong)`, primary ink; hover uses the `--bg-hover` wash.
+- **Focus:** `2px solid var(--accent-text)` outline at `2px` offset on every interactive element. Disabled and sending states keep the shape and dim to `0.8`.
+
+### Chips
+- **Style:** `Fira Code` `11px`, `4px` radius; the first tag uses Tidal Wash with `--accent-wash-text`, the rest `--tag-neutral-bg`.
+
+### Cards / Containers
+- **Corner Style:** `8px` for About Me, success and code-preview cards; `12px` for project cards.
+- **Background:** `--bg-elevated` on `--bg-canvas`, divided by `1px solid var(--border-subtle)`. No resting drop shadow; the hover lift is the only shadow.
+
+### Inputs / Fields
+- **Style:** `--bg-elevated` fill, `1px solid var(--border-strong)`, `6px` radius, `Figtree` `1rem` text, `44px` minimum height; labels are `Fira Code` code-style names (`_name`, `_email`, `_message`).
+- **Focus:** `2px` `--accent-text` outline with an `--accent-text` border.
+- **Error / Disabled:** `aria-invalid="true"` swaps the border to `--status-error` and shows the message below the field. A failed send shows a `role="alert"` banner with a `--status-error` border; a slow send shows a `role="status"` banner with a `--status-warning` border. Typed values are never cleared on failure.
+
+### Navigation
+- **Style:** `Fira Code` chrome. Activity Bar buttons are `--text-muted` when idle and `--text-primary` when active, with a `2.5px` Aqua Splash marker. Tabs use the same marker; sidebar rows are `32px`-`36px` tall with `6px` radius and a `--bg-hover` wash. Below `768px` the Sidebar becomes an overlay drawer.
+
+### Live Code Preview
+The Contact view mirrors the typed form values as a JavaScript snippet. Highlight classes map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property`, so the block follows both themes without a bundled highlight.js stylesheet.
 
 ## Do's and Don'ts
 
