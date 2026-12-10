@@ -10,6 +10,8 @@ type ContentSectionProps = {
   onSelectTab: (key: Key) => void;
   onCloseTab: (key: Key) => void;
   myProjects: typeof projectList;
+  activeFilters: string[];
+  onClearFilters: () => void;
 };
 
 const ContentSection = ({
@@ -17,6 +19,8 @@ const ContentSection = ({
   onSelectTab,
   onCloseTab,
   myProjects,
+  activeFilters,
+  onClearFilters,
 }: ContentSectionProps) => {
   const activeTab = tabs.find((tab) => tab.isActive);
 
@@ -34,7 +38,11 @@ const ContentSection = ({
         aria-labelledby={activeTab ? getTabId(activeTab.key) : undefined}
       >
         {activeTab?.key === "projects" ? (
-          <Project myProjects={myProjects} />
+          <Project
+            myProjects={myProjects}
+            activeFilters={activeFilters}
+            onClearFilters={onClearFilters}
+          />
         ) : (
           activeTab?.component
         )}

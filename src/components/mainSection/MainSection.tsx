@@ -127,6 +127,8 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
     );
   };
 
+  const clearFilters = () => setFillterOptions([]);
+
   return (
     <div className="main-section-wrap">
       <NavigateSection
@@ -142,6 +144,7 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
           onClose={() => setFolderTitle("")}
           getFillter={toggleFillter}
           fillterOptions={fillterOptions}
+          onClearFilters={clearFilters}
         />
       )}
 
@@ -154,6 +157,8 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
           <ContentSection
             tabs={tabs}
             myProjects={myProjects}
+            activeFilters={fillterOptions}
+            onClearFilters={clearFilters}
             onSelectTab={selectTab}
             onCloseTab={closeTabByKey}
           />

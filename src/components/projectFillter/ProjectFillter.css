@@ -1,81 +1,141 @@
-@charset "UTF-8";
-@media (max-width: 640px) {
-  .fillter-option-wrap {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(4, 35px);
-    width: calc(100% - 40px);
-    min-width: calc(100% - 40px);
-  }
+.fillter-option-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Fixed height so the list does not jump when the Clear button appears. */
+.fillter-toolbar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding-left: 8px;
+}
+
+.fillter-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fillter-clear:hover {
+  background-color: var(--bg-hover);
+}
+
+.fillter-clear:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.fillter-count {
+  min-width: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background-color: var(--accent-fill);
+  color: var(--accent-on-fill);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
 }
 
 .fillter-option {
   display: flex;
   align-items: center;
-  font-size: 1.7rem;
-  transition: all 0.2s;
-  margin-bottom: 1.5rem;
-  padding: 0.5rem;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fillter-option {
+    transition: background-color 0.15s ease;
+  }
+}
+
 .fillter-option:hover {
-  background-color: rgba(0, 51, 124, 0.5);
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
 }
-.fillter-option input[type=checkbox] {
+
+.fillter-checkbox {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.fillter-checkbox input {
   appearance: none;
   -webkit-appearance: none;
-  -moz-appearance: none;
-  transition: all 0.2s;
-}
-.fillter-option input[type=checkbox]:checked + .checkbox-label::before {
-  background-color: #03c988;
-  content: "✓";
-  color: #fff;
-  font-size: 1.6rem;
-  line-height: 2rem;
-  text-align: center;
-}
-.fillter-option .checkbox-label {
-  position: relative;
-  padding-left: 4rem;
-  cursor: pointer;
-}
-.fillter-option .checkbox-label::before {
-  content: "";
   position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  width: 2rem;
-  height: 2rem;
-  border: 0.2rem solid #00337c;
-  border-radius: 0.4rem;
-}
-.fillter-option-text {
-  font-weight: 500;
-  text-align: center;
+  inset: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background-color: var(--bg-elevated);
   cursor: pointer;
-  display: flex;
-  align-items: center;
 }
-.fillter-option-text .frameWork-icon {
-  vertical-align: middle;
-  margin-right: 0.2rem;
-  height: 2rem;
-  width: 2rem;
-  transition: all 0.2s;
+
+.fillter-checkbox input:checked {
+  border-color: var(--accent-fill);
+  background-color: var(--accent-fill);
+}
+
+.fillter-checkbox input:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.fillter-check {
+  position: absolute;
+  inset: 2px;
+  width: 12px;
+  height: 12px;
+  color: var(--accent-on-fill);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fillter-checkbox input:checked + .fillter-check {
+  opacity: 1;
+}
+
+.frameWork-icon {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
   overflow: hidden;
 }
-.fillter-option-text .frameWork-text {
-  font-size: 2rem;
-  transition: all 0.2s;
+
+.frameWork-icon svg {
+  width: 100%;
+  height: 100%;
 }
-@media (max-width: 1280px) {
-  .fillter-option-text .frameWork-text {
-    font-size: 1.8rem;
-  }
+
+.frameWork-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-@media (max-width: 1024px) {
-  .fillter-option-text .frameWork-text {
-    font-size: 1.5rem;
-  }
-}/*# sourceMappingURL=ProjectFillter.css.map */

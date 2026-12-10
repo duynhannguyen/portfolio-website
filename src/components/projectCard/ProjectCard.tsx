@@ -1,81 +1,70 @@
-import { useEffect, useState } from "react";
-import { projectList } from "../../constants/constants";
+import { PROJECTS_COPY, projectList } from "../../constants/constants";
 import "./ProjectCard.css";
-import { FaCode, FaLaptop } from "react-icons/fa6";
-import ProjectCardSkeleton from "./ProjectCardSkeleton";
+import { FiArrowUpRight } from "react-icons/fi";
 
 type ProjectCardProps = (typeof projectList)[0];
+
+/** Legacy data prefixes names with "_" (repo-style); drop it for display. */
+const toDisplayName = (projectName: string) => projectName.replace(/^_/, "");
 
 const ProjectCard = ({
   projectName,
   projectImg,
   projectDescr,
   projectLink,
+  projectTag,
 }: ProjectCardProps) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  useEffect(() => {
-    setIsLoaded(false);
-    window.addEventListener("load", () => {
-      setIsLoaded(true);
-    });
+  const title = toDisplayName(projectName);
 
-    return () => {
-      window.removeEventListener("load", () => {
-        setIsLoaded(false);
-      });
-    };
-  }, []);
   return (
-    <>
-      {!isLoaded ? (
-        <div className="project-card-wrap">
-          <div className="project-name-section">
-            <span className="mark"> // Project: </span>
-            <span className="project-title"> {projectName} </span>
-          </div>
-          <div className="card-info">
-            <div className="card-image-section">
-              <img
-                className="card-image"
-                src={projectImg.front}
-                alt="project card"
-                loading="lazy"
-              />
-              <img
-                className="card-image"
-                src={projectImg.back}
-                alt="project card"
-                loading="lazy"
-              />
-            </div>
-            <div className="card-description-section">
-              <p className="card-description">{projectDescr}</p>
-              <div className="card-button">
-                <a
-                  className="source-code-btn"
-                  href={projectLink.gitHub}
-                  target="_blank"
-                >
-                  <FaCode className="source-code-icon" />
-                  <span>Source</span>
-                </a>
-                <a
-                  className="live-btn"
-                  href={projectLink.live}
-                  target="_blank"
-                >
-                  <FaLaptop className="live-icon" />
-
-                  <span>Live </span>
-                </a>
-              </div>
-            </div>
-          </div>
+    <article className="project-card">
+      <div className="project-card__media">
+        <img
+          className="project-card__image project-card__image--front"
+          src={projectImg.front}
+          alt={`${title} screenshot`}
+          loading="lazy"
+        />
+        <img
+          className="project-card__image project-card__image--back"
+          src={projectImg.back}
+          alt=""
+          loading="lazy"
+        />
+      </div>
+      <div className="project-card__body">
+        <h3 className="project-card__title">{title}</h3>
+        <p className="project-card__description">{projectDescr}</p>
+        <ul className="project-card__tags" aria-label={`${title} tech stack`}>
+          {projectTag.map((tag) => (
+            <li key={tag} className="project-card__tag">
+              {tag}
+            </li>
+          ))}
+        </ul>
+        <div className="project-card__actions">
+          <a
+            className="project-card__btn project-card__btn--live"
+            href={projectLink.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${PROJECTS_COPY.liveDemoLabel}: ${title}`}
+          >
+            <span>{PROJECTS_COPY.liveDemoLabel}</span>
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+          <a
+            className="project-card__btn project-card__btn--source"
+            href={projectLink.gitHub}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${PROJECTS_COPY.sourceLabel} code: ${title}`}
+          >
+            {PROJECTS_COPY.sourceLabel}
+          </a>
         </div>
-      ) : (
-        <ProjectCardSkeleton />
-      )}
-    </>
+      </div>
+    </article>
   );
 };
 

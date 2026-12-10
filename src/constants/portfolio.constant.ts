@@ -73,6 +73,15 @@ export const IDE_CHROME_COPY = {
   },
 } as const;
 
+export const PROJECTS_COPY = {
+  liveDemoLabel: "Live Demo",
+  sourceLabel: "Source",
+  filterClearLabel: "Clear",
+  emptyTitle: "No projects match all selected tags",
+  emptyHint: "Projects must include every selected tag. Try removing one.",
+  clearFiltersLabel: "Clear filters",
+} as const;
+
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
   roleSubtitle: "Frontend Developer · 1+ yr exp",

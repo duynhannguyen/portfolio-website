@@ -15,6 +15,7 @@ type FolderStructureProps = {
   onClose: () => void;
   fillterOptions: string[];
   getFillter: (option: string) => void;
+  onClearFilters: () => void;
 };
 
 const SIDEBAR_HEADERS: Record<string, string> = {
@@ -43,6 +44,7 @@ const FolderStructure = ({
   onClose,
   getFillter,
   fillterOptions,
+  onClearFilters,
 }: FolderStructureProps) => {
   // bio/ is open by default so about-me.md is visible without an extra click.
   const [expandTree, setExpandTree] = useState<Key[]>(["bio"]);
@@ -64,7 +66,11 @@ const FolderStructure = ({
   switch (folderTitle) {
     case mainPage.project:
       sidebarBody = (
-        <ProjectFillter getFillter={getFillter} fillterOptions={fillterOptions} />
+        <ProjectFillter
+          getFillter={getFillter}
+          fillterOptions={fillterOptions}
+          onClearFilters={onClearFilters}
+        />
       );
       break;
     case mainPage.contact:
