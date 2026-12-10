@@ -18,9 +18,20 @@ const Project = ({
 }: ProjectProps) => {
   const { ref, isNarrow } = useContainerNarrow();
   // One selection shared by both layouts, so a resize keeps the same project in view.
+  // null means the user closed every row (narrow); it stays null across filter changes.
   const [selectedName, setSelectedName] = useState<string | null>(
     () => myProjects[0]?.projectName ?? null,
   );
+  // A filter can remove the selected project: both layouts then use the first remaining one.
+  const effectiveName =
+    selectedName === null
+      ? null
+      : (myProjects.find((project) => project.projectName === selectedName)
+          ?.projectName ?? myProjects[0]?.projectName ?? null);
+  if (effectiveName !== null && effectiveName !== selectedName) {
+    // Write the fallback back so clearing the filter keeps what the user was shown.
+    setSelectedName(effectiveName);
+  }
 
   // The root div is rendered in every state: the hook attaches its ref only at mount.
   return (
@@ -51,13 +62,13 @@ const Project = ({
       ) : isNarrow ? (
         <ProjectsPeekList
           projects={myProjects}
-          openName={selectedName}
+          openName={effectiveName}
           onToggle={setSelectedName}
         />
       ) : (
         <ProjectsSplit
           projects={myProjects}
-          selectedName={selectedName}
+          selectedName={effectiveName}
           onSelect={setSelectedName}
         />
       )}

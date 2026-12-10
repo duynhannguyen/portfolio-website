@@ -253,6 +253,73 @@ describe("Projects narrow layout (peek list)", () => {
   });
 });
 
+describe("Projects effective selection is shared by both layouts", () => {
+  const rowByName = (name: string) =>
+    screen.getByRole("button", { name: new RegExp(`^${name}`) });
+  const openRows = () =>
+    screen
+      .queryAllByRole("button", { expanded: true })
+      .filter((button) => /\.tsx/.test(button.textContent ?? ""));
+
+  it("wide fallback after filtering opens the same project when resized to narrow", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    await user.click(screen.getByRole("button", { name: "weather-app.tsx" }));
+    await user.click(screen.getByLabelText("HTML"));
+    const firstRemaining = fileButtons()[0];
+    expect(firstRemaining).toHaveAttribute("aria-current", "true");
+    const fileName = firstRemaining.textContent ?? "";
+
+    width?.setWidth(NARROW);
+    expect(openRows()).toHaveLength(1);
+    expect(rowByName(fileName)).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("narrow: a filter that removes the open row opens the first remaining row, and clearing keeps it", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    await user.click(rowByName("weather-app.tsx"));
+    await user.click(screen.getByLabelText("HTML"));
+    expect(openRows()).toHaveLength(1);
+    expect(rowByName("photo-community-template.tsx")).toHaveAttribute("aria-expanded", "true");
+
+    await user.click(screen.getByRole("button", { name: /^clear/i }));
+    expect(openRows()).toHaveLength(1);
+    expect(rowByName("photo-community-template.tsx")).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("narrow: an explicitly closed list stays closed across filter changes; wide still shows one project", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    await user.click(rowByName("shopandgo.tsx"));
+    expect(openRows()).toHaveLength(0);
+    await user.click(screen.getByLabelText("HTML"));
+    expect(openRows()).toHaveLength(0);
+
+    width?.setWidth(WIDE);
+    expect(fileButtons()[0]).toHaveAttribute("aria-current", "true");
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
+  });
+
+  it("wide: the thumbnail choice resets when the selection changes through the filter fallback", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    const thumb = (view: number) =>
+      screen.getByRole("button", { name: new RegExp(`view ${view}$`) });
+    await user.click(thumb(2));
+    expect(thumb(2)).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(screen.getByLabelText("HTML"));
+    expect(screen.queryByRole("button", { name: "shopandgo.tsx" })).not.toBeInTheDocument();
+    expect(thumb(1)).toHaveAttribute("aria-pressed", "true");
+    expect(thumb(2)).toHaveAttribute("aria-pressed", "false");
+  });
+});
+
 describe("Projects empty state keeps a measurable root", () => {
   it("reacts to the container width after the empty state is cleared", async () => {
     const user = userEvent.setup();

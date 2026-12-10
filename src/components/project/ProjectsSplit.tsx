@@ -22,20 +22,19 @@ type ProjectsSplitProps = {
 };
 
 const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps) => {
-  const [shot, setShot] = useState<Shot>("front");
-
   const selected =
     projects.find((project) => project.projectName === selectedName) ?? projects[0];
+  // The thumbnail choice belongs to one project: a different selection starts on "front".
+  const [shotChoice, setShotChoice] = useState<{ name: string; shot: Shot }>({
+    name: selected?.projectName ?? "",
+    shot: "front",
+  });
   if (!selected) return null;
+  const shot = shotChoice.name === selected.projectName ? shotChoice.shot : "front";
 
   const title = toDisplayName(selected.projectName);
   const host = liveHost(selected.projectLink.live);
   const { snippet } = PROJECTS_COPY;
-
-  const select = (projectName: string) => {
-    setShot("front");
-    onSelect(projectName);
-  };
 
   return (
     <div className="projects-split">
@@ -50,7 +49,7 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
                 aria-current={
                   project.projectName === selected.projectName ? "true" : undefined
                 }
-                onClick={() => select(project.projectName)}
+                onClick={() => onSelect(project.projectName)}
               >
                 <FiFileText aria-hidden="true" />
                 <span className="projects-split__file">
@@ -94,7 +93,7 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
                 className="projects-split__thumb"
                 aria-pressed={shot === key}
                 aria-label={PROJECTS_COPY.thumbnailAriaLabel(title, index + 1)}
-                onClick={() => setShot(key)}
+                onClick={() => setShotChoice({ name: selected.projectName, shot: key })}
               >
                 <img src={selected.projectImg[key]} alt="" />
               </button>
