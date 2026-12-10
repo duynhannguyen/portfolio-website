@@ -11,12 +11,60 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 860px) {
-  .contact-form {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 24px 16px;
-  }
+.contact-form[data-layout="narrow"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 16px;
+}
+
+.contact-form__aside {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+.contact-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact-quick-action {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.contact-quick-action svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.contact-quick-action-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-quick-action:hover {
+  background-color: var(--bg-hover);
+}
+
+.contact-quick-action:focus-visible,
+.contact-preview-toggle:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .contact-form__submit {
@@ -136,10 +184,8 @@
   opacity: 0.8;
 }
 
-@media (max-width: 640px) {
-  .form-submit__btn {
-    align-self: stretch;
-  }
+.contact-form[data-layout="narrow"] .form-submit__btn {
+  align-self: stretch;
 }
 
 .email-noti {
@@ -186,53 +232,113 @@
   background-color: var(--bg-hover);
 }
 
-.contact-form__preview {
+.contact-preview {
   min-width: 0;
-  padding: 20px;
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   background-color: var(--bg-elevated);
 }
 
-.contact-form__preview pre {
+.contact-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.contact-preview-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.contact-preview-toggle:hover {
+  background-color: var(--bg-hover);
+}
+
+.contact-preview-chevron {
+  flex: none;
+}
+
+.contact-preview[data-open="true"] .contact-preview-chevron {
+  transform: rotate(90deg);
+}
+
+.contact-preview-body {
+  position: relative;
+  padding: 16px 20px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.contact-preview-body[data-collapsed="true"] {
+  max-height: calc(3 * 1.7em + 32px);
+  overflow: hidden;
+}
+
+.contact-preview-body[data-collapsed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2.4em;
+  background: linear-gradient(to bottom, transparent, var(--bg-elevated));
+  pointer-events: none;
+}
+
+.contact-preview pre {
   margin: 0;
 }
 
-.contact-form__preview .preview-code {
+.contact-preview .preview-code {
   display: block;
+  padding: 0;
   background: transparent;
   color: var(--syntax-property);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.7;
+  font-size: inherit;
+  line-height: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: left;
 }
 
-.contact-form__preview .hljs-keyword,
-.contact-form__preview .hljs-built_in,
-.contact-form__preview .hljs-literal {
+.contact-preview .hljs-keyword,
+.contact-preview .hljs-built_in,
+.contact-preview .hljs-literal {
   color: var(--syntax-keyword);
 }
 
-.contact-form__preview .hljs-string {
+.contact-preview .hljs-string {
   color: var(--syntax-string);
 }
 
-.contact-form__preview .hljs-number {
+.contact-preview .hljs-number {
   color: var(--syntax-number);
 }
 
-.contact-form__preview .hljs-comment {
+.contact-preview .hljs-comment {
   color: var(--syntax-comment);
 }
 
-.contact-form__preview .hljs-attr,
-.contact-form__preview .hljs-property,
-.contact-form__preview .hljs-variable,
-.contact-form__preview .hljs-title,
-.contact-form__preview .hljs-params {
+.contact-preview .hljs-attr,
+.contact-preview .hljs-property,
+.contact-preview .hljs-variable,
+.contact-preview .hljs-title,
+.contact-preview .hljs-params {
   color: var(--syntax-property);
 }
 
@@ -245,10 +351,16 @@
   .form-submit__input,
   .form-submit__textarea,
   .form-submit__btn,
-  .email-noti-btn {
+  .email-noti-btn,
+  .contact-quick-action,
+  .contact-preview-toggle {
     transition:
       border-color 0.15s ease,
       background-color 0.15s ease;
+  }
+
+  .contact-preview-chevron {
+    transition: transform 0.2s ease;
   }
 }
 

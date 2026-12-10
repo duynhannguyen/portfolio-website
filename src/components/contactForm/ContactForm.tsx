@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import "./ContactForm.css";
 import { useEffect, useRef, useState } from "react";
-import Highlight from "react-highlight";
 import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
 import {
   CONTACT_FORM_COPY,
@@ -12,8 +11,11 @@ import {
   buildContactPreviewCode,
 } from "../../constants/constants";
 import type { ContactFormStatus } from "../../constants/constants";
+import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import MailAPI from "../../services/mailAPI";
 import Loading from "../loading/Loading";
+import ContactPreview from "./ContactPreview";
+import ContactQuickActions from "./ContactQuickActions";
 
 export type FormEmailValues = {
   name?: string;
@@ -22,6 +24,7 @@ export type FormEmailValues = {
 };
 
 const ContactForm = () => {
+  const { ref, isNarrow } = useContainerNarrow();
   const [inputValue, setInputValue] = useState<FormEmailValues>({
     name: "",
     email: "",
@@ -80,6 +83,8 @@ const ContactForm = () => {
     }
   };
 
+  const previewCode = buildContactPreviewCode(inputValue, formattedDate);
+
   const {
     name: nameErrorId,
     email: emailErrorId,
@@ -87,7 +92,12 @@ const ContactForm = () => {
   } = CONTACT_FORM_ERROR_IDS;
 
   return (
-    <div className="contact-form">
+    <div
+      ref={ref}
+      className="contact-form"
+      data-layout={isNarrow ? "narrow" : "wide"}
+    >
+      {isNarrow && <ContactQuickActions />}
       <div className="contact-form__submit">
         {status === "Success" ? (
           <div className="email-noti" role="status">
@@ -197,6 +207,8 @@ const ContactForm = () => {
               )}
             </div>
 
+            {isNarrow && <ContactPreview code={previewCode} collapsible />}
+
             <button
               type="submit"
               className="form-submit__btn"
@@ -217,14 +229,11 @@ const ContactForm = () => {
           </form>
         )}
       </div>
-      <section
-        className="contact-form__preview"
-        aria-label={CONTACT_FORM_COPY.previewAriaLabel}
-      >
-        <Highlight className="preview-code javascript">
-          {buildContactPreviewCode(inputValue, formattedDate)}
-        </Highlight>
-      </section>
+      {!isNarrow && (
+        <aside className="contact-form__aside">
+          <ContactPreview code={previewCode} collapsible={false} />
+        </aside>
+      )}
     </div>
   );
 };

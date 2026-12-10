@@ -37,6 +37,8 @@ export const CONTACT_FORM_COPY = {
   formAriaLabel: "Contact form",
   previewAriaLabel: "Live message preview",
   sidebarAriaLabel: "Direct contact",
+  quickActionsAriaLabel: "Quick contact",
+  previewFileName: "message.ts",
   fields: {
     name: "_name",
     email: "_email",
