@@ -36,7 +36,7 @@ const Footer = ({ activeFileKey, theme, onToggleTheme }: FooterProps) => {
           className="footer-theme-toggle"
           onClick={onToggleTheme}
           aria-pressed={isDark}
-          aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+          aria-label={IDE_CHROME_COPY.themeToggleLabel}
         >
           <ThemeIcon className="footer-icon" aria-hidden="true" />
           <span className="footer-theme-label">

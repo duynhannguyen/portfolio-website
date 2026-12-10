@@ -21,8 +21,10 @@ describe("useTheme + IDE Titlebar & Status Bar", () => {
     render(<ThemeProbe />);
     expect(document.documentElement.dataset.theme).toBe("light");
     const toggleBtn = screen.getByRole("button", { name: /switch to dark|theme/i });
+    expect(toggleBtn).toHaveAttribute("aria-pressed", "false");
     await user.click(toggleBtn);
     expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(toggleBtn).toHaveAttribute("aria-pressed", "true");
     expect(localStorage.getItem("nhan-portfolio-theme")).toBe("dark");
   });
 

@@ -61,6 +61,7 @@ export const IDE_CHROME_COPY = {
   encoding: "UTF-8",
   cvLabel: "CV.pdf",
   githubLabel: "GitHub",
+  themeToggleLabel: "Switch color theme",
   themeLabels: {
     light: "Morning",
     dark: "Midnight",
