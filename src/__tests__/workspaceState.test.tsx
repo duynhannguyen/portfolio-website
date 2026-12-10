@@ -11,7 +11,7 @@ describe("Workspace IDE navigation & immutable tab lifecycle", () => {
     const user = userEvent.setup();
     render(<MainSection onActiveFileChange={onActiveFileChange} />);
 
-    await user.click(screen.getByRole("button", { name: /projects/i }));
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
     expect(onActiveFileChange).toHaveBeenLastCalledWith("projects");
 
     await user.click(screen.getByRole("button", { name: /contact/i }));
@@ -39,7 +39,7 @@ describe("Workspace IDE navigation & immutable tab lifecycle", () => {
     const user = userEvent.setup();
     render(<MainSection onActiveFileChange={onActiveFileChange} />);
 
-    await user.click(screen.getByRole("button", { name: /projects/i }));
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
     await user.click(screen.getByRole("button", { name: /personal info/i }));
     await user.click(await screen.findByText("about-me.md"));
     expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
@@ -127,7 +127,7 @@ describe("tablist keyboard and ARIA pattern", () => {
   const openThreeTabs = async (onActiveFileChange = vi.fn()) => {
     const user = userEvent.setup();
     render(<MainSection onActiveFileChange={onActiveFileChange} />);
-    await user.click(screen.getByRole("button", { name: /projects/i }));
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
     await user.click(screen.getByRole("button", { name: /personal info/i }));
     await user.click(await screen.findByText("about-me.md"));
     await user.click(screen.getByRole("button", { name: /contact/i }));

@@ -1,56 +1,59 @@
+import { FiArrowUpRight } from "react-icons/fi";
+import {
+  ABOUT_ME_META,
+  ABOUT_ME_SECTIONS,
+  CV_PATH,
+} from "../../constants/constants";
 import "./AboutMe.css";
 
-const AboutMe = () => {
-  return (
-    <div className="about-me-wrap">
-      <div className="introdution">
-        {/* /* In terms of skills, I currently work with JavaScript, React, and
-        related tools for front-end development. I'm also actively learning to
-        become a full-stack developer in the near future. My approach is
-        proactive, focusing on delivering high-quality, reusable code. I take
-        initiative in self-learning and keeping up with new technologies. When I
-        encounter challenges, I make an effort to find solutions independently
-        before seeking help. My goal is to collaborate with a team to create
-        tech products, enhance my skills, and contribute to our organization's
-        success in meeting market demands. /* */}
-        <details open>
-          <summary className="details-summary">
-            My education and career before joining this industry.
-          </summary>
-          <p className="details-contents">
-            I am study at the HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY
-            (HUTECH), major: garment technology ( 2017 - 2021 ) with GPA: 3.02
-            scores. After that i start working as a pattern designer for 1.5
-            years
-          </p>
-        </details>
-        <details open>
-          <summary className="details-summary">
-            How I became a part of this industry.
-          </summary>
-          <p className="details-contents">
-            The first time I know about programming was through a friend who
-            asked me to create data. After that time i felt i had found my
-            passion. So i started researching it, during my research i found out
-            i wanted to become a software engineer. So I took a programming
-            course and graduated. Now i continue to learn and improve my skills.
-          </p>
-        </details>
-        <details open>
-          <summary className="details-summary">
-            My goals for upcoming period{" "}
-          </summary>
-          <p className="details-contents">
-            Aiming for an entry level position to develop my skills further and
-            be able to contribute to the team.
-          </p>
-        </details>
-      </div>
-      <div className="my-life-obj">
-        <img src="/myLife_dark.png" alt="myLife" />
-      </div>
+const AboutMe = () => (
+  <article className="about-me">
+    <header className="about-me-header">
+      <h1 className="about-me-title">{ABOUT_ME_META.title}</h1>
+      <p className="about-me-intro">{ABOUT_ME_META.intro}</p>
+    </header>
+
+    <div className="about-me-cards">
+      {ABOUT_ME_SECTIONS.map((section) => (
+        <section
+          className="about-me-card"
+          key={section.id}
+          aria-labelledby={`about-me-${section.id}`}
+        >
+          <h2 className="about-me-card-heading" id={`about-me-${section.id}`}>
+            {section.heading}
+          </h2>
+          <p className="about-me-card-period">{section.period}</p>
+          <p className="about-me-card-summary">{section.summary}</p>
+          <ul className="about-me-highlights">
+            {section.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
-  );
-};
+
+    <section className="about-me-stack" aria-labelledby="about-me-stack-heading">
+      <h2 className="about-me-stack-heading" id="about-me-stack-heading">
+        {ABOUT_ME_META.coreStackHeading}
+      </h2>
+      <ul className="about-me-badges">
+        {ABOUT_ME_META.coreStack.map((tech) => (
+          <li key={tech}>{tech}</li>
+        ))}
+      </ul>
+      <a
+        className="about-me-cv"
+        href={CV_PATH}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {ABOUT_ME_META.cvButtonLabel}
+        <FiArrowUpRight aria-hidden="true" />
+      </a>
+    </section>
+  </article>
+);
 
 export default AboutMe;

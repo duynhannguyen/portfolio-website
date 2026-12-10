@@ -147,7 +147,7 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
 
       {tabs.length === 0 ? (
         <section className="welcome-container">
-          <WelcomePage />
+          <WelcomePage onOpenFile={openWorkspaceFile} />
         </section>
       ) : (
         <section className="content-container">
