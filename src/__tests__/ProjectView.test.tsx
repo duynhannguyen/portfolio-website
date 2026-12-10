@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
-import { techList } from "../constants/constants";
+import { PROJECTS_COPY, techList } from "../constants/constants";
 
 describe("Projects grid, card tags & stack filter", () => {
   it("keeps project cards visible after window load and renders projectTag chips", async () => {
@@ -52,5 +52,21 @@ describe("Projects grid, card tags & stack filter", () => {
 
     expect(sortSpy).not.toHaveBeenCalled();
     sortSpy.mockRestore();
+  });
+
+  it("exposes card and empty-state accessible names from PROJECTS_COPY", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+
+    expect(screen.getByAltText("Shopandgo screenshot")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Shopandgo tech stack" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Live Demo: Shopandgo" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source code: Shopandgo" })).toBeInTheDocument();
+    expect(PROJECTS_COPY.sourceAriaLabel("X")).toBe("Source code: X");
+
+    await user.click(screen.getByLabelText("MongoDB"));
+    await user.click(screen.getByLabelText("PostgresSQL"));
+    expect(screen.getByRole("list", { name: "Selected tags" })).toBeInTheDocument();
   });
 });

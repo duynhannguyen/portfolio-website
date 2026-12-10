@@ -80,6 +80,11 @@ export const PROJECTS_COPY = {
   emptyTitle: "No projects match all selected tags",
   emptyHint: "Projects must include every selected tag. Try removing one.",
   clearFiltersLabel: "Clear filters",
+  selectedTagsAriaLabel: "Selected tags",
+  liveAriaLabel: (title: string) => `Live Demo: ${title}`,
+  sourceAriaLabel: (title: string) => `Source code: ${title}`,
+  screenshotAlt: (title: string) => `${title} screenshot`,
+  tagsAriaLabel: (title: string) => `${title} tech stack`,
 } as const;
 
 export const WELCOME_COPY = {

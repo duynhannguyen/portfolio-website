@@ -22,7 +22,7 @@ const ProjectCard = ({
         <img
           className="project-card__image project-card__image--front"
           src={projectImg.front}
-          alt={`${title} screenshot`}
+          alt={PROJECTS_COPY.screenshotAlt(title)}
           loading="lazy"
         />
         <img
@@ -35,7 +35,7 @@ const ProjectCard = ({
       <div className="project-card__body">
         <h3 className="project-card__title">{title}</h3>
         <p className="project-card__description">{projectDescr}</p>
-        <ul className="project-card__tags" aria-label={`${title} tech stack`}>
+        <ul className="project-card__tags" aria-label={PROJECTS_COPY.tagsAriaLabel(title)}>
           {projectTag.map((tag) => (
             <li key={tag} className="project-card__tag">
               {tag}
@@ -48,7 +48,7 @@ const ProjectCard = ({
             href={projectLink.live}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${PROJECTS_COPY.liveDemoLabel}: ${title}`}
+            aria-label={PROJECTS_COPY.liveAriaLabel(title)}
           >
             <span>{PROJECTS_COPY.liveDemoLabel}</span>
             <FiArrowUpRight aria-hidden="true" />
@@ -58,7 +58,7 @@ const ProjectCard = ({
             href={projectLink.gitHub}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${PROJECTS_COPY.sourceLabel} code: ${title}`}
+            aria-label={PROJECTS_COPY.sourceAriaLabel(title)}
           >
             {PROJECTS_COPY.sourceLabel}
           </a>

@@ -19,7 +19,7 @@ const Project = ({
         <p className="project-empty__title">{PROJECTS_COPY.emptyTitle}</p>
         <p className="project-empty__hint">{PROJECTS_COPY.emptyHint}</p>
         {activeFilters.length > 0 && (
-          <ul className="project-empty__filters" aria-label="Selected tags">
+          <ul className="project-empty__filters" aria-label={PROJECTS_COPY.selectedTagsAriaLabel}>
             {activeFilters.map((filter) => (
               <li key={filter} className="project-empty__filter">
                 {filter}
