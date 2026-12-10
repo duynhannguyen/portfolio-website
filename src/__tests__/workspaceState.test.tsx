@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
@@ -119,5 +119,90 @@ describe("pure tab helpers", () => {
       JSON.stringify(fileList.map((f) => f.children.map((c) => [c.key, c.isActive])))
     ).toBe(snapshot);
     expect(source.isActive).toBe(false);
+  });
+});
+
+describe("tablist keyboard and ARIA pattern", () => {
+  // Opens projects.tsx, about-me.md, contact.ts (contact active, last).
+  const openThreeTabs = async (onActiveFileChange = vi.fn()) => {
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+    await user.click(screen.getByRole("button", { name: /projects/i }));
+    await user.click(screen.getByRole("button", { name: /personal info/i }));
+    await user.click(await screen.findByText("about-me.md"));
+    await user.click(screen.getByRole("button", { name: /contact/i }));
+    return { user, onActiveFileChange };
+  };
+
+  it("uses roving tabindex: only the active tab is a tab stop", async () => {
+    await openThreeTabs();
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((t) => t.getAttribute("tabindex"))).toEqual(["-1", "-1", "0"]);
+    const closeButtons = within(screen.getByRole("tablist")).getAllByRole("button");
+    expect(closeButtons).toHaveLength(3);
+    for (const closeButton of closeButtons) {
+      expect(closeButton).toHaveAttribute("tabindex", "-1");
+    }
+  });
+
+  it("links the tabpanel to the active tab and each tab to the panel", async () => {
+    const { user } = await openThreeTabs();
+    const panel = screen.getByRole("tabpanel");
+    const active = screen.getByRole("tab", { selected: true });
+    expect(active).toHaveAttribute("id");
+    expect(panel).toHaveAttribute("aria-labelledby", active.id);
+    for (const tab of screen.getAllByRole("tab")) {
+      expect(tab).toHaveAttribute("aria-controls", panel.id);
+    }
+
+    await user.click(screen.getByRole("tab", { name: "projects.tsx" }));
+    const projectsTab = screen.getByRole("tab", { name: "projects.tsx" });
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", projectsTab.id);
+  });
+
+  it("ArrowLeft/ArrowRight move focus and activate the neighbour, wrapping around", async () => {
+    const { user, onActiveFileChange } = await openThreeTabs();
+    screen.getByRole("tab", { name: "contact.ts" }).focus();
+
+    await user.keyboard("{ArrowRight}"); // wraps to first
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("projects");
+    expect(screen.getByRole("tab", { name: "projects.tsx" })).toHaveFocus();
+    expect(screen.getByRole("tab", { name: "projects.tsx" })).toHaveAttribute("aria-selected", "true");
+
+    await user.keyboard("{ArrowLeft}"); // wraps to last
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("contact");
+    expect(screen.getByRole("tab", { name: "contact.ts" })).toHaveFocus();
+
+    await user.keyboard("{ArrowLeft}");
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
+    expect(screen.getByRole("tab", { name: "about-me.md" })).toHaveFocus();
+  });
+
+  it("Home and End jump to the first and last tab", async () => {
+    const { user, onActiveFileChange } = await openThreeTabs();
+    screen.getByRole("tab", { name: "contact.ts" }).focus();
+
+    await user.keyboard("{Home}");
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("projects");
+    expect(screen.getByRole("tab", { name: "projects.tsx" })).toHaveFocus();
+
+    await user.keyboard("{End}");
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("contact");
+    expect(screen.getByRole("tab", { name: "contact.ts" })).toHaveFocus();
+  });
+
+  it("Delete closes the focused tab, reports the new active file and keeps focus in the tablist", async () => {
+    const { user, onActiveFileChange } = await openThreeTabs();
+    screen.getByRole("tab", { name: "contact.ts" }).focus();
+
+    await user.keyboard("{Delete}");
+    expect(screen.queryByRole("tab", { name: "contact.ts" })).not.toBeInTheDocument();
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
+    expect(screen.getByRole("tab", { name: "about-me.md" })).toHaveFocus();
+
+    await user.keyboard("{Delete}");
+    await user.keyboard("{Delete}");
+    expect(screen.queryAllByRole("tab")).toHaveLength(0);
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("welcome");
   });
 });

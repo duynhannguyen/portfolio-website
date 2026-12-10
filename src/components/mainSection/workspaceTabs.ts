@@ -61,3 +61,8 @@ export const closeTab = (
     isActive: index === nextActiveIndex,
   }));
 };
+
+/** Id of the single tabpanel that shows the active tab's content. */
+export const WORKSPACE_PANEL_ID = "workspace-tabpanel";
+
+export const getTabId = (key: Key): string => `workspace-tab-${key}`;

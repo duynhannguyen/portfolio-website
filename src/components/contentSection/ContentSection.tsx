@@ -3,6 +3,7 @@ import { ChildrenType, projectList } from "../../constants/constants";
 import TabBar from "../tabBar/TabBar";
 import "./ContentSection.css";
 import Project from "../project/Project";
+import { WORKSPACE_PANEL_ID, getTabId } from "../mainSection/workspaceTabs";
 
 type ContentSectionProps = {
   tabs: ChildrenType[];
@@ -26,7 +27,12 @@ const ContentSection = ({
         onSelectTab={onSelectTab}
         onCloseTab={onCloseTab}
       />
-      <div className="content-section-wrap" role="tabpanel">
+      <div
+        className="content-section-wrap"
+        role="tabpanel"
+        id={WORKSPACE_PANEL_ID}
+        aria-labelledby={activeTab ? getTabId(activeTab.key) : undefined}
+      >
         {activeTab?.key === "projects" ? (
           <Project myProjects={myProjects} />
         ) : (
