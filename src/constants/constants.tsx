@@ -1,9 +1,36 @@
 import { Key, ReactNode } from "react";
-import AboutMe from "../components/aboutMe/AboutMe";
-import Education from "../components/education/Education";
-import MyResume from "../components/myResume/MyResume";
-import { FaFileCode, FaUser } from "react-icons/fa6";
 import { FaMailBulk } from "react-icons/fa";
+import { FaFileCode, FaUser } from "react-icons/fa6";
+import AboutMe from "../components/aboutMe/AboutMe";
+
+import type {
+  AboutMeSection as PortfolioAboutMeSection,
+  TabFileKey as PortfolioTabFileKey,
+  TabLanguage as PortfolioTabLanguage,
+  ThemeMode as PortfolioThemeMode,
+  WorkspaceFileMeta as PortfolioWorkspaceFileMeta,
+} from "./portfolio.constant";
+
+export {
+  ABOUT_ME_META,
+  ABOUT_ME_SECTIONS,
+  CONTACT_FORM_LIMITS,
+  CONTACT_INFO,
+  CV_PATH,
+  DEFAULT_THEME,
+  GITHUB_URL,
+  IDE_CHROME_COPY,
+  MY_LIFE_CODE_DATA,
+  THEME_STORAGE_KEY,
+  WELCOME_COPY,
+  WORKSPACE_FILES,
+} from "./portfolio.constant";
+
+export type AboutMeSection = PortfolioAboutMeSection;
+export type TabFileKey = PortfolioTabFileKey;
+export type TabLanguage = PortfolioTabLanguage;
+export type ThemeMode = PortfolioThemeMode;
+export type WorkspaceFileMeta = PortfolioWorkspaceFileMeta;
 
 type FileListType = {
   title: string;
@@ -18,6 +45,11 @@ export type ChildrenType = {
   component?: ReactNode;
 };
 
+export type TechItem = {
+  readonly name: string;
+  readonly icon: ReactNode;
+};
+
 export const mainPage = {
   personal: "Personal info",
   project: "Projects",
@@ -26,38 +58,16 @@ export const mainPage = {
 
 export const fileList: FileListType[] = [
   {
-    title: "Bio",
-    key: "0-0",
+    title: "bio",
+    key: "bio",
     children: [
       {
-        title: "About me",
-        key: "0-0-0",
+        title: "about-me.md",
+        key: "about-me",
         component: <AboutMe />,
         isActive: false,
       },
-      {
-        title: "My resume",
-        key: "0-0-1",
-        component: <MyResume />,
-        isActive: false,
-      },
-      {
-        title: "Education",
-        key: "0-0-2",
-        component: <Education />,
-        isActive: false,
-      },
     ],
-  },
-  {
-    title: "Interests",
-    key: "1-0",
-    children: [],
-  },
-  {
-    title: "Education",
-    key: "2-0",
-    children: [],
   },
 ];
 
@@ -83,7 +93,8 @@ export const projectList = [
       front: "../ecommerce-nextjs-img/ecommerce-nextjs-front.png",
       back: "../ecommerce-nextjs-img/ecommerce-nextjs-back.png",
     },
-    projectDescr: "Ecommerce website using nextjs intergrated with stripe",
+    projectDescr:
+      "E-commerce website built with Next.js and integrated with Stripe.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/Ecommerce-NextJS",
       live: "https://www.shopandgo.online/",
@@ -102,7 +113,7 @@ export const projectList = [
       front: "../issue-tracker-img/issue-tracker-img-front.png",
       back: "../issue-tracker-img/issue-tracker-img-back.png",
     },
-    projectDescr: "Manage and tracking issue of project",
+    projectDescr: "Manage and track project issues in real time.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/issue-tracker",
       live: "https://issue-tracker-rose.vercel.app/",
@@ -122,7 +133,7 @@ export const projectList = [
       back: "../weather-app-img/weather-app-back.png",
     },
     projectDescr:
-      "Searching & watching weather, uv index and air pollution from cities all over the world",
+      "Search and monitor weather, UV index, and air pollution across cities worldwide.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/weather-app",
       live: "https://weather-app-xi-sable.vercel.app/",
@@ -135,7 +146,8 @@ export const projectList = [
       front: "../calendar-app-img/calendar-app-front.png",
       back: "../calendar-app-img/calendar-app-back.png",
     },
-    projectDescr: "A simple calendar allow to add event",
+    projectDescr:
+      "Simple calendar application for creating and managing events.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/calendar-project",
       live: "https://calendar-project-kappa.vercel.app/",
@@ -148,7 +160,8 @@ export const projectList = [
       front: "../password-generator-img/password-generator-front.png",
       back: "../password-generator-img/password-generator-back.png",
     },
-    projectDescr: "Generate a password based on specific options ",
+    projectDescr:
+      "Generate secure passwords based on customizable character options.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/password-generator",
       live: "https://password-generator-plum-beta.vercel.app/",
@@ -161,7 +174,7 @@ export const projectList = [
       front: "../photo-community-img/photo-commu-front.png",
       back: "../photo-community-img/photo-commu-back.png",
     },
-    projectDescr: "A landing page of photo community page ",
+    projectDescr: "Landing page template for a photography community.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/photo-community-template",
       live: "https://photo-community-template.vercel.app/",
@@ -174,7 +187,7 @@ export const projectList = [
       front: "../social-editor-img/social-editor-front-img.png",
       back: "../social-editor-img/social-editor-back-img.png",
     },
-    projectDescr: "A Template of image editor ",
+    projectDescr: "UI template for a social media image editor.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/social-editor-template",
       live: "https://social-editor-template.vercel.app/",
@@ -187,7 +200,8 @@ export const projectList = [
       front: "../test-bank-img/test_bank_img_front.png",
       back: "../test-bank-img/test_bank_img_back.png",
     },
-    projectDescr: "Website about create exam, organize exam and more  ",
+    projectDescr:
+      "Web platform for creating, organizing, and managing online exams.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/x19fp-client/",
       live: "https://x19fp-client-cx84.onrender.com/",
@@ -208,7 +222,7 @@ export const projectList = [
       front: "../todo-list-img/todo-list-front.png",
       back: "../todo-list-img/todo-list-back.png",
     },
-    projectDescr: "A simple todo list",
+    projectDescr: "Minimal task manager for tracking daily to-do items.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/todo-list",
       live: "https://todo-list-ruddy-beta.vercel.app/",
@@ -221,7 +235,8 @@ export const projectList = [
       front: "../beat-maker-img/beat-maker-front.png",
       back: "../beat-maker-img/beat-maker-back.png",
     },
-    projectDescr: "Making beat from given sounds",
+    projectDescr:
+      "Interactive beat maker for composing rhythms from preset sounds.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/beat-maker",
       live: "https://beat-maker-psi.vercel.app/",
@@ -230,7 +245,7 @@ export const projectList = [
   },
 ];
 
-export const techList = [
+const UNSORTED_TECH_LIST: TechItem[] = [
   {
     name: "React",
     icon: (
@@ -260,7 +275,6 @@ export const techList = [
       </svg>
     ),
   },
-
   {
     name: "PostgresSQL",
     icon: (
@@ -540,3 +554,7 @@ export const techList = [
     ),
   },
 ];
+
+export const techList: TechItem[] = [...UNSORTED_TECH_LIST].sort((a, b) =>
+  a.name.localeCompare(b.name)
+);

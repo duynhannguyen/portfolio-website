@@ -1,0 +1,99 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Surfaces (Set 1: Cousins Beach Morning) */
+  --bg-canvas: #FAF7F0;
+  --bg-chrome: #F1ECE1;
+  --bg-sidebar: #F5F1E7;
+  --bg-statusbar: #EDF6F6;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: rgba(27, 45, 50, 0.05);
+
+  /* Ink */
+  --text-primary: #16272C;
+  --text-secondary: #53666B;
+  --text-muted: #5C6E73;
+  --text-statusbar: #265358;
+
+  /* Accent (PANTONE 14-4812 Aqua Splash) */
+  --accent-fill: #85CED1;
+  --accent-fill-hover: #6EC0C4;
+  --accent-on-fill: #12262B;
+  --accent-text: #236B70;
+  --accent-wash: rgba(133, 206, 209, 0.24);
+  --accent-wash-text: #16464A;
+  --tag-neutral-bg: #F1ECE1;
+
+  /* Borders & Elevation */
+  --border-subtle: rgba(27, 45, 50, 0.11);
+  --border-strong: rgba(27, 45, 50, 0.20);
+  --border-statusbar: rgba(133, 206, 209, 0.40);
+  --shadow-card-hover: 0 10px 24px -6px rgba(22, 39, 44, 0.10);
+
+  /* Status */
+  --status-success: #1F7A5C;
+  --status-warning: #9A6316;
+  --status-error: #B83B2E;
+
+  /* Syntax Highlighting */
+  --syntax-keyword: #236B70;
+  --syntax-string: #9C5233;
+  --syntax-property: #16272C;
+  --syntax-number: #7A5618;
+  --syntax-comment: #687B80;
+
+  /* Titlebar Window Dots */
+  --dot-coral: #E8B4A0;
+  --dot-sand: #E8CE8E;
+  --dot-aqua: #85CED1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (Set 3: Midnight Swim at Cousins) */
+  --bg-canvas: #152227;
+  --bg-chrome: #101A1E;
+  --bg-sidebar: #121E23;
+  --bg-statusbar: #101A1E;
+  --bg-elevated: #1B2B31;
+  --bg-hover: rgba(236, 243, 243, 0.06);
+
+  /* Ink */
+  --text-primary: #F5F3EC;
+  --text-secondary: #99B0B5;
+  --text-muted: #7D969B;
+  --text-statusbar: #89A1A6;
+
+  /* Accent (PANTONE 14-4812 Aqua Splash) */
+  --accent-fill: #85CED1;
+  --accent-fill-hover: #9AD8DB;
+  --accent-on-fill: #0E1B1F;
+  --accent-text: #85CED1;
+  --accent-wash: rgba(133, 206, 209, 0.16);
+  --accent-wash-text: #A7DFE1;
+  --tag-neutral-bg: rgba(245, 243, 236, 0.08);
+
+  /* Borders & Elevation */
+  --border-subtle: rgba(236, 243, 243, 0.09);
+  --border-strong: rgba(236, 243, 243, 0.18);
+  --border-statusbar: rgba(236, 243, 243, 0.09);
+  --shadow-card-hover: 0 12px 28px -6px rgba(6, 14, 17, 0.45);
+
+  /* Status */
+  --status-success: #5CD1A7;
+  --status-warning: #E6C98C;
+  --status-error: #F08A7B;
+
+  /* Syntax Highlighting */
+  --syntax-keyword: #85CED1;
+  --syntax-string: #E2A48E;
+  --syntax-property: #DCE7E8;
+  --syntax-number: #E6C98C;
+  --syntax-comment: #6F878C;
+}

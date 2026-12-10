@@ -1,0 +1,163 @@
+export type ThemeMode = "light" | "dark";
+
+export const THEME_STORAGE_KEY = "nhan-portfolio-theme" as const;
+export const DEFAULT_THEME: ThemeMode = "light";
+
+export const CV_PATH = "/cv.pdf" as const;
+export const GITHUB_URL = "https://github.com/duynhannguyen" as const;
+
+export const CONTACT_INFO = {
+  email: "duynhannguyenn@gmail.com",
+  phoneDisplay: "(+84) 905 862 741",
+  phoneHref: "tel:+84905862741",
+} as const;
+
+export const CONTACT_FORM_LIMITS = {
+  messageMaxLength: 350,
+  delayedNoticeMs: 20000,
+} as const;
+
+export type TabFileKey = "welcome" | "about-me" | "projects" | "contact";
+export type TabLanguage = "TSX" | "MD" | "TS";
+
+export type WorkspaceFileMeta = {
+  readonly key: TabFileKey;
+  readonly filename: string;
+  readonly language: TabLanguage;
+  readonly sidebarSection: string;
+};
+
+export const WORKSPACE_FILES: Record<TabFileKey, WorkspaceFileMeta> = {
+  welcome: {
+    key: "welcome",
+    filename: "welcome.tsx",
+    language: "TSX",
+    sidebarSection: "Personal info",
+  },
+  "about-me": {
+    key: "about-me",
+    filename: "about-me.md",
+    language: "MD",
+    sidebarSection: "Personal info",
+  },
+  projects: {
+    key: "projects",
+    filename: "projects.tsx",
+    language: "TSX",
+    sidebarSection: "Projects",
+  },
+  contact: {
+    key: "contact",
+    filename: "contact.ts",
+    language: "TS",
+    sidebarSection: "Contact",
+  },
+};
+
+export const IDE_CHROME_COPY = {
+  workspaceTitle: "nguyen-duy-nhan — cousins-ide",
+  statusAvailability: "Open to Frontend Roles",
+  gitBranch: "main",
+  encoding: "UTF-8",
+  cvLabel: "CV.pdf",
+  githubLabel: "GitHub",
+  themeLabels: {
+    light: "Morning",
+    dark: "Midnight",
+  },
+  sidebarHeaders: {
+    explorer: "EXPLORER",
+    projects: "FILTER BY STACK",
+    contact: "DIRECT CONTACT",
+  },
+} as const;
+
+export const WELCOME_COPY = {
+  name: "Nguyen Duy Nhan",
+  roleSubtitle: "Frontend Developer · 1+ yr exp",
+  lead: "Building clean, responsive React & TypeScript interfaces with calm attention to detail.",
+  actions: {
+    projects: "View Projects",
+    about: "About Me",
+    cv: "CV.pdf",
+  },
+  codeCardFilename: "myLife.ts",
+  codeCardAriaLabel: "Developer profile TypeScript snippet",
+} as const;
+
+export const MY_LIFE_CODE_DATA = {
+  name: "Nguyen Duy Nhan",
+  role: "Frontend Developer",
+  experience: "1+ year",
+  location: "Ho Chi Minh City",
+  coreStack: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+  status: "Open to Frontend Roles",
+} as const;
+
+export type AboutMeSection = {
+  readonly id: string;
+  readonly heading: string;
+  readonly period: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+};
+
+export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
+  {
+    id: "frontend-focus",
+    heading: "Frontend Development",
+    period: "1+ Year Experience",
+    summary:
+      "Focused on building clean, responsive web interfaces with React, TypeScript, Next.js, Tailwind CSS, Ant Design, and REST APIs. I take a proactive approach to writing reusable code, researching unfamiliar problems independently before asking for help, and collaborating with teammates to ship dependable products.",
+    highlights: [
+      "React & TypeScript",
+      "Next.js & Tailwind CSS",
+      "Reusable UI & REST APIs",
+    ],
+  },
+  {
+    id: "career-transition",
+    heading: "Career Transition into Software Engineering",
+    period: "Self-Driven Pivot",
+    summary:
+      "First encountered programming when a friend asked for help generating data. Discovering how much I enjoyed solving problems with code led me to research software engineering deeply, complete a formal programming course, and continue advancing my frontend craft.",
+    highlights: [
+      "Programming Course Graduate",
+      "Continuous Self-Learning",
+      "Independent Debugging",
+    ],
+  },
+  {
+    id: "hutech-education",
+    heading: "Ho Chi Minh City University of Technology (HUTECH)",
+    period: "2017 – 2021 · 1.5 Years Pattern Design",
+    summary:
+      "Graduated in Garment Technology at Ho Chi Minh City University of Technology (HUTECH, 2017–2021) with a GPA of 3.02, then worked for 1.5 years as a Pattern Designer. That background trained structural precision, measurement discipline, and patience for detail that carry directly into frontend component architecture.",
+    highlights: [
+      "Major: Garment Technology",
+      "GPA: 3.02",
+      "1.5 Years Pattern Designer",
+    ],
+  },
+] as const;
+
+export const ABOUT_ME_META = {
+  title: "About Me",
+  intro:
+    "Frontend Developer in Ho Chi Minh City bringing engineering precision and calm visual craft to React & TypeScript interfaces.",
+  coreStackHeading: "Core Stack",
+  coreStack: [
+    "React",
+    "TypeScript",
+    "Next.js",
+    "JavaScript",
+    "Tailwind CSS",
+    "SCSS",
+    "Ant Design",
+    "Redux",
+    "Express.js",
+    "PostgreSQL",
+    "MongoDB",
+  ],
+  cvButtonLabel: "Download CV.pdf",
+} as const;

@@ -3,14 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/page-img.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Nguyen Duy Nhan — Frontend Developer (1+ year experience) building clean, responsive React & TypeScript interfaces."
+    />
+    <title>Nguyen Duy Nhan — Frontend Developer Portfolio</title>
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var stored = window.localStorage.getItem("nhan-portfolio-theme");
+          if (stored === "dark") {
+            theme = "dark";
+          }
+        } catch (_err) {
+          theme = "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Fira+Code:wght@400..600&display=swap"
       rel="stylesheet"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nhan's Dev portfolio</title>
   </head>
   <body>
     <div id="root"></div>
