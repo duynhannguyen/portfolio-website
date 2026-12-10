@@ -1,14 +1,37 @@
 .about-me {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  max-width: 1040px;
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 32px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 40px;
   font-family: var(--font-sans);
   color: var(--text-secondary);
-  animation: about-me-enter 0.3s ease-out both;
+}
+
+.about-me[data-layout="narrow"] {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 24px;
+  padding: 24px 16px;
+}
+
+.about-me-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.about-me[data-layout="wide"] .about-me-identity {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+.about-me[data-layout="narrow"] .about-me-identity {
+  gap: 24px;
 }
 
 .about-me-title {
@@ -27,9 +50,14 @@
 }
 
 .about-me-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 20px;
+  min-width: 0;
+}
+
+.about-me[data-layout="narrow"] .about-me-cards {
+  gap: 12px;
 }
 
 .about-me-card {
@@ -72,8 +100,40 @@
 }
 
 .about-me-highlights {
-  margin-top: auto;
   padding-top: 16px;
+}
+
+.about-me-card-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.about-me-card-toggle:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.about-me-card-chevron {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.about-me-card[data-open="true"] .about-me-card-chevron {
+  transform: rotate(90deg);
+}
+
+.about-me-card[data-open="true"] {
+  box-shadow: inset 2px 0 0 var(--accent-fill);
 }
 
 .about-me-highlights li {
@@ -127,8 +187,23 @@
   transition: background-color 0.15s ease;
 }
 
+.about-me-cv:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
 .about-me-cv:hover {
   background-color: var(--accent-fill-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-me {
+    animation: about-me-enter 0.3s ease-out both;
+  }
+
+  .about-me-card-chevron {
+    transition: transform 0.2s ease;
+  }
 }
 
 @keyframes about-me-enter {
@@ -139,12 +214,5 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (max-width: 640px) {
-  .about-me {
-    gap: 24px;
-    padding: 24px 16px;
   }
 }

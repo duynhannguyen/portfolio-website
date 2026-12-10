@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
 import WelcomePage from "../components/welcomePage/WelcomePage";
 import AboutMe from "../components/aboutMe/AboutMe";
+import { installContainerWidth } from "../test/containerWidth";
 
 describe("WelcomePage first viewport & consolidated AboutMe", () => {
   it("renders 1+ yr positioning, theme-aware myLife.ts code card, and opens tabs without duplicating existing tabs", async () => {
@@ -65,5 +66,51 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     expect(screen.queryByText(/myLife_dark\.png/i)).not.toBeInTheDocument();
     expect(document.querySelector("img")).toBeNull();
     expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", "/cv.pdf");
+  });
+
+  describe("container layouts", () => {
+    let width: ReturnType<typeof installContainerWidth> | undefined;
+
+    afterEach(() => {
+      width?.restore();
+      width = undefined;
+    });
+
+    it("narrow: highlights stay closed until the card button opens them", async () => {
+      const user = userEvent.setup();
+      width = installContainerWidth(500);
+      render(<AboutMe />);
+      expect(screen.queryByText("GPA: 3.02")).not.toBeInTheDocument();
+      const toggle = screen.getByRole("button", { name: /HUTECH/i });
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await user.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
+      await user.click(toggle);
+      expect(screen.queryByText("GPA: 3.02")).not.toBeInTheDocument();
+    });
+
+    it("wide: shows every highlight and has no card toggle buttons", () => {
+      width = installContainerWidth(1000);
+      render(<AboutMe />);
+      expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
+      expect(screen.queryAllByRole("button")).toHaveLength(0);
+    });
+
+    it.each([
+      ["wide", 1000],
+      ["narrow", 500],
+    ])("%s: keeps one h1, the stack badges and the CV link", (layout, containerWidth) => {
+      width = installContainerWidth(containerWidth);
+      const { container } = render(<AboutMe />);
+      expect(container.querySelector("article")).toHaveAttribute("data-layout", layout);
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(screen.getByRole("heading", { name: /core stack/i })).toBeInTheDocument();
+      expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute(
+        "href",
+        "/cv.pdf"
+      );
+    });
   });
 });
