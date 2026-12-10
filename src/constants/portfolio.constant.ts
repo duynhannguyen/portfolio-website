@@ -20,6 +20,9 @@ export const CONTACT_FORM_LIMITS = {
 /** Viewport width (px) at and below which the sidebar is an overlay drawer. */
 export const NARROW_VIEWPORT_MAX_WIDTH = 768;
 
+/** Content-pane width (px), not window width, at and below which views use their narrow layout. */
+export const CONTAINER_NARROW_MAX_WIDTH = 720;
+
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const CONTACT_FORM_ERROR_IDS = {
