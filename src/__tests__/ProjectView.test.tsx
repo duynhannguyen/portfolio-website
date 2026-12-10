@@ -1,72 +1,269 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
 import { PROJECTS_COPY, techList } from "../constants/constants";
+import { installContainerWidth } from "../test/containerWidth";
 
-describe("Projects grid, card tags & stack filter", () => {
-  it("keeps project cards visible after window load and renders projectTag chips", async () => {
+const WIDE = 1000;
+const NARROW = 500;
+
+type Width = ReturnType<typeof installContainerWidth>;
+let width: Width | undefined;
+
+const openProjects = async (
+  user: ReturnType<typeof userEvent.setup>,
+  containerWidth: number,
+) => {
+  width = installContainerWidth(containerWidth);
+  render(<MainSection />);
+  await user.click(screen.getByRole("button", { name: /^projects$/i }));
+};
+
+/** Wide layout file buttons, scoped away from the tab-bar "Close …tsx" buttons. */
+const fileButtons = () =>
+  within(screen.getByRole("navigation", { name: PROJECTS_COPY.listLabel })).getAllByRole(
+    "button",
+    { name: /\.tsx$/ },
+  );
+
+afterEach(() => {
+  width?.restore();
+  width = undefined;
+});
+
+describe.each([
+  ["wide", WIDE],
+  ["narrow", NARROW],
+])("Projects view, stack filter & copy (%s)", (_label, containerWidth) => {
+  const projectCount = () =>
+    containerWidth === WIDE
+      ? fileButtons().length
+      : screen.getAllByRole("button", { name: /\.tsx/ }).filter((button) => button.hasAttribute("aria-expanded")).length;
+
+  it("keeps projects visible after window load and renders projectTag chips", async () => {
     const user = userEvent.setup();
-    render(<MainSection />);
-    await user.click(screen.getByRole("button", { name: /view projects/i }));
+    await openProjects(user, containerWidth);
 
     fireEvent(window, new Event("load"));
-    expect(screen.getByText(/Shopandgo|Shop & Go/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Shopandgo|Shop & Go/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText("Stripe").length).toBeGreaterThan(0);
   });
 
   it("shows an empty state with Clear filters when disjoint stack tags yield 0 matches", async () => {
     const user = userEvent.setup();
-    render(<MainSection />);
-    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    await openProjects(user, containerWidth);
 
     await user.click(screen.getByLabelText("MongoDB"));
     await user.click(screen.getByLabelText("PostgresSQL"));
 
     expect(screen.getByText(/no projects match/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("navigation", { name: PROJECTS_COPY.listLabel }),
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /clear filters/i }));
-    expect(screen.getAllByRole("link", { name: /live/i })).toHaveLength(10);
+    expect(projectCount()).toBe(10);
   });
 
-  it("resets the sidebar checkboxes and grid from the sidebar Clear button", async () => {
+  it("resets the sidebar checkboxes and list from the sidebar Clear button", async () => {
     const user = userEvent.setup();
-    render(<MainSection />);
-    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    await openProjects(user, containerWidth);
 
     await user.click(screen.getByLabelText("MongoDB"));
     expect(screen.getByLabelText("MongoDB")).toBeChecked();
-    expect(screen.getAllByRole("link", { name: /live/i }).length).toBeLessThan(10);
+    expect(projectCount()).toBeLessThan(10);
 
     await user.click(screen.getByRole("button", { name: /^clear/i }));
     expect(screen.getByLabelText("MongoDB")).not.toBeChecked();
-    expect(screen.getAllByRole("link", { name: /live/i })).toHaveLength(10);
+    expect(projectCount()).toBe(10);
     expect(screen.queryByRole("button", { name: /^clear/i })).not.toBeInTheDocument();
   });
 
   it("never sorts the shared techList in place while rendering the filter", async () => {
     const sortSpy = vi.spyOn(techList, "sort");
     const user = userEvent.setup();
-    render(<MainSection />);
-    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    await openProjects(user, containerWidth);
     await user.click(screen.getByLabelText("MongoDB"));
 
     expect(sortSpy).not.toHaveBeenCalled();
     sortSpy.mockRestore();
   });
 
-  it("exposes card and empty-state accessible names from PROJECTS_COPY", async () => {
+  it("exposes project and empty-state accessible names from PROJECTS_COPY", async () => {
     const user = userEvent.setup();
-    render(<MainSection />);
-    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    await openProjects(user, containerWidth);
 
     expect(screen.getByAltText("Shopandgo screenshot")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Shopandgo tech stack" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Live Demo: Shopandgo" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Live Demo: Shopandgo" })).toHaveAttribute(
+      "rel",
+      "noopener noreferrer",
+    );
     expect(screen.getByRole("link", { name: "Source code: Shopandgo" })).toBeInTheDocument();
     expect(PROJECTS_COPY.sourceAriaLabel("X")).toBe("Source code: X");
 
     await user.click(screen.getByLabelText("MongoDB"));
     await user.click(screen.getByLabelText("PostgresSQL"));
     expect(screen.getByRole("list", { name: "Selected tags" })).toBeInTheDocument();
+  });
+});
+
+describe("Projects wide layout (split pane)", () => {
+  it("lists 10 files, shows one detail, and switches the selection", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    expect(fileButtons()).toHaveLength(10);
+    expect(screen.getByRole("button", { name: "shopandgo.tsx" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    await user.click(screen.getByRole("button", { name: "weather-app.tsx" }));
+    expect(screen.getByRole("button", { name: "weather-app.tsx" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "shopandgo.tsx" })).not.toHaveAttribute(
+      "aria-current",
+    );
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 2, name: "Weather-app" })).toBeInTheDocument();
+  });
+
+  it("shows the breadcrumb, the address bar host and the code snippet of the selection", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    expect(screen.getByText("shopandgo.tsx", { selector: "strong" })).toBeInTheDocument();
+    expect(screen.getByText("www.shopandgo.online", { selector: "span" })).toBeInTheDocument();
+    expect(screen.getByText("shopandgo", { selector: ".project-code__name" })).toBeInTheDocument();
+  });
+
+  it("switches the large screenshot with the two thumbnail buttons", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    const first = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shopandgo", 1) });
+    const second = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shopandgo", 2) });
+    expect(first).toHaveAttribute("aria-pressed", "true");
+    expect(second).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByAltText("Shopandgo screenshot")).toHaveAttribute(
+      "src",
+      expect.stringContaining("front"),
+    );
+
+    await user.click(second);
+    expect(second).toHaveAttribute("aria-pressed", "true");
+    expect(first).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByAltText("Shopandgo screenshot")).toHaveAttribute(
+      "src",
+      expect.stringContaining("back"),
+    );
+  });
+
+  it("falls back to the first remaining project when a filter removes the selected one", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    await user.click(screen.getByRole("button", { name: "weather-app.tsx" }));
+    await user.click(screen.getByLabelText("HTML"));
+
+    const files = fileButtons();
+    expect(files.length).toBeGreaterThan(0);
+    expect(files.length).toBeLessThan(10);
+    expect(screen.queryByRole("button", { name: "weather-app.tsx" })).not.toBeInTheDocument();
+    expect(files[0]).toHaveAttribute("aria-current", "true");
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
+
+    await user.click(screen.getByRole("button", { name: /^clear/i }));
+    expect(fileButtons()).toHaveLength(10);
+    expect(screen.getAllByRole("button", { current: true })).toHaveLength(1);
+  });
+});
+
+describe("Projects narrow layout (peek list)", () => {
+  const rowByName = (name: string) =>
+    screen.getByRole("button", { name: new RegExp(`^${name}`) });
+
+  it("opens the first row at start; opening another closes it; the same row closes", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    const projectRows = () =>
+      screen
+        .queryAllByRole("button", { expanded: true })
+        .filter((button) => /\.tsx/.test(button.textContent ?? ""));
+    expect(projectRows()).toHaveLength(1);
+    expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
+
+    await user.click(rowByName("issue-tracker.tsx"));
+    expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "false");
+    expect(rowByName("issue-tracker.tsx")).toHaveAttribute("aria-expanded", "true");
+    expect(rowByName("issue-tracker.tsx")).toHaveFocus();
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
+
+    await user.click(rowByName("issue-tracker.tsx"));
+    expect(rowByName("issue-tracker.tsx")).toHaveAttribute("aria-expanded", "false");
+    expect(projectRows()).toHaveLength(0);
+    expect(screen.queryAllByRole("link", { name: /live demo/i })).toHaveLength(0);
+    expect(screen.queryAllByRole("region")).toHaveLength(0);
+  });
+
+  it("renders the open peek with the summary before both screenshots, linked by aria-controls", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    const row = rowByName("shopandgo.tsx");
+    const peek = screen.getByRole("region", { name: "Shopandgo" });
+    expect(row).toHaveAttribute("aria-controls", peek.id);
+    expect(within(peek).getByRole("heading", { level: 3, name: "Shopandgo" })).toBeInTheDocument();
+    const heading = within(peek).getByRole("heading", { level: 3 });
+    const shots = within(peek).getAllByRole("img");
+    expect(shots).toHaveLength(2);
+    expect(
+      heading.compareDocumentPosition(shots[0]) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("shows at most 3 tags on a row plus a +n count", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    // Shopandgo has 5 tags -> 3 shown, "+2"
+    expect(within(rowByName("shopandgo.tsx")).getByText("+2")).toBeInTheDocument();
+  });
+
+  it("keeps the project selected in the wide layout open after resizing to narrow", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    await user.click(screen.getByRole("button", { name: "weather-app.tsx" }));
+    width?.setWidth(NARROW);
+
+    expect(rowByName("weather-app.tsx")).toHaveAttribute("aria-expanded", "true");
+    expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "false");
+
+    width?.setWidth(WIDE);
+    expect(screen.getByRole("button", { name: "weather-app.tsx" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+  });
+});
+
+describe("Projects empty state keeps a measurable root", () => {
+  it("reacts to the container width after the empty state is cleared", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    await user.click(screen.getByLabelText("MongoDB"));
+    await user.click(screen.getByLabelText("PostgresSQL"));
+    expect(document.querySelector(".project-view")).toHaveAttribute("data-layout", "narrow");
+
+    await user.click(screen.getByRole("button", { name: /clear filters/i }));
+    expect(document.querySelector(".project-view")).toHaveAttribute("data-layout", "narrow");
+    expect(screen.getAllByRole("button", { expanded: true }).length).toBeGreaterThan(0);
   });
 });

@@ -153,7 +153,22 @@ export const PROJECTS_COPY = {
   sourceAriaLabel: (title: string) => `Source code: ${title}`,
   screenshotAlt: (title: string) => `${title} screenshot`,
   tagsAriaLabel: (title: string) => `${title} tech stack`,
+  listLabel: "Projects",
+  listTitle: "projects/",
+  breadcrumbRoot: "projects",
+  secondScreenshotAlt: (title: string) => `${title} screenshot 2`,
+  thumbnailAriaLabel: (title: string, view: number) => `${title}, view ${view}`,
+  peekRegionLabel: (title: string) => title,
+  moreTagsLabel: (count: number) => `+${count}`,
+  snippet: {
+    declaration: "export const",
+    stackKey: "stack",
+    liveKey: "live",
+  },
 } as const;
+
+/** Tags shown on a collapsed project row before the "+n" count. */
+export const PROJECTS_PEEK_TAG_LIMIT = 3;
 
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
