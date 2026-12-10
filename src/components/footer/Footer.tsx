@@ -23,11 +23,13 @@ const Footer = ({
   return (
     <footer className="footer-wrap">
       <div className="footer-cluster">
-        <span className="footer-item">
+        <span className="footer-item footer-availability">
           <span className="footer-status-dot" aria-hidden="true" />
-          {IDE_CHROME_COPY.statusAvailability}
+          <span className="footer-availability-text">
+            {IDE_CHROME_COPY.statusAvailability}
+          </span>
         </span>
-        <span className="footer-item">
+        <span className="footer-item footer-branch">
           <FiGitBranch className="footer-icon" aria-hidden="true" />
           {IDE_CHROME_COPY.gitBranch}
         </span>

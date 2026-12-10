@@ -68,7 +68,30 @@
   }
 
   .footer-encoding,
-  .footer-theme-label {
+  .footer-theme-label,
+  .footer-branch {
     display: none;
+  }
+
+  .footer-cluster:first-child {
+    flex: 1 1 auto;
+  }
+
+  .footer-cluster:last-child {
+    flex-shrink: 0;
+  }
+
+  .footer-item {
+    flex-shrink: 0;
+  }
+
+  .footer-availability {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .footer-availability-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
