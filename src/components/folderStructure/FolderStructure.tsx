@@ -1,201 +1,105 @@
 import "./FolderStructure.css";
-import { DownOutlined } from "@ant-design/icons";
-import { Tree } from "antd";
+import { ConfigProvider, Tree } from "antd";
 import type { TreeDataNode, TreeProps } from "antd";
-import {
-  Dispatch,
-  Key,
-  ReactNode,
-  SetStateAction,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
-import {
-  ChildrenType,
-  fileList,
-  mainPage,
-  projectList,
-} from "../../constants/constants";
+import { Key, ReactNode, useState } from "react";
+import { FiChevronDown } from "react-icons/fi";
+import { IDE_CHROME_COPY, fileList, mainPage } from "../../constants/constants";
 import ProjectFillter from "../projectFillter/ProjectFillter";
-import Project from "../project/Project";
 import ContactSection from "../contactSection/ContactSection";
-import ContactForm from "../contactForm/ContactForm";
+import { OpenableFileKey, isOpenableFileKey } from "../mainSection/workspaceTabs";
 
 type FolderStructureProps = {
   folderTitle: string;
-  setShowTabBar: Dispatch<SetStateAction<ChildrenType[]>>;
-  showTabBar: ChildrenType[];
   selectedKey: Key[];
-  setSelectdKey: Dispatch<SetStateAction<Key[]>>;
+  onOpenFile: (fileKey: OpenableFileKey) => void;
+  onClose: () => void;
   fillterOptions: string[];
   getFillter: (option: string) => void;
 };
 
+const SIDEBAR_HEADERS: Record<string, string> = {
+  [mainPage.personal]: IDE_CHROME_COPY.sidebarHeaders.explorer,
+  [mainPage.project]: IDE_CHROME_COPY.sidebarHeaders.projects,
+  [mainPage.contact]: IDE_CHROME_COPY.sidebarHeaders.contact,
+};
+
+/** Explorer tree data derived from the (never mutated) `fileList` constant. */
+const TREE_DATA: TreeDataNode[] = fileList.map((folder) => ({
+  title: folder.title,
+  key: folder.key,
+  children: folder.children.map((file) => ({
+    title: file.title,
+    key: file.key,
+    isLeaf: true,
+  })),
+}));
+
+const EXPLORER_TREE_THEME = { token: { fontFamily: "var(--font-mono)" } };
+
 const FolderStructure = ({
   folderTitle,
-  setShowTabBar,
-  showTabBar,
-  setSelectdKey,
   selectedKey,
+  onOpenFile,
+  onClose,
   getFillter,
   fillterOptions,
 }: FolderStructureProps) => {
-  const [expandTree, setExpandTree] = useState<Key[]>([]);
-  const fileListChildren = fileList.map((item) => {
-    return item.children;
-  });
-  const updatedData: TreeDataNode[] = fileList.map((item) => {
-    const { children } = item;
-    const updateChildren = children.map((child) => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { component, ...rest } = child;
+  // bio/ is open by default so about-me.md is visible without an extra click.
+  const [expandTree, setExpandTree] = useState<Key[]>(["bio"]);
 
-      return rest;
-    });
-    return { ...item, children: updateChildren };
-  });
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const onSelect: TreeProps["onSelect"] = (selectedKeys, info) => {
-    const currentKey = info?.node?.key;
-    console.log("selectedKeys", selectedKeys);
-    console.log("selected", info);
-    if (expandTree.includes(info?.node?.key)) {
-      setExpandTree((prev) => prev.filter((key) => key !== info?.node?.key));
-    } else {
-      setExpandTree((prev) => [...prev, info?.node?.key]);
+  const onSelect: TreeProps["onSelect"] = (_selectedKeys, info) => {
+    const { key, children } = info.node;
+    if (children) {
+      setExpandTree((current) =>
+        current.includes(key)
+          ? current.filter((expanded) => expanded !== key)
+          : [...current, key]
+      );
+      return;
     }
-
-    if (currentKey && !info?.node?.children) {
-      setSelectdKey(selectedKeys);
-      const isFileExit = showTabBar.find((item) => item.key === currentKey);
-      if (isFileExit) {
-        const activeCurrentFile = showTabBar.map((item) => {
-          if (item.key !== currentKey) {
-            item.isActive = false;
-          } else {
-            item.isActive = true;
-          }
-          return item;
-        });
-        return setShowTabBar(activeCurrentFile);
-      }
-      const listKey = fileListChildren.flat();
-      const listKeyResult = listKey.filter((item) => {
-        item.isActive = false;
-        if (item.key === currentKey) {
-          return (item.isActive = true);
-        }
-      });
-      const deActiveCurrentTab = showTabBar.map((tab) => {
-        tab.isActive = false;
-        return tab;
-      });
-      return setShowTabBar([...deActiveCurrentTab, ...listKeyResult]);
-    }
+    if (isOpenableFileKey(key)) onOpenFile(key);
   };
 
-  const addProjectPage = useCallback(
-    (title: string): ChildrenType[] => {
-      const projectsTab: ChildrenType = {
-        title: title,
-        key: mainPage.project,
-        component: <Project myProjects={projectList} />,
-        isActive: true,
-      };
-      const newTabBar = showTabBar.map((tab) => {
-        tab.isActive = false;
-        return tab;
-      });
-      const addNewTabBar: ChildrenType[] = [...newTabBar, projectsTab];
-
-      return addNewTabBar;
-    },
-    [showTabBar, fillterOptions]
-  );
-  const addContactPage = useCallback(
-    (title: string): ChildrenType[] => {
-      const contactTab: ChildrenType = {
-        title: title,
-        key: mainPage.contact,
-        component: <ContactForm />,
-        isActive: true,
-      };
-      const newTabBar = showTabBar.map((tab) => {
-        tab.isActive = false;
-        return tab;
-      });
-      const addNewTabBar: ChildrenType[] = [...newTabBar, contactTab];
-      return addNewTabBar;
-    },
-    [showTabBar]
-  );
-  const isProjectPageExit = showTabBar.find(
-    (tab) => tab.title === mainPage.project
-  );
-  const isContactPageExit = showTabBar.find(
-    (tab) => tab.title === mainPage.contact
-  );
-
-  const showFolderByTitle = useCallback(() => {
-    let tree: ReactNode = null;
-    switch (folderTitle) {
-      case mainPage.project:
-        tree = (
-          <ProjectFillter
-            getFillter={getFillter}
-            fillterOptions={fillterOptions}
-          />
-        );
-
-        break;
-      case mainPage.contact:
-        tree = <ContactSection />;
-        break;
-      default:
-        tree = (
+  let sidebarBody: ReactNode;
+  switch (folderTitle) {
+    case mainPage.project:
+      sidebarBody = (
+        <ProjectFillter getFillter={getFillter} fillterOptions={fillterOptions} />
+      );
+      break;
+    case mainPage.contact:
+      sidebarBody = <ContactSection />;
+      break;
+    default:
+      sidebarBody = (
+        <ConfigProvider theme={EXPLORER_TREE_THEME}>
           <Tree
             className="folder-structure"
-            blockNode={true}
-            switcherIcon={<DownOutlined />}
+            blockNode
+            switcherIcon={<FiChevronDown aria-hidden="true" />}
             onSelect={onSelect}
-            treeData={updatedData}
+            onExpand={setExpandTree}
+            treeData={TREE_DATA}
             expandedKeys={expandTree}
             selectedKeys={selectedKey}
-            defaultSelectedKeys={selectedKey}
           />
-        );
-        break;
-    }
-    return tree;
-  }, [folderTitle, expandTree, onSelect, selectedKey, updatedData]);
-  useEffect(() => {
-    if (!isProjectPageExit && folderTitle === mainPage.project) {
-      showFolderByTitle();
-      const addingPage = addProjectPage(folderTitle);
-      setShowTabBar(addingPage);
-    }
-    if (!isContactPageExit && folderTitle === mainPage.contact) {
-      showFolderByTitle();
-      const addingPage = addContactPage(folderTitle);
-      setShowTabBar(addingPage);
-    }
-  }, [
-    folderTitle,
-    addProjectPage,
-    isProjectPageExit,
-    showFolderByTitle,
-    setShowTabBar,
-    addContactPage,
-    isContactPageExit,
-  ]);
+        </ConfigProvider>
+      );
+  }
 
   return (
-    <section className="folder-structure-wrap">
-      <div className="title">{folderTitle}</div>
-      <div className="folder-wrap">{showFolderByTitle()}</div>
-    </section>
+    <>
+      <button
+        type="button"
+        className="sidebar-backdrop"
+        aria-label="Close sidebar"
+        onClick={onClose}
+      />
+      <aside className="folder-structure-wrap" aria-label={folderTitle}>
+        <h2 className="sidebar-title">{SIDEBAR_HEADERS[folderTitle] ?? folderTitle}</h2>
+        <div className="folder-wrap">{sidebarBody}</div>
+      </aside>
+    </>
   );
 };
 

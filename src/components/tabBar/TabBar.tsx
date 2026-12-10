@@ -1,44 +1,42 @@
-import { Dispatch, Key, SetStateAction } from "react";
+import { Key } from "react";
+import { FiX } from "react-icons/fi";
 import { ChildrenType } from "../../constants/constants";
 import "./TabBar.css";
 
 export type TabBarProps = {
-  tabChildren: ChildrenType[];
-  handleCloseTab: (
-    key: Key,
-    event: React.MouseEvent<HTMLButtonElement>
-  ) => void;
-  activeFileToShow: (key: Key) => void;
-  selectedKey: Key[];
-  setSelectdKey: Dispatch<SetStateAction<Key[]>>;
+  tabs: ChildrenType[];
+  onSelectTab: (key: Key) => void;
+  onCloseTab: (key: Key) => void;
 };
-const TabBar = ({
-  tabChildren,
-  handleCloseTab,
-  activeFileToShow,
-}: TabBarProps) => {
+
+const TabBar = ({ tabs, onSelectTab, onCloseTab }: TabBarProps) => {
   return (
-    <div className="tab-bar-wrap">
-      {tabChildren &&
-        tabChildren?.map((tabs) => (
-          <div
-            id={String(tabs.key)}
-            key={tabs.key}
-            className={` ${
-              tabs.isActive ? "active-tab-container" : null
-            } tab-container `}
-            onClick={() => activeFileToShow(tabs.key)}
+    <div className="tab-bar-wrap" role="tablist" aria-label="Open files">
+      {tabs.map((tab) => (
+        <div
+          key={tab.key}
+          role="presentation"
+          className={`tab-container${tab.isActive ? " active-tab-container" : ""}`}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab.isActive}
+            className="tab-select"
+            onClick={() => onSelectTab(tab.key)}
           >
-            <span>{tabs.title}</span>{" "}
-            <button
-              type="button"
-              onClick={(event) => handleCloseTab(tabs.key, event)}
-              className="close-mark"
-            >
-              &#10006;
-            </button>
-          </div>
-        ))}
+            {tab.title}
+          </button>
+          <button
+            type="button"
+            className="close-mark"
+            aria-label={`Close ${tab.title}`}
+            onClick={() => onCloseTab(tab.key)}
+          >
+            <FiX aria-hidden="true" />
+          </button>
+        </div>
+      ))}
     </div>
   );
 };

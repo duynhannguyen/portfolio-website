@@ -1,18 +1,13 @@
 .content-section-container {
-  height: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
 }
+
 .content-section-container .content-section-wrap {
-  height: calc(100vh - 11rem);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  min-width: 100%;
 }
-.content-section-container .tab-bar-section {
-  height: 3.2rem;
-  width: 100%;
-}
-@media (max-width: 640px) {
-  .content-section-container .tab-bar-section {
-    height: 5rem;
-    scrollbar-width: none;
-  }
-}/*# sourceMappingURL=ContentSection.css.map */

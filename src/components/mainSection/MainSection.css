@@ -1,22 +1,27 @@
 .main-section-wrap {
+  position: relative;
   display: flex;
   height: 100%;
-}
-@media (max-width: 768px) {
-  .main-section-wrap {
-    position: relative;
-    flex-direction: row;
-  }
+  min-height: 0;
 }
 @media (max-width: 640px) {
   .main-section-wrap {
     flex-direction: column;
   }
 }
-.main-section-wrap .content-container {
-  flex-grow: 1;
-}
+
+.main-section-wrap .content-container,
 .main-section-wrap .welcome-container {
-  height: inherit;
-  flex-grow: 1;
-}/*# sourceMappingURL=MainSection.css.map */
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.main-section-wrap .content-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-section-wrap .welcome-container {
+  overflow-y: auto;
+}

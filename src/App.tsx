@@ -8,13 +8,13 @@ import { useTheme } from "./hooks/useTheme";
 
 function App() {
   const { theme, toggleTheme } = useTheme();
-  const [activeFileKey] = useState<TabFileKey>("welcome");
+  const [activeFileKey, setActiveFileKey] = useState<TabFileKey>("welcome");
 
   return (
     <div className="app-wrap">
       <Header />
       <main className="body-section">
-        <MainSection />
+        <MainSection onActiveFileChange={setActiveFileKey} />
       </main>
       <Footer
         activeFileKey={activeFileKey}

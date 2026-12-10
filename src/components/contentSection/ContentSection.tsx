@@ -1,70 +1,39 @@
-import { Dispatch, Fragment, Key, SetStateAction, useEffect } from "react";
-import { ChildrenType, mainPage, projectList } from "../../constants/constants";
+import { Key } from "react";
+import { ChildrenType, projectList } from "../../constants/constants";
 import TabBar from "../tabBar/TabBar";
 import "./ContentSection.css";
 import Project from "../project/Project";
 
 type ContentSectionProps = {
-  showTabBar: ChildrenType[];
-  setShowTabBar: Dispatch<SetStateAction<ChildrenType[]>>;
-  activeFileToShow: (key: Key) => void;
-  handleCloseTab: (
-    key: Key,
-    event: React.MouseEvent<HTMLButtonElement>
-  ) => void;
-  selectedKey: Key[];
-  setSelectdKey: Dispatch<SetStateAction<Key[]>>;
-  folderTitle: string;
+  tabs: ChildrenType[];
+  onSelectTab: (key: Key) => void;
+  onCloseTab: (key: Key) => void;
   myProjects: typeof projectList;
 };
 
 const ContentSection = ({
-  showTabBar,
-  handleCloseTab,
-  activeFileToShow,
-  setSelectdKey,
-  selectedKey,
+  tabs,
+  onSelectTab,
+  onCloseTab,
   myProjects,
-  setShowTabBar,
 }: ContentSectionProps) => {
-  const findProjectPageInTabList = showTabBar.find(
-    (page) => page.title === mainPage.project
-  );
-
-  useEffect(() => {
-    if (findProjectPageInTabList) {
-      updatePropsOfProjectPage();
-    }
-  }, [myProjects, findProjectPageInTabList]);
-  const updatePropsOfProjectPage = () => {
-    const duplicateTabBar = [...showTabBar];
-    const ProjectPageIndex = duplicateTabBar.findIndex((item) => item.isActive);
-    duplicateTabBar[ProjectPageIndex].component = (
-      <Project myProjects={myProjects} />
-    );
-    setShowTabBar(duplicateTabBar);
-  };
+  const activeTab = tabs.find((tab) => tab.isActive);
 
   return (
-    <nav className="content-section-container">
-      <div className="tab-bar-section">
-        {" "}
-        <TabBar
-          tabChildren={showTabBar}
-          activeFileToShow={activeFileToShow}
-          handleCloseTab={handleCloseTab}
-          setSelectdKey={setSelectdKey}
-          selectedKey={selectedKey}
-        />{" "}
+    <div className="content-section-container">
+      <TabBar
+        tabs={tabs}
+        onSelectTab={onSelectTab}
+        onCloseTab={onCloseTab}
+      />
+      <div className="content-section-wrap" role="tabpanel">
+        {activeTab?.key === "projects" ? (
+          <Project myProjects={myProjects} />
+        ) : (
+          activeTab?.component
+        )}
       </div>
-      <div className="content-section-wrap">
-        {showTabBar.map((file) => {
-          if (file.isActive) {
-            return <Fragment key={file.key}> {file.component} </Fragment>;
-          }
-        })}
-      </div>
-    </nav>
+    </div>
   );
 };
 

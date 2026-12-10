@@ -7,22 +7,21 @@ type ActivityBarProps = NavigateSectionProps;
 const ActivityBar = ({ clickToFolded, folderTitle }: ActivityBarProps) => {
   return (
     <div className="activity-bar-wrap">
-      {iconList.map((item) => (
-        <div
-          style={
-            folderTitle === item.title ? { color: "#ffffffab" } : undefined
-          }
-          onClick={() => clickToFolded(item.title)}
-          className="icon-element"
-          key={item.title}
-        >
-          {" "}
-          {item.icon}
-          {folderTitle === item.title ? (
-            <div className="active-icon "></div>
-          ) : null}
-        </div>
-      ))}
+      {iconList.map((item) => {
+        const isActive = folderTitle === item.title;
+        return (
+          <button
+            type="button"
+            key={item.title}
+            className={`icon-element${isActive ? " is-active" : ""}`}
+            aria-label={item.title}
+            aria-pressed={isActive}
+            onClick={() => clickToFolded(item.title)}
+          >
+            {item.icon}
+          </button>
+        );
+      })}
     </div>
   );
 };

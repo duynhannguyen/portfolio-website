@@ -1,136 +1,130 @@
-import { Key, ReactNode, useState } from "react";
+import { Key, useEffect, useMemo, useState } from "react";
 import ContentSection from "../contentSection/ContentSection";
 import NavigateSection from "../navigateSection/NavigateSection";
 import "./MainSection.css";
 import FolderStructure from "../folderStructure/FolderStructure";
-import { ChildrenType, mainPage, projectList } from "../../constants/constants";
+import {
+  ChildrenType,
+  TabFileKey,
+  WORKSPACE_FILES,
+  fileList,
+  mainPage,
+  projectList,
+} from "../../constants/constants";
 import WelcomePage from "../welcomePage/WelcomePage";
+import ContactForm from "../contactForm/ContactForm";
+import {
+  OpenableFileKey,
+  closeTab,
+  getActiveFileKey,
+  isTabFileKey,
+  openOrFocusTab,
+} from "./workspaceTabs";
 
-export type FolderTitleInitState = {
-  title: string;
-  component: ReactNode;
+export type MainSectionProps = {
+  onActiveFileChange?: (fileKey: TabFileKey) => void;
 };
 
-const MainSection = () => {
+/** Activity Bar views that open their own file when selected. */
+const VIEW_FILE: Record<string, OpenableFileKey | undefined> = {
+  [mainPage.project]: "projects",
+  [mainPage.contact]: "contact",
+};
+
+const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
+  const { filename } = WORKSPACE_FILES[fileKey];
+  switch (fileKey) {
+    case "projects":
+      // ContentSection renders the filtered projects for this tab.
+      return { key: fileKey, title: filename, isActive: true };
+    case "contact":
+      return {
+        key: fileKey,
+        title: filename,
+        component: <ContactForm />,
+        isActive: true,
+      };
+    case "about-me": {
+      const file = fileList
+        .flatMap((folder) => folder.children)
+        .find((child) => child.key === fileKey);
+      return {
+        key: fileKey,
+        title: filename,
+        component: file?.component,
+        isActive: true,
+      };
+    }
+  }
+};
+
+const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
   const [folderTitle, setFolderTitle] = useState("");
-  const [showTabBar, setShowTabBar] = useState<ChildrenType[]>([]);
-  const [selectedKey, setSelectdKey] = useState<Key[]>([]);
+  const [tabs, setTabs] = useState<ChildrenType[]>([]);
   const [fillterOptions, setFillterOptions] = useState<string[]>([]);
-  const [myProjects, setMyProjects] = useState(projectList);
+
+  const activeFileKey = getActiveFileKey(tabs);
+  const activeTab = tabs.find((tab) => tab.isActive);
+  const selectedKey: Key[] = activeTab ? [activeTab.key] : [];
+
+  const myProjects = useMemo(
+    () =>
+      projectList.filter((project) =>
+        fillterOptions.every((option) => project.projectTag.includes(option))
+      ),
+    [fillterOptions]
+  );
+
+  useEffect(() => {
+    onActiveFileChange?.(activeFileKey);
+  }, [activeFileKey, onActiveFileChange]);
+
+  /** Keeps an open sidebar on the section that owns the newly active file. */
+  const syncSidebarTo = (fileKey: TabFileKey) => {
+    setFolderTitle((current) =>
+      current ? WORKSPACE_FILES[fileKey].sidebarSection : current
+    );
+  };
+
+  const openWorkspaceFile = (fileKey: OpenableFileKey) => {
+    setTabs((current) => openOrFocusTab(current, createWorkspaceTab(fileKey)));
+    setFolderTitle(WORKSPACE_FILES[fileKey].sidebarSection);
+  };
 
   const clickToFolded = (title: string) => {
     if (folderTitle === title) {
       setFolderTitle("");
       return;
     }
-    const showMainPage = showTabBar.map((page) => {
-      page.isActive = false;
-      if (page.key === title) {
-        page.isActive = true;
-      }
-      return page;
-    });
-    setShowTabBar(showMainPage);
     setFolderTitle(title);
-  };
-  const activeFileToShow = (key: Key) => {
-    const currentFileIndex = showTabBar.findIndex((tab) => tab.key === key);
-    const updateActiveFile = [...showTabBar];
-    updateActiveFile[currentFileIndex].isActive = true;
-    const showOnlyActiveFile = updateActiveFile.map((tab) => {
-      if (tab.key !== key) {
-        tab.isActive = false;
-      }
-      return tab;
-    });
-    Object.entries(mainPage).forEach(([mainKey, value]) => {
-      mainKey;
-      if (value === key) {
-        setFolderTitle(value);
-      }
-    });
-    if (key !== mainPage.project && key !== mainPage.contact) {
-      setFolderTitle(mainPage.personal);
-    }
-
-    setShowTabBar(showOnlyActiveFile);
-    setSelectdKey([key]);
-  };
-  const handleCloseTab = (
-    key: Key,
-    event: React.MouseEvent<HTMLButtonElement>
-  ) => {
-    event.stopPropagation();
-    const currentFileIndex = showTabBar.findIndex((tab) => tab.key === key);
-    const lastTabIndex = showTabBar.length - 1 === currentFileIndex;
-    if (showTabBar[currentFileIndex].isActive && lastTabIndex) {
-      const showLastFile = showTabBar.map((tabs, index) => {
-        tabs.isActive = false;
-        if (index === showTabBar.length - 2) {
-          return { ...tabs, isActive: true };
-        }
-        return tabs;
-      });
-      const removeCurrentFile = showLastFile.filter((tab) => tab.key !== key);
-      setShowTabBar(removeCurrentFile);
-      setFolderTitle("");
-      if (showLastFile.length === 1) {
-        setSelectdKey([]);
-        return;
-      }
-      return setSelectdKey([showLastFile[showLastFile.length - 2].key]);
-    }
-    if (showTabBar[currentFileIndex].isActive && !lastTabIndex) {
-      const removeCurrentFile = showTabBar.filter((tab) => tab.key !== key);
-      const showLastFile = removeCurrentFile.map((tabs, index) => {
-        tabs.isActive = false;
-        if (index === removeCurrentFile.length - 1) {
-          return { ...tabs, isActive: true };
-        }
-        return tabs;
-      });
-
-      setFolderTitle("");
-      setShowTabBar(showLastFile);
-      if (showLastFile.length === 1) {
-        setSelectdKey([]);
-        return;
-      }
-      return setSelectdKey([showLastFile[showLastFile.length - 1].key]);
-    }
-    if (!showTabBar[currentFileIndex].isActive) {
-      const closeTab = showTabBar.filter((tab) => tab.key !== key);
-      return setShowTabBar(closeTab);
-    }
-  };
-
-  const getFillter = (option: string) => {
-    if (fillterOptions.includes(option)) {
-      const exitFillterOptions = fillterOptions.filter(
-        (item) => item !== option
+    const fileKey = VIEW_FILE[title];
+    if (fileKey) {
+      setTabs((current) =>
+        openOrFocusTab(current, createWorkspaceTab(fileKey))
       );
-      const removeFilterResult = projectList.filter((project) => {
-        return exitFillterOptions.every((item) => {
-          return project.projectTag.includes(item);
-        });
-      });
-      setMyProjects(removeFilterResult);
-      setFillterOptions(exitFillterOptions);
-    } else {
-      const filterArray = [...fillterOptions, option];
-      updateFillterResult(filterArray);
-      setFillterOptions((prev) => [...prev, option]);
     }
   };
 
-  const updateFillterResult = (filterResult: string[]) => {
-    const filtering = projectList.filter((project) => {
-      return filterResult.every((item) => {
-        return project.projectTag.includes(item);
-      });
-    });
+  const selectTab = (key: Key) => {
+    const target = tabs.find((tab) => tab.key === key);
+    if (!target) return;
+    setTabs(openOrFocusTab(tabs, target));
+    if (isTabFileKey(key)) syncSidebarTo(key);
+  };
 
-    setMyProjects(filtering);
+  const closeTabByKey = (key: Key) => {
+    const remaining = closeTab(tabs, key);
+    setTabs(remaining);
+    const nextActive = getActiveFileKey(remaining);
+    if (nextActive !== "welcome") syncSidebarTo(nextActive);
+  };
+
+  const toggleFillter = (option: string) => {
+    setFillterOptions((current) =>
+      current.includes(option)
+        ? current.filter((item) => item !== option)
+        : [...current, option]
+    );
   };
 
   return (
@@ -140,37 +134,28 @@ const MainSection = () => {
         folderTitle={folderTitle}
       />
 
-      <div className={`${folderTitle ? "folder-expand" : "folder-collaspe"}`}>
-        {folderTitle && (
-          <FolderStructure
-            showTabBar={showTabBar}
-            setShowTabBar={setShowTabBar}
-            folderTitle={folderTitle}
-            setSelectdKey={setSelectdKey}
-            selectedKey={selectedKey}
-            getFillter={getFillter}
-            fillterOptions={fillterOptions}
-          />
-        )}
-      </div>
-
-      {showTabBar.length === 0 && (
-        <section className="welcome-container">
-          {" "}
-          <WelcomePage />{" "}
-        </section>
+      {folderTitle && (
+        <FolderStructure
+          folderTitle={folderTitle}
+          selectedKey={selectedKey}
+          onOpenFile={openWorkspaceFile}
+          onClose={() => setFolderTitle("")}
+          getFillter={toggleFillter}
+          fillterOptions={fillterOptions}
+        />
       )}
-      {showTabBar.length > 0 && (
+
+      {tabs.length === 0 ? (
+        <section className="welcome-container">
+          <WelcomePage />
+        </section>
+      ) : (
         <section className="content-container">
           <ContentSection
-            handleCloseTab={handleCloseTab}
-            activeFileToShow={activeFileToShow}
-            showTabBar={showTabBar}
-            setSelectdKey={setSelectdKey}
-            selectedKey={selectedKey}
-            folderTitle={folderTitle}
+            tabs={tabs}
             myProjects={myProjects}
-            setShowTabBar={setShowTabBar}
+            onSelectTab={selectTab}
+            onCloseTab={closeTabByKey}
           />
         </section>
       )}

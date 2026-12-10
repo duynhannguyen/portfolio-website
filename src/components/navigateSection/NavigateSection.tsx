@@ -10,7 +10,7 @@ const NavigateSection = ({
   folderTitle,
 }: NavigateSectionProps) => {
   return (
-    <nav className="navigate-section-wrap">
+    <nav className="navigate-section-wrap" aria-label="Activity bar">
       <ActivityBar clickToFolded={clickToFolded} folderTitle={folderTitle} />
     </nav>
   );
