@@ -34,7 +34,6 @@
   --border-strong: rgba(27, 45, 50, 0.20);
   --border-control: #75888D;
   --border-statusbar: rgba(133, 206, 209, 0.40);
-  --shadow-card-hover: 0 10px 24px -6px rgba(22, 39, 44, 0.10);
 
   /* Status */
   --status-success: #1F7A5C;
@@ -85,7 +84,6 @@
   --border-strong: rgba(236, 243, 243, 0.18);
   --border-control: #657E83;
   --border-statusbar: rgba(236, 243, 243, 0.09);
-  --shadow-card-hover: 0 12px 28px -6px rgba(6, 14, 17, 0.45);
 
   /* Status */
   --status-success: #5CD1A7;

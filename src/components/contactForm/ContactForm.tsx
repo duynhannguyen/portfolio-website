@@ -230,9 +230,9 @@ const ContactForm = () => {
         )}
       </div>
       {!isNarrow && (
-        <aside className="contact-form__aside">
+        <div className="contact-form__aside">
           <ContactPreview code={previewCode} collapsible={false} />
-        </aside>
+        </div>
       )}
     </div>
   );

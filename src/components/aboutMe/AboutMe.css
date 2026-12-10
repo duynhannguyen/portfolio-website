@@ -184,7 +184,6 @@
   color: var(--accent-on-fill);
   font-size: 0.9375rem;
   font-weight: 600;
-  transition: background-color 0.15s ease;
 }
 
 .about-me-cv:focus-visible {
@@ -199,6 +198,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .about-me {
     animation: about-me-enter 0.3s ease-out both;
+  }
+
+  .about-me-cv {
+    transition: background-color 0.15s ease;
   }
 
   .about-me-card-chevron {
