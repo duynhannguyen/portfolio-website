@@ -17,6 +17,56 @@ export const CONTACT_FORM_LIMITS = {
   delayedNoticeMs: 20000,
 } as const;
 
+export type ContactFormStatus = "Idle" | "Delayed" | "Success" | "Error";
+
+export const CONTACT_FORM_COPY = {
+  formAriaLabel: "Contact form",
+  previewAriaLabel: "Live message preview",
+  sidebarAriaLabel: "Direct contact",
+  fields: {
+    name: "_name",
+    email: "_email",
+    message: "_message",
+  },
+  validation: {
+    required: "This field is required.",
+    invalidEmail: "Enter a valid email address.",
+  },
+  submitLabel: "Send message",
+  submittingLabel: "Sending",
+  delayedNotice:
+    "This is taking longer than usual. The server may be waking up, so please keep this page open.",
+  errorNotice:
+    "Unable to send your message right now. Your text is still here, so please try again in a moment.",
+  success: {
+    title: "Message sent",
+    body: "Thank you for reaching out. I will reply as soon as I can.",
+    resetLabel: "Send another message",
+  },
+} as const;
+
+export const CONTACT_PREVIEW_DATE_FORMAT = {
+  locale: "en-US",
+  options: { weekday: "short", day: "numeric", month: "short" },
+} as const satisfies { locale: string; options: Intl.DateTimeFormatOptions };
+
+export const buildContactPreviewCode = (
+  values: { name?: string; email?: string; message?: string },
+  formattedDate: string,
+) => `const button = document.querySelector("#sendBtn");
+
+const message = {
+  name: "${values.name ?? ""}",
+  email: "${values.email ?? ""}",
+  message: "${values.message ?? ""}",
+  date: "${formattedDate}",
+};
+
+button.addEventListener("click", () => {
+  form.send(message);
+});
+`;
+
 export type TabFileKey = "welcome" | "about-me" | "projects" | "contact";
 export type TabLanguage = "TSX" | "MD" | "TS";
 

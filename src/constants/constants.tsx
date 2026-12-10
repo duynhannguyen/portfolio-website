@@ -9,13 +9,16 @@ import type {
   TabLanguage as PortfolioTabLanguage,
   ThemeMode as PortfolioThemeMode,
   WorkspaceFileMeta as PortfolioWorkspaceFileMeta,
+  ContactFormStatus as PortfolioContactFormStatus,
 } from "./portfolio.constant";
 
 export {
   ABOUT_ME_META,
   ABOUT_ME_SECTIONS,
+  CONTACT_FORM_COPY,
   CONTACT_FORM_LIMITS,
   CONTACT_INFO,
+  CONTACT_PREVIEW_DATE_FORMAT,
   CV_PATH,
   DEFAULT_THEME,
   GITHUB_URL,
@@ -25,8 +28,10 @@ export {
   THEME_STORAGE_KEY,
   WELCOME_COPY,
   WORKSPACE_FILES,
+  buildContactPreviewCode,
 } from "./portfolio.constant";
 
+export type ContactFormStatus = PortfolioContactFormStatus;
 export type AboutMeSection = PortfolioAboutMeSection;
 export type TabFileKey = PortfolioTabFileKey;
 export type TabLanguage = PortfolioTabLanguage;

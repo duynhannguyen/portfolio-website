@@ -1,8 +1,0 @@
-@import "../../variables";
-@import "../../mixin";
-
-.footer-wrap {
-  height: 3.8rem;
-  @include drawBorder($top: "true", $bcolor: $borderDarkMode);
-  padding: 0.8rem 2rem;
-}

@@ -1,24 +1,34 @@
 import { useForm } from "react-hook-form";
 import "./ContactForm.css";
-import "highlight.js/styles/base16/atelier-sulphurpool.css";
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Highlight from "react-highlight";
+import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import {
+  CONTACT_FORM_COPY,
+  CONTACT_FORM_LIMITS,
+  CONTACT_PREVIEW_DATE_FORMAT,
+  buildContactPreviewCode,
+} from "../../constants/constants";
+import type { ContactFormStatus } from "../../constants/constants";
 import MailAPI from "../../services/mailAPI";
 import Loading from "../loading/Loading";
+
 export type FormEmailValues = {
   name?: string;
   email?: string;
   message?: string;
 };
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const ContactForm = () => {
-  const [inputValue, setInputValue] = useState<FormEmailValues | undefined>({
+  const [inputValue, setInputValue] = useState<FormEmailValues>({
     name: "",
     email: "",
     message: "",
   });
-  const [formError, setFormError] = useState("");
-  const [sendMailStatus, setSendMailStatus] = useState("");
+  const [status, setStatus] = useState<ContactFormStatus>("Idle");
+  const delayedTimer = useRef<ReturnType<typeof setTimeout>>();
   const {
     register,
     handleSubmit,
@@ -47,167 +57,172 @@ const ContactForm = () => {
     };
   }, [watch]);
 
-  const date = new Date();
-  const option: {
-    weekday: "short" | "long" | "narrow";
-    day: "numeric" | "2-digit" | undefined;
-    month: "short" | "long" | "narrow";
-  } = { weekday: "short", day: "numeric", month: "short" };
-  const formattedDate = date.toLocaleDateString("en-US", option);
+  useEffect(() => () => clearTimeout(delayedTimer.current), []);
+
+  const formattedDate = new Date().toLocaleDateString(
+    CONTACT_PREVIEW_DATE_FORMAT.locale,
+    CONTACT_PREVIEW_DATE_FORMAT.options,
+  );
 
   const onSubmit = async (data: FormEmailValues) => {
-    const timeout = setTimeout(() => {
-      setSendMailStatus("Delayed");
-    }, 20000);
+    setStatus("Idle");
+    delayedTimer.current = setTimeout(() => {
+      setStatus("Delayed");
+    }, CONTACT_FORM_LIMITS.delayedNoticeMs);
     try {
-      setFormError("");
-      setSendMailStatus("");
-      const sendMail = await MailAPI.sendMail(data);
-      if (sendMail.status === 200) {
-        setSendMailStatus("Success");
-      }
-      if (sendMail.status !== 200) {
-        throw new Error(sendMail.data);
-      }
-    } catch (error) {
-      console.log("error", error);
-      if (error instanceof Error) {
-        const stringifyError = String(error);
-        setFormError(stringifyError);
-        clearTimeout(timeout);
-      }
-    } finally {
+      await MailAPI.sendMail(data);
       reset();
-      clearTimeout(timeout);
-      setSendMailStatus("Success");
+      setStatus("Success");
+    } catch {
+      setStatus("Error");
+    } finally {
+      clearTimeout(delayedTimer.current);
     }
   };
 
+  const nameErrorId = "contact-name-error";
+  const emailErrorId = "contact-email-error";
+  const messageErrorId = "contact-message-error";
+
   return (
     <div className="contact-form">
-      <div className=" contact-form__submit ">
-        {sendMailStatus === "Success" ? (
-          <div className="email-noti">
-            <h3 className="email-noti-title">Thank you!&#x1F918; </h3>
-            <p className="email-noti-message">
-              {" "}
-              Your message has been send. I will reply as soon as possiable I
-              can !
-            </p>
+      <div className="contact-form__submit">
+        {status === "Success" ? (
+          <div className="email-noti" role="status">
+            <FiCheckCircle className="email-noti-icon" aria-hidden="true" />
+            <h3 className="email-noti-title">{CONTACT_FORM_COPY.success.title}</h3>
+            <p className="email-noti-message">{CONTACT_FORM_COPY.success.body}</p>
             <button
               type="button"
               onClick={() => {
-                setSendMailStatus("");
+                setStatus("Idle");
               }}
               className="email-noti-btn"
             >
-              send-new-message
+              {CONTACT_FORM_COPY.success.resetLabel}
             </button>
           </div>
         ) : (
-          <>
-            <form onSubmit={handleSubmit(onSubmit)} className="form-submit">
-              {formError && (
-                <span className="form-submit__error-text"> {formError} </span>
-              )}
-              {sendMailStatus === "Delayed" && (
-                <span className="form-submit__error-text__warning">
-                  {" "}
-                  This response is taking longer than normal, please wait
-                  &#128549;{" "}
-                </span>
-              )}
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="form-submit"
+            aria-label={CONTACT_FORM_COPY.formAriaLabel}
+            noValidate
+          >
+            {status === "Error" && (
+              <p
+                role="alert"
+                className="form-submit__banner form-submit__banner--error"
+              >
+                {CONTACT_FORM_COPY.errorNotice}
+              </p>
+            )}
+            {status === "Delayed" && (
+              <p
+                role="status"
+                className="form-submit__banner form-submit__banner--warning"
+              >
+                {CONTACT_FORM_COPY.delayedNotice}
+              </p>
+            )}
+
+            <div className="form-submit__field">
               <label className="form-submit__label" htmlFor="name-input">
-                _name:
+                {CONTACT_FORM_COPY.fields.name}
               </label>
               <input
                 {...register("name", {
-                  required: "This input is required",
+                  required: CONTACT_FORM_COPY.validation.required,
                 })}
                 className="form-submit__input"
-                placeholder=""
                 id="name-input"
                 type="text"
+                autoComplete="name"
                 aria-invalid={errors.name ? "true" : "false"}
+                aria-describedby={errors.name ? nameErrorId : undefined}
               />
-              <div className="form-submit__error">
-                {errors.name && (
-                  <p className="form-submit__error-text">
-                    {" "}
-                    {errors.name.message}{" "}
-                  </p>
-                )}
-              </div>
+              {errors.name && (
+                <p id={nameErrorId} className="form-submit__error-text">
+                  {errors.name.message}
+                </p>
+              )}
+            </div>
 
+            <div className="form-submit__field">
               <label className="form-submit__label" htmlFor="email-input">
-                _email:
+                {CONTACT_FORM_COPY.fields.email}
               </label>
               <input
                 {...register("email", {
-                  required: "This input is required",
-                  pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  required: CONTACT_FORM_COPY.validation.required,
+                  pattern: {
+                    value: EMAIL_PATTERN,
+                    message: CONTACT_FORM_COPY.validation.invalidEmail,
+                  },
                 })}
                 className="form-submit__input"
-                placeholder=""
                 id="email-input"
-                type="text"
+                type="email"
+                autoComplete="email"
+                aria-invalid={errors.email ? "true" : "false"}
+                aria-describedby={errors.email ? emailErrorId : undefined}
               />
-              <div className="form-submit__error">
-                {errors.email && (
-                  <p className="form-submit__error-text">
-                    {" "}
-                    {errors.email.message}{" "}
-                    {errors.email.type === "pattern" &&
-                      "Invalid email address "}
-                  </p>
-                )}
-              </div>
+              {errors.email && (
+                <p id={emailErrorId} className="form-submit__error-text">
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
+
+            <div className="form-submit__field">
               <label className="form-submit__label" htmlFor="message-area">
-                _message:
+                {CONTACT_FORM_COPY.fields.message}
               </label>
               <textarea
                 {...register("message", {
-                  required: "This input is required",
+                  required: CONTACT_FORM_COPY.validation.required,
                 })}
-                maxLength={350}
-                autoFocus
+                id="message-area"
+                maxLength={CONTACT_FORM_LIMITS.messageMaxLength}
                 className="form-submit__textarea"
-              ></textarea>
-              <div className="form-submit__error">
-                {errors.message && (
-                  <p className="form-submit__error-text">
-                    {" "}
-                    {errors.message.message}{" "}
-                  </p>
-                )}
-              </div>
-              <button type="submit" className="form-submit__btn">
-                <div className="form-submit__btn-text">
-                  {isSubmitting ? <Loading /> : "_Send-message"}
-                </div>
-              </button>
-            </form>
-          </>
+                aria-invalid={errors.message ? "true" : "false"}
+                aria-describedby={errors.message ? messageErrorId : undefined}
+              />
+              {errors.message && (
+                <p id={messageErrorId} className="form-submit__error-text">
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="form-submit__btn"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loading />
+                  {CONTACT_FORM_COPY.submittingLabel}
+                </>
+              ) : (
+                <>
+                  {CONTACT_FORM_COPY.submitLabel}
+                  <FiArrowRight aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </form>
         )}
       </div>
-      <div className="contact-form__preview">
-        <Highlight className="preview-code javascript ">
-          {`
-  const button = document.querySelector('#sendBtn')
-
-  const message = {
-    name: "${inputValue?.name}";
-    email: "${inputValue?.email}";
-    message: "${inputValue?.message}";
-    date: "${formattedDate}"
-  }
-  button.addEventListener('click', () => {
-    form.send(message);
-  })
-
-          `}
+      <section
+        className="contact-form__preview"
+        aria-label={CONTACT_FORM_COPY.previewAriaLabel}
+      >
+        <Highlight className="preview-code javascript">
+          {buildContactPreviewCode(inputValue, formattedDate)}
         </Highlight>
-      </div>
+      </section>
     </div>
   );
 };
