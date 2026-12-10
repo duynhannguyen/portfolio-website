@@ -42,7 +42,7 @@ const CodeProfileCard = () => (
       <span className="code-card-dot" aria-hidden="true" />
       <span className="code-card-filename">{WELCOME_COPY.codeCardFilename}</span>
     </figcaption>
-    <pre className="code-card-body">
+    <pre className="code-card-body" tabIndex={0}>
       <code>
         {CODE_LINES.map((line, index) => (
           <span className="code-line" key={index}>

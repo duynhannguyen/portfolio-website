@@ -1,6 +1,6 @@
 import { Key, KeyboardEvent, useEffect, useRef } from "react";
 import { FiX } from "react-icons/fi";
-import { ChildrenType } from "../../constants/constants";
+import { ChildrenType, IDE_CHROME_COPY } from "../../constants/constants";
 import { WORKSPACE_PANEL_ID, getTabId } from "../mainSection/workspaceTabs";
 import "./TabBar.css";
 
@@ -14,8 +14,9 @@ const TabBar = ({ tabs, onSelectTab, onCloseTab }: TabBarProps) => {
   const tabRefs = useRef(new Map<Key, HTMLButtonElement>());
   const refocusActiveTab = useRef(false);
 
-  // After a keyboard action, return focus to the active tab once the new tab
-  // content has mounted (content such as an autofocused field must not steal it).
+  // After a keyboard action (notably Delete, which closes the focused tab),
+  // focus moves to the newly active tab once the tab list has re-rendered, so
+  // keyboard users stay in the tablist.
   useEffect(() => {
     if (!refocusActiveTab.current) return;
     refocusActiveTab.current = false;
@@ -31,6 +32,7 @@ const TabBar = ({ tabs, onSelectTab, onCloseTab }: TabBarProps) => {
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     switch (event.key) {
       case "ArrowRight":
         activateAt((index + 1) % tabs.length);
@@ -55,7 +57,7 @@ const TabBar = ({ tabs, onSelectTab, onCloseTab }: TabBarProps) => {
   };
 
   return (
-    <div className="tab-bar-wrap" role="tablist" aria-label="Open files">
+    <div className="tab-bar-wrap" role="tablist" aria-label={IDE_CHROME_COPY.openFilesLabel}>
       {tabs.map((tab, index) => (
         <div
           key={tab.key}
@@ -83,7 +85,7 @@ const TabBar = ({ tabs, onSelectTab, onCloseTab }: TabBarProps) => {
             type="button"
             tabIndex={-1}
             className="close-mark"
-            aria-label={`Close ${tab.title}`}
+            aria-label={IDE_CHROME_COPY.closeTabLabel(tab.title)}
             onClick={() => onCloseTab(tab.key)}
           >
             <FiX aria-hidden="true" />

@@ -16,14 +16,17 @@ export {
   ABOUT_ME_META,
   ABOUT_ME_SECTIONS,
   CONTACT_FORM_COPY,
+  CONTACT_FORM_ERROR_IDS,
   CONTACT_FORM_LIMITS,
   CONTACT_INFO,
   CONTACT_PREVIEW_DATE_FORMAT,
   CV_PATH,
   DEFAULT_THEME,
+  EMAIL_PATTERN,
   GITHUB_URL,
   IDE_CHROME_COPY,
   MY_LIFE_CODE_DATA,
+  NARROW_VIEWPORT_MAX_WIDTH,
   PROJECTS_COPY,
   THEME_STORAGE_KEY,
   WELCOME_COPY,
@@ -119,7 +122,7 @@ export const projectList = [
       front: "../issue-tracker-img/issue-tracker-img-front.png",
       back: "../issue-tracker-img/issue-tracker-img-back.png",
     },
-    projectDescr: "Manage and track project issues in real time.",
+    projectDescr: "Manage and track project issues.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/issue-tracker",
       live: "https://issue-tracker-rose.vercel.app/",
@@ -153,7 +156,7 @@ export const projectList = [
       back: "../calendar-app-img/calendar-app-back.png",
     },
     projectDescr:
-      "Simple calendar application for creating and managing events.",
+      "A simple calendar that allows adding events.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/calendar-project",
       live: "https://calendar-project-kappa.vercel.app/",
@@ -167,7 +170,7 @@ export const projectList = [
       back: "../password-generator-img/password-generator-back.png",
     },
     projectDescr:
-      "Generate secure passwords based on customizable character options.",
+      "Generate a password based on specific options.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/password-generator",
       live: "https://password-generator-plum-beta.vercel.app/",
@@ -180,7 +183,7 @@ export const projectList = [
       front: "../photo-community-img/photo-commu-front.png",
       back: "../photo-community-img/photo-commu-back.png",
     },
-    projectDescr: "Landing page template for a photography community.",
+    projectDescr: "A landing page for a photo community.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/photo-community-template",
       live: "https://photo-community-template.vercel.app/",
@@ -193,7 +196,7 @@ export const projectList = [
       front: "../social-editor-img/social-editor-front-img.png",
       back: "../social-editor-img/social-editor-back-img.png",
     },
-    projectDescr: "UI template for a social media image editor.",
+    projectDescr: "A template of an image editor.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/social-editor-template",
       live: "https://social-editor-template.vercel.app/",
@@ -207,7 +210,7 @@ export const projectList = [
       back: "../test-bank-img/test_bank_img_back.png",
     },
     projectDescr:
-      "Web platform for creating, organizing, and managing online exams.",
+      "Website for creating exams, organizing exams, and more.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/x19fp-client/",
       live: "https://x19fp-client-cx84.onrender.com/",
@@ -228,7 +231,7 @@ export const projectList = [
       front: "../todo-list-img/todo-list-front.png",
       back: "../todo-list-img/todo-list-back.png",
     },
-    projectDescr: "Minimal task manager for tracking daily to-do items.",
+    projectDescr: "A simple to-do list.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/todo-list",
       live: "https://todo-list-ruddy-beta.vercel.app/",
@@ -242,7 +245,7 @@ export const projectList = [
       back: "../beat-maker-img/beat-maker-back.png",
     },
     projectDescr:
-      "Interactive beat maker for composing rhythms from preset sounds.",
+      "Make beats from given sounds.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/beat-maker",
       live: "https://beat-maker-psi.vercel.app/",

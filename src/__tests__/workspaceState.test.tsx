@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
 import { closeTab, openOrFocusTab } from "../components/mainSection/workspaceTabs";
 import { fileList, type ChildrenType } from "../constants/constants";
@@ -204,5 +204,117 @@ describe("tablist keyboard and ARIA pattern", () => {
     await user.keyboard("{Delete}");
     expect(screen.queryAllByRole("tab")).toHaveLength(0);
     expect(onActiveFileChange).toHaveBeenLastCalledWith("welcome");
+  });
+});
+
+describe("narrow viewport sidebar drawer", () => {
+  const setViewport = (narrow: boolean) => {
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: narrow,
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })) as unknown as typeof window.matchMedia;
+  };
+  const queryDrawer = () => screen.queryByRole("button", { name: "Close sidebar" });
+
+  afterEach(() => {
+    // jsdom does not implement matchMedia; restore that baseline.
+    // @ts-expect-error removing the test-only mock
+    delete window.matchMedia;
+  });
+
+  it("does not open the drawer from the Welcome 'View Projects' action on a narrow viewport", async () => {
+    setViewport(true);
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+
+    await user.click(screen.getByRole("button", { name: /view projects/i }));
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("projects");
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
+  it("does not open the drawer from the Welcome 'About Me' action on a narrow viewport", async () => {
+    setViewport(true);
+    const user = userEvent.setup();
+    render(<MainSection />);
+
+    await user.click(screen.getByRole("button", { name: /about me/i }));
+    expect(screen.getByRole("tab", { name: "about-me.md" })).toBeInTheDocument();
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
+  it("keeps opening the sidebar from Welcome actions on a wide viewport", async () => {
+    setViewport(false);
+    const user = userEvent.setup();
+    render(<MainSection />);
+
+    await user.click(screen.getByRole("button", { name: /view projects/i }));
+    expect(queryDrawer()).toBeInTheDocument();
+  });
+
+  it("closes the open drawer after an Explorer file pick on a narrow viewport", async () => {
+    setViewport(true);
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+
+    await user.click(screen.getByRole("button", { name: /personal info/i }));
+    expect(queryDrawer()).toBeInTheDocument();
+    await user.click(await screen.findByText("about-me.md"));
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
+  it("keeps the sidebar open after an Explorer file pick on a wide viewport", async () => {
+    setViewport(false);
+    const user = userEvent.setup();
+    render(<MainSection />);
+
+    await user.click(screen.getByRole("button", { name: /personal info/i }));
+    await user.click(await screen.findByText("about-me.md"));
+    expect(queryDrawer()).toBeInTheDocument();
+  });
+
+  it("leaves the Activity Bar toggle unchanged on a narrow viewport", async () => {
+    setViewport(true);
+    const user = userEvent.setup();
+    render(<MainSection />);
+
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    expect(queryDrawer()).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+});
+
+describe("tablist modifier keys", () => {
+  it("ignores Alt+ArrowLeft so browser/OS shortcuts keep working", async () => {
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    await user.click(screen.getByRole("button", { name: /contact/i }));
+
+    const contactTab = screen.getByRole("tab", { name: "contact.ts" });
+    contactTab.focus();
+    onActiveFileChange.mockClear();
+
+    const event = new KeyboardEvent("keydown", {
+      key: "ArrowLeft",
+      altKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    contactTab.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(onActiveFileChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("tab", { name: "contact.ts" })).toHaveAttribute("aria-selected", "true");
   });
 });

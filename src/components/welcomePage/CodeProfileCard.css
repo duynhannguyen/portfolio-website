@@ -37,6 +37,12 @@
   tab-size: 2;
 }
 
+/* The card clips overflow, so the focus ring is drawn inside the scroll area. */
+.code-card-body:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
 .code-card-body code {
   display: block;
   width: max-content;
@@ -54,7 +60,7 @@
   box-sizing: content-box;
   padding: 0 16px;
   text-align: right;
-  color: var(--syntax-comment);
+  color: var(--text-muted);
   user-select: none;
 }
 

@@ -1,4 +1,5 @@
 import ActivityBar from "../activityBar/ActivityBar";
+import { IDE_CHROME_COPY } from "../../constants/constants";
 import "./NavigateSection.css";
 export type NavigateSectionProps = {
   folderTitle: string;
@@ -10,7 +11,7 @@ const NavigateSection = ({
   folderTitle,
 }: NavigateSectionProps) => {
   return (
-    <nav className="navigate-section-wrap" aria-label="Activity bar">
+    <nav className="navigate-section-wrap" aria-label={IDE_CHROME_COPY.activityBarLabel}>
       <ActivityBar clickToFolded={clickToFolded} folderTitle={folderTitle} />
     </nav>
   );

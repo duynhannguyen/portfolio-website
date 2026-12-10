@@ -20,6 +20,7 @@ import {
   isTabFileKey,
   openOrFocusTab,
 } from "./workspaceTabs";
+import { isNarrowViewport } from "./viewport";
 
 export type MainSectionProps = {
   onActiveFileChange?: (fileKey: TabFileKey) => void;
@@ -86,9 +87,23 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
     );
   };
 
-  const openWorkspaceFile = (fileKey: OpenableFileKey) => {
+  const openTabFor = (fileKey: OpenableFileKey) =>
     setTabs((current) => openOrFocusTab(current, createWorkspaceTab(fileKey)));
-    setFolderTitle(WORKSPACE_FILES[fileKey].sidebarSection);
+
+  /** Welcome actions: on narrow screens the sidebar is a drawer, so keep it closed. */
+  const openWorkspaceFile = (fileKey: OpenableFileKey) => {
+    openTabFor(fileKey);
+    if (!isNarrowViewport()) {
+      setFolderTitle(WORKSPACE_FILES[fileKey].sidebarSection);
+    }
+  };
+
+  /** Explorer picks: the open drawer closes on narrow screens so the file is visible. */
+  const openExplorerFile = (fileKey: OpenableFileKey) => {
+    openTabFor(fileKey);
+    setFolderTitle(
+      isNarrowViewport() ? "" : WORKSPACE_FILES[fileKey].sidebarSection
+    );
   };
 
   const clickToFolded = (title: string) => {
@@ -140,7 +155,7 @@ const MainSection = ({ onActiveFileChange }: MainSectionProps) => {
         <FolderStructure
           folderTitle={folderTitle}
           selectedKey={selectedKey}
-          onOpenFile={openWorkspaceFile}
+          onOpenFile={openExplorerFile}
           onClose={() => setFolderTitle("")}
           getFillter={toggleFillter}
           fillterOptions={fillterOptions}

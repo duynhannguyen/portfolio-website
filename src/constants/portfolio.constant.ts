@@ -17,6 +17,17 @@ export const CONTACT_FORM_LIMITS = {
   delayedNoticeMs: 20000,
 } as const;
 
+/** Viewport width (px) at and below which the sidebar is an overlay drawer. */
+export const NARROW_VIEWPORT_MAX_WIDTH = 768;
+
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const CONTACT_FORM_ERROR_IDS = {
+  name: "contact-name-error",
+  email: "contact-email-error",
+  message: "contact-message-error",
+} as const;
+
 export type ContactFormStatus = "Idle" | "Delayed" | "Success" | "Error";
 
 export const CONTACT_FORM_COPY = {
@@ -112,6 +123,10 @@ export const IDE_CHROME_COPY = {
   cvLabel: "CV.pdf",
   githubLabel: "GitHub",
   themeToggleLabel: "Switch color theme",
+  activityBarLabel: "Activity bar",
+  closeSidebarLabel: "Close sidebar",
+  openFilesLabel: "Open files",
+  closeTabLabel: (title: string) => `Close ${title}`,
   themeLabels: {
     light: "Morning",
     dark: "Midnight",

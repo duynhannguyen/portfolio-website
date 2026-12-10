@@ -5,8 +5,10 @@ import Highlight from "react-highlight";
 import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
 import {
   CONTACT_FORM_COPY,
+  CONTACT_FORM_ERROR_IDS,
   CONTACT_FORM_LIMITS,
   CONTACT_PREVIEW_DATE_FORMAT,
+  EMAIL_PATTERN,
   buildContactPreviewCode,
 } from "../../constants/constants";
 import type { ContactFormStatus } from "../../constants/constants";
@@ -18,8 +20,6 @@ export type FormEmailValues = {
   email?: string;
   message?: string;
 };
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ContactForm = () => {
   const [inputValue, setInputValue] = useState<FormEmailValues>({
@@ -80,9 +80,11 @@ const ContactForm = () => {
     }
   };
 
-  const nameErrorId = "contact-name-error";
-  const emailErrorId = "contact-email-error";
-  const messageErrorId = "contact-message-error";
+  const {
+    name: nameErrorId,
+    email: emailErrorId,
+    message: messageErrorId,
+  } = CONTACT_FORM_ERROR_IDS;
 
   return (
     <div className="contact-form">

@@ -90,7 +90,7 @@
   height: 16px;
   margin: 0;
   box-sizing: border-box;
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid var(--border-control);
   border-radius: 4px;
   background-color: var(--bg-elevated);
   cursor: pointer;

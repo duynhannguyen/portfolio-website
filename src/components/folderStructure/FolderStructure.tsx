@@ -98,7 +98,7 @@ const FolderStructure = ({
       <button
         type="button"
         className="sidebar-backdrop"
-        aria-label="Close sidebar"
+        aria-label={IDE_CHROME_COPY.closeSidebarLabel}
         onClick={onClose}
       />
       <aside className="folder-structure-wrap" aria-label={folderTitle}>
