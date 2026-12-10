@@ -18,10 +18,9 @@ const Project = ({
 }: ProjectProps) => {
   const { ref, isNarrow } = useContainerNarrow();
   // One selection shared by both layouts, so a resize keeps the same project in view.
-  // null means the user closed every row (narrow); it stays null across filter changes.
-  const [selectedName, setSelectedName] = useState<string | null>(
-    () => myProjects[0]?.projectName ?? null,
-  );
+  // undefined means nothing was chosen yet (the first project shows); null means the
+  // user closed every row (narrow) and it stays null across filter changes.
+  const [selectedName, setSelectedName] = useState<string | null | undefined>(undefined);
   // A filter can remove the selected project: both layouts then use the first remaining one.
   const effectiveName =
     selectedName === null

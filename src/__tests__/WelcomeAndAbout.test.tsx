@@ -83,8 +83,11 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
       expect(screen.queryByText("GPA: 3.02")).not.toBeInTheDocument();
       const toggle = screen.getByRole("button", { name: /HUTECH/i });
       expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(toggle).not.toHaveAttribute("aria-controls");
       await user.click(toggle);
       expect(toggle).toHaveAttribute("aria-expanded", "true");
+      const highlights = screen.getByText("GPA: 3.02").closest("ul");
+      expect(toggle).toHaveAttribute("aria-controls", highlights?.id);
       expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
       await user.click(toggle);
       expect(screen.queryByText("GPA: 3.02")).not.toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import { FiChevronRight } from "react-icons/fi";
 import { PROJECTS_COPY, PROJECTS_PEEK_TAG_LIMIT } from "../../constants/constants";
 import ProjectSummary from "./ProjectSummary";
@@ -12,8 +12,35 @@ type ProjectsPeekListProps = {
   onToggle: (projectName: string | null) => void;
 };
 
+/** Nearest ancestor that scrolls vertically, or null when the viewport scrolls. */
+const findScrollParent = (element: HTMLElement): HTMLElement | null => {
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+    const { overflowY } = getComputedStyle(parent);
+    if (overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay") {
+      return parent;
+    }
+  }
+  return null;
+};
+
 const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProps) => {
   const baseId = useId();
+  const rowRefs = useRef(new Map<string, HTMLButtonElement>());
+  // Set by a click that opens a row; consumed once the new layout has committed.
+  const pendingScrollName = useRef<string | null>(null);
+
+  // Opening a row removes the open panel above it. Browsers without scroll anchoring
+  // (iOS WebKit) then leave the tapped row above the viewport, so bring it back.
+  useLayoutEffect(() => {
+    if (openName === null || pendingScrollName.current !== openName) return;
+    pendingScrollName.current = null;
+    const row = rowRefs.current.get(openName);
+    if (!row) return;
+    const containerTop = findScrollParent(row)?.getBoundingClientRect().top ?? 0;
+    if (row.getBoundingClientRect().top < containerTop) {
+      row.scrollIntoView?.({ block: "nearest" });
+    }
+  }, [openName]);
 
   return (
     <ul className="projects-peek" aria-label={PROJECTS_COPY.listLabel}>
@@ -27,10 +54,17 @@ const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProp
           <li key={project.projectName} className="projects-peek__item" data-open={isOpen}>
             <button
               type="button"
+              ref={(node) => {
+                if (node) rowRefs.current.set(project.projectName, node);
+                else rowRefs.current.delete(project.projectName);
+              }}
               className="projects-peek__row"
               aria-expanded={isOpen}
-              aria-controls={peekId}
-              onClick={() => onToggle(isOpen ? null : project.projectName)}
+              aria-controls={isOpen ? peekId : undefined}
+              onClick={() => {
+                pendingScrollName.current = isOpen ? null : project.projectName;
+                onToggle(isOpen ? null : project.projectName);
+              }}
             >
               <FiChevronRight className="projects-peek__chevron" aria-hidden="true" />
               <span className="projects-peek__file">{toFileName(project.projectName)}</span>
@@ -56,7 +90,7 @@ const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProp
                 aria-label={PROJECTS_COPY.peekRegionLabel(title)}
                 className="projects-peek__panel"
               >
-                <ProjectSummary project={project} headingLevel={3} />
+                <ProjectSummary project={project} headingLevel={2} />
                 <div className="projects-peek__shot">
                   <img
                     src={project.projectImg.front}

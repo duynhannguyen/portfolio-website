@@ -2,7 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
-import { PROJECTS_COPY, techList } from "../constants/constants";
+import Project from "../components/project/Project";
+import { PROJECTS_COPY, projectList, techList } from "../constants/constants";
 import { installContainerWidth } from "../test/containerWidth";
 
 const WIDE = 1000;
@@ -218,8 +219,9 @@ describe("Projects narrow layout (peek list)", () => {
     const row = rowByName("shopandgo.tsx");
     const peek = screen.getByRole("region", { name: "Shopandgo" });
     expect(row).toHaveAttribute("aria-controls", peek.id);
-    expect(within(peek).getByRole("heading", { level: 3, name: "Shopandgo" })).toBeInTheDocument();
-    const heading = within(peek).getByRole("heading", { level: 3 });
+    expect(rowByName("issue-tracker.tsx")).not.toHaveAttribute("aria-controls");
+    expect(within(peek).getByRole("heading", { level: 2, name: "Shopandgo" })).toBeInTheDocument();
+    const heading = within(peek).getByRole("heading", { level: 2 });
     const shots = within(peek).getAllByRole("img");
     expect(shots).toHaveLength(2);
     expect(
@@ -317,6 +319,21 @@ describe("Projects effective selection is shared by both layouts", () => {
     expect(screen.queryByRole("button", { name: "shopandgo.tsx" })).not.toBeInTheDocument();
     expect(thumb(1)).toHaveAttribute("aria-pressed", "true");
     expect(thumb(2)).toHaveAttribute("aria-pressed", "false");
+  });
+});
+
+describe("Projects mounted with a filter that matches nothing", () => {
+  it("opens the first project in the narrow layout once the filter is cleared", () => {
+    width = installContainerWidth(NARROW);
+    const { rerender } = render(<Project myProjects={[]} />);
+    expect(screen.getByText(/no projects match/i)).toBeInTheDocument();
+
+    rerender(<Project myProjects={projectList} />);
+    expect(screen.getByRole("button", { name: /^shopandgo\.tsx/ })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
   });
 });
 

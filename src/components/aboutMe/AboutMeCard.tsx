@@ -26,7 +26,7 @@ const AboutMeCard = ({ section, collapsible }: AboutMeCardProps) => {
             type="button"
             className="about-me-card-toggle"
             aria-expanded={isOpen}
-            aria-controls={highlightsId}
+            aria-controls={isOpen ? highlightsId : undefined}
             onClick={() => setIsOpen((open) => !open)}
           >
             <FiChevronRight className="about-me-card-chevron" aria-hidden="true" />
