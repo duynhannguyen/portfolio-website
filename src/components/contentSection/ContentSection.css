@@ -10,4 +10,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  /* Reserve the classic scrollbar's width so it appearing cannot change the measured
+     width of the view root and flip a container-width layout back and forth. */
+  scrollbar-gutter: stable;
 }

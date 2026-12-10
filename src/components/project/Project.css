@@ -18,10 +18,8 @@
   font-family: var(--font-sans);
 }
 
-@media (max-width: 640px) {
-  .project-empty {
-    margin: 1rem;
-  }
+.project-view[data-layout="narrow"] .project-empty {
+  margin: 1rem;
 }
 
 .project-empty__title {
@@ -61,7 +59,7 @@
 .project-empty__clear {
   margin-top: 0.25rem;
   padding: 0 1rem;
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   border-radius: 8px;
   background-color: var(--accent-fill);

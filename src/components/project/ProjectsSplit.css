@@ -184,7 +184,7 @@
   aspect-ratio: 16 / 10;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-subtle);
   border-radius: 6px;
   background-color: var(--bg-chrome);
   opacity: 0.7;
@@ -193,8 +193,13 @@
 
 .projects-split__thumb[aria-pressed="true"] {
   border-color: var(--accent-fill);
-  outline: 2px solid var(--accent-fill);
   opacity: 1;
+}
+
+/* After the pressed rule so the focus ring is never replaced by the pressed style. */
+.projects-split__thumb:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .project-code {

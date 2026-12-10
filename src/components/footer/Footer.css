@@ -30,6 +30,7 @@
 .footer-status-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--accent-fill);
 }
