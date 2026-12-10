@@ -84,7 +84,6 @@ rounded:
   control: "6px"
   button: "8px"
   card: "8px"
-  card-project: "12px"
 spacing:
   xs: "8px"
   sm: "12px"
@@ -154,7 +153,7 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 ### Neutral
 - **Surfaces:** Canvas (`#FAF7F0` / `#152227`), Sidebar (`#F5F1E7` / `#121E23`), Chrome (`#F1ECE1` / `#101A1E`; Light Status Bar `#EDF6F6` + `#265358` ink), Elevated (`#FFFFFF` / `#1B2B31`).
 - **Ink:** Primary (`#16272C` / `#F5F3EC`; `#12262B` / `#0E1B1F` on `#85CED1`, >8.7:1 AAA), Secondary (`#53666B` / `#99B0B5`), Muted (`#5C6E73` / `#7D969B`, ≥4.7:1).
-- **Borders & States:** Hairline `--border-subtle` (`rgba(27, 45, 50, 0.11)` / `rgba(236, 243, 243, 0.09)`), Strong `--border-strong` (`rgba(27, 45, 50, 0.20)` / `rgba(236, 243, 243, 0.18)`; card hover, secondary buttons, scrollbars), Control `--border-control` (`#75888D` / `#657E83`; checkbox and text input borders, at least 3:1 against every surface they sit on), Accent-wash ink `--accent-wash-text` (`#16464A` / `#A7DFE1`) for text on Tidal Wash, Success (`#1F7A5C` / `#5CD1A7`), Warning (`#9A6316` / `#E6C98C`), Error (`#B83B2E` / `#F08A7B`).
+- **Borders & States:** Hairline `--border-subtle` (`rgba(27, 45, 50, 0.11)` / `rgba(236, 243, 243, 0.09)`), Strong `--border-strong` (`rgba(27, 45, 50, 0.20)` / `rgba(236, 243, 243, 0.18)`; secondary buttons, scrollbars), Control `--border-control` (`#75888D` / `#657E83`; checkbox and text input borders, at least 3:1 against every surface they sit on), Accent-wash ink `--accent-wash-text` (`#16464A` / `#A7DFE1`) for text on Tidal Wash, Success (`#1F7A5C` / `#5CD1A7`), Warning (`#9A6316` / `#E6C98C`), Error (`#B83B2E` / `#F08A7B`).
 
 ### Named Rules
 **The Surface-vs-Ink Accent Rule.** Never place `#85CED1` text on light grounds (1.67:1); pair `#85CED1` fills with `#12262B` ink and use `#236B70` for light-mode accent text.
@@ -174,7 +173,7 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 
 ## Layout
 
-Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects use `repeat(auto-fill, minmax(300px, 1fr))` (`24px` gap). Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar.
+Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects, About Me and Contact fill the Canvas and lay themselves out by their own width (see Responsive layout): Projects is a split pane or a peek list, not a card grid. Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar.
 
 ### Responsive layout
 Projects, About Me and Contact switch layout on the width of their own content pane, not the window. A shared hook (`useContainerNarrow`) measures the view's root element and treats `0 < width ≤ 720px` as narrow; an unmeasured pane renders the wide layout. No `@media` or `@container` rule switches these views (only `prefers-reduced-motion`), and each root exposes `data-layout="wide|narrow"`.
@@ -191,7 +190,7 @@ Flat at rest with 1px hairlines and no drop shadows. Hover changes background on
 
 ## Shapes
 
-`0px` flush IDE panes; `6px–8px` controls and chips; `10px–12px` cards (`16:10` `object-fit: cover`); `2.5px` `#85CED1` active bars.
+`0px` flush IDE panes; `6px–8px` controls and chips; `10px` peek list and split-pane browser frame, `8px` screenshots (`16:10` in the peek list, `16:9` in the split pane, `object-fit: cover`); `2.5px` `#85CED1` active bars.
 
 ## Components
 
@@ -205,7 +204,7 @@ Flat at rest with 1px hairlines and no drop shadows. Hover changes background on
 - **Style:** `Fira Code` `11px`, `4px` radius; the first tag uses Tidal Wash with `--accent-wash-text`, the rest `--tag-neutral-bg`.
 
 ### Cards / Containers
-- **Corner Style:** `8px` for About Me, success and code-preview cards; `12px` for project cards.
+- **Corner Style:** `8px` for About Me, success and code-preview cards; `12px` for the Projects empty-state card.
 - **Background:** `--bg-elevated` on `--bg-canvas`, divided by `1px solid var(--border-subtle)`. No drop shadow at rest or on hover.
 
 ### Inputs / Fields
@@ -214,7 +213,7 @@ Flat at rest with 1px hairlines and no drop shadows. Hover changes background on
 - **Error / Disabled:** `aria-invalid="true"` swaps the border to `--status-error` and shows the message below the field. A failed send shows a `role="alert"` banner with a `--status-error` border; a slow send shows a `role="status"` banner with a `--status-warning` border. Typed values are never cleared on failure.
 
 ### Navigation
-- **Style:** `Fira Code` chrome. Activity Bar buttons are `--text-muted` when idle and `--text-primary` when active, with a `2.5px` Aqua Splash marker. Tabs use the same marker; sidebar rows are `32px`-`36px` tall with `6px` radius and a `--bg-hover` wash. Below `768px` the Sidebar becomes an overlay drawer.
+- **Style:** `Fira Code` chrome. Activity Bar buttons are `--text-muted` when idle and `--text-primary` when active, with a `2.5px` Aqua Splash marker. Tabs use the same marker; sidebar rows are `32px`-`36px` tall with `6px` radius and a `--bg-hover` wash. At `768px` and below the Sidebar becomes an overlay drawer.
 
 ### Live Code Preview
 The Contact view mirrors the typed form values as a JavaScript snippet. Highlight classes map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property` (`#16272C` / `#DCE7E8`), so the block follows both themes without a bundled highlight.js stylesheet.
