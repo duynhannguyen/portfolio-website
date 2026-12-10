@@ -174,11 +174,17 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 
 ## Layout
 
-Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects use `repeat(auto-fill, minmax(300px, 1fr))` (`24px` gap). Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar and stacks split views.
+Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects use `repeat(auto-fill, minmax(300px, 1fr))` (`24px` gap). Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar.
+
+### Responsive layout
+Projects, About Me and Contact switch layout on the width of their own content pane, not the window. A shared hook (`useContainerNarrow`) measures the view's root element and treats `0 < width ≤ 720px` as narrow; an unmeasured pane renders the wide layout. No `@media` or `@container` rule switches these views (only `prefers-reduced-motion`), and each root exposes `data-layout="wide|narrow"`.
+- **Wide (`> 720px`):** Projects is a split pane (project list beside a preview). About Me keeps a sticky identity column beside the content. Contact keeps the form beside a sticky live code preview.
+- **Narrow (`≤ 720px`):** one column. Projects becomes a peek list where one row opens in place to its summary. About Me shows peek cards that open in place. Contact shows quick actions with a collapsible peek preview, and the form is not remounted when the pane resizes, so typed values survive. Every interactive target is at least `44px` high.
+- **Sidebar drawer:** the overlay drawer keeps its own window breakpoint (`768px`); it is a separate concern from the pane rule above.
 
 ## Elevation & Depth
 
-Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 39, 44, 0.10)` Light / `0 12px 28px -6px rgba(6, 14, 17, 0.45)` Dark) and a `--border-strong` border on project cards (hover and `:focus-within`), with the front screenshot crossfading to the back one; cards do not move.
+Flat at rest with 1px hairlines and no drop shadows. Hover changes background only (`--bg-hover`); nothing moves.
 
 ### Named Rules
 **The No-Neon-Glow Rule.** No accent glow shadows; reserve accent outlines for `2px` `:focus-visible` rings.
@@ -200,7 +206,7 @@ Flat at rest with 1px hairlines; soft hover shadow (`0 10px 24px -6px rgba(22, 3
 
 ### Cards / Containers
 - **Corner Style:** `8px` for About Me, success and code-preview cards; `12px` for project cards.
-- **Background:** `--bg-elevated` on `--bg-canvas`, divided by `1px solid var(--border-subtle)`. No resting drop shadow; the hover shadow is the only one.
+- **Background:** `--bg-elevated` on `--bg-canvas`, divided by `1px solid var(--border-subtle)`. No drop shadow at rest or on hover.
 
 ### Inputs / Fields
 - **Style:** `--bg-elevated` fill, `1px solid var(--border-control)`, `6px` radius, `Figtree` `1rem` text, `44px` minimum height; labels are `Fira Code` code-style names (`_name`, `_email`, `_message`).
