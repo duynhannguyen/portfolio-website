@@ -183,7 +183,7 @@ Projects, About Me and Contact switch layout on the width of their own content p
 
 ## Elevation & Depth
 
-Flat at rest with 1px hairlines and no drop shadows. Hover changes background only (`--bg-hover`); nothing moves.
+Flat at rest with 1px hairlines and no drop shadows. Hover changes background only (`--bg-hover`); cards and rows do not move. Two small exceptions: the arrow icon in a Welcome button nudges `2–3px` on hover, and a pressed button scales to `0.97`. Reduced motion removes both.
 
 ### Named Rules
 **The No-Neon-Glow Rule.** No accent glow shadows; reserve accent outlines for `2px` `:focus-visible` rings.

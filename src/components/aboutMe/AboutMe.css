@@ -164,7 +164,15 @@
 }
 
 .about-me-cv {
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-me-cv:active {
+    scale: 0.97;
+  }
 }
 
 /* The chevron turns with the card; a rotation is movement, so reduced motion skips it.

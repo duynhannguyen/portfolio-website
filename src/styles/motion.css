@@ -53,3 +53,134 @@
 :root[data-theme-transition] *::after {
   transition: none !important;
 }
+
+/*
+ * Entrance choreography. Siblings enter one after another: each gets an index (--i)
+ * and starts --stagger later than the one before. "backwards" fill keeps the first
+ * frame hidden during the delay and leaves no transform behind once the animation ends.
+ * Reduced motion: --shift-* and --stagger are 0, so everything fades in together.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-md));
+  }
+}
+
+@keyframes drift-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--shift-md));
+  }
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Welcome: name, role, lead and actions, then the code card, then its lines. */
+.welcome-pitch > :nth-child(1) { --i: 0; }
+.welcome-pitch > :nth-child(2) { --i: 1; }
+.welcome-pitch > :nth-child(3) { --i: 2; }
+.welcome-pitch > :nth-child(4) { --i: 3; }
+.welcome-pitch > * {
+  animation: rise-in var(--dur-layout) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * var(--i, 0));
+}
+
+.welcome-page .code-card {
+  animation: drift-in var(--dur-layout) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * 3);
+}
+
+.welcome-page .code-line:nth-child(1) { --i: 0; }
+.welcome-page .code-line:nth-child(2) { --i: 1; }
+.welcome-page .code-line:nth-child(3) { --i: 2; }
+.welcome-page .code-line:nth-child(4) { --i: 3; }
+.welcome-page .code-line:nth-child(5) { --i: 4; }
+.welcome-page .code-line:nth-child(6) { --i: 5; }
+.welcome-page .code-line:nth-child(7) { --i: 6; }
+.welcome-page .code-line:nth-child(8) { --i: 7; }
+.welcome-page .code-line:nth-child(9) { --i: 8; }
+.welcome-page .code-line:nth-child(10) { --i: 9; }
+.welcome-page .code-line:nth-child(11) { --i: 10; }
+.welcome-page .code-line:nth-child(12) { --i: 11; }
+.welcome-page .code-line:nth-child(13) { --i: 12; }
+.welcome-page .code-line:nth-child(14) { --i: 13; }
+.welcome-page .code-line:nth-child(15) { --i: 14; }
+.welcome-page .code-line:nth-child(16) { --i: 15; }
+.welcome-page .code-line {
+  animation: fade-in var(--dur-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * 5 + var(--i, 0) * var(--stagger) * 0.4);
+}
+
+/* The status dot beside the role breathes three times, then rests. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-role-dot {
+    animation: pulse-soft 1.8s ease-in-out 600ms 3;
+  }
+}
+
+/* Projects: file rows (wide) and peek rows (narrow) rise in order. */
+.projects-split__list li:nth-child(1) { --i: 0; }
+.projects-split__list li:nth-child(2) { --i: 1; }
+.projects-split__list li:nth-child(3) { --i: 2; }
+.projects-split__list li:nth-child(4) { --i: 3; }
+.projects-split__list li:nth-child(5) { --i: 4; }
+.projects-split__list li:nth-child(6) { --i: 5; }
+.projects-split__list li:nth-child(7) { --i: 6; }
+.projects-split__list li:nth-child(8) { --i: 7; }
+.projects-split__list li {
+  animation: rise-in var(--dur-layout) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * var(--i, 7));
+}
+
+.projects-split__browser {
+  animation: rise-in var(--dur-layout) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+.projects-peek__item:nth-child(1) { --i: 0; }
+.projects-peek__item:nth-child(2) { --i: 1; }
+.projects-peek__item:nth-child(3) { --i: 2; }
+.projects-peek__item:nth-child(4) { --i: 3; }
+.projects-peek__item:nth-child(5) { --i: 4; }
+.projects-peek__item:nth-child(6) { --i: 5; }
+.projects-peek__item:nth-child(7) { --i: 6; }
+.projects-peek__item:nth-child(8) { --i: 7; }
+.projects-peek__item {
+  animation: rise-in var(--dur-layout) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * var(--i, 7));
+}
+
+/* About Me: the identity column, then the cards. */
+.about-me-identity > :nth-child(1) { --i: 0; }
+.about-me-identity > :nth-child(2) { --i: 1; }
+.about-me-identity > :nth-child(3) { --i: 2; }
+.about-me-cards > :nth-child(1) { --i: 2; }
+.about-me-cards > :nth-child(2) { --i: 3; }
+.about-me-cards > :nth-child(3) { --i: 4; }
+.about-me-cards > :nth-child(4) { --i: 5; }
+.about-me-cards > :nth-child(5) { --i: 6; }
+.about-me-cards > :nth-child(6) { --i: 7; }
+.about-me-cards > :nth-child(7) { --i: 8; }
+.about-me-cards > :nth-child(8) { --i: 9; }
+.about-me-identity > *,
+.about-me-cards > * {
+  animation: rise-in var(--dur-layout) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger) * var(--i, 9));
+}
+
+/* A tab that opens slides in from the left edge of its slot. */
+.tab-bar-wrap .tab-container {
+  animation: tab-enter var(--dur-base) var(--ease-out) backwards;
+}
+
+@keyframes tab-enter {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--shift-sm) * -1));
+  }
+}

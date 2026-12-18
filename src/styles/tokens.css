@@ -15,6 +15,9 @@
   --dur-layout: 400ms;
   --dur-focal: 600ms;
 
+  /* Gap between siblings that enter one after another. Reduced motion sets it to 0. */
+  --stagger: 45ms;
+
   /* How far an entrance travels. Reduced motion zeroes both, so entrances become plain fades. */
   --shift-sm: 4px;
   --shift-md: 8px;
@@ -24,6 +27,7 @@
   :root {
     --shift-sm: 0px;
     --shift-md: 0px;
+    --stagger: 0ms;
   }
 }
 

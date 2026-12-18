@@ -320,7 +320,17 @@
 .contact-preview-toggle {
   transition:
     border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out);
+}
+
+/* Press feedback; reduced motion skips it. */
+@media (prefers-reduced-motion: no-preference) {
+  .form-submit__btn:active:not(:disabled),
+  .email-noti-btn:active,
+  .contact-quick-action:active {
+    scale: 0.97;
+  }
 }
 
 /* The chevron turns with the preview; a rotation is movement, so reduced motion skips it. */
