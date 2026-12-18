@@ -12,26 +12,44 @@
   }
 }
 
+/* The button size is shared with the marker, which is moved by whole buttons. */
+.activity-bar-track {
+  --activity-w: 48px;
+  --activity-h: 48px;
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+@media (max-width: 640px) {
+  .activity-bar-track {
+    --activity-w: 64px;
+    flex-direction: row;
+  }
+}
+
 .activity-bar-wrap .icon-element {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: var(--activity-w);
+  height: var(--activity-h);
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--text-muted);
   font-size: 22px;
   cursor: pointer;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
-@media (max-width: 640px) {
-  .activity-bar-wrap .icon-element {
-    width: 64px;
-  }
+
+/* Lucide line icons; 1.75 reads as light as the other chrome icons at 22px. */
+.activity-bar-wrap .icon-element svg {
+  stroke-width: 1.75;
 }
 
 .activity-bar-wrap .icon-element:hover {
@@ -40,6 +58,8 @@
 }
 
 .activity-bar-wrap .icon-element:focus-visible {
+  /* Above the marker, so the ring is whole on the active button. */
+  z-index: 1;
   outline: 2px solid var(--accent-text);
   outline-offset: -2px;
 }
@@ -48,26 +68,44 @@
   color: var(--text-primary);
 }
 
-.activity-bar-wrap .icon-element.is-active::before {
-  content: "";
+/* The 2.5px Aqua marker: one element that slides to the active button (a transform, by
+   whole buttons), and fades out in place when the sidebar closes. */
+.activity-bar-marker {
   position: absolute;
   top: 0;
-  bottom: 0;
   left: 0;
   width: 2.5px;
+  height: var(--activity-h);
   background-color: var(--accent-fill);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(var(--marker-index) * var(--activity-h)));
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-exit) var(--ease-out);
 }
+
+.activity-bar-marker[data-visible="true"] {
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
-  .activity-bar-wrap .icon-element.is-active::before {
+  .activity-bar-marker {
     top: auto;
-    right: 0;
-    width: auto;
+    bottom: 0;
+    width: var(--activity-w);
     height: 2.5px;
+    transform: translateX(calc(var(--marker-index) * var(--activity-w)));
   }
 }
 
+/* Reduced motion: the marker jumps to the new button and still fades in and out. */
 @media (prefers-reduced-motion: reduce) {
   .activity-bar-wrap .icon-element {
     transition: none;
+  }
+
+  .activity-bar-marker {
+    transition: opacity var(--dur-fast) var(--ease-out);
   }
 }

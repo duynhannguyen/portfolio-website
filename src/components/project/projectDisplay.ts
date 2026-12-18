@@ -2,15 +2,16 @@ import type { projectList } from "../../constants/constants";
 
 export type ProjectItem = (typeof projectList)[number];
 
-/** Legacy data prefixes names with "_" (repo-style); drop it for display. */
-export const toDisplayName = (projectName: string): string =>
-  projectName.replace(/^_/, "");
+/**
+ * A project's title (`projectName`) is free text for people. Its `slug` is the
+ * stable id behind the file name and the code identifier shown in the UI, so
+ * renaming a title never renames `shopandgo.tsx`.
+ */
+export const toFileName = (slug: string): string => `${slug}.tsx`;
 
-export const toFileName = (projectName: string): string =>
-  `${toDisplayName(projectName).trim().toLowerCase().replace(/\s+/g, "-")}.tsx`;
-
-export const toIdentifier = (projectName: string): string =>
-  toDisplayName(projectName)
+/** `issue-tracker` -> `issueTracker`. */
+export const toIdentifier = (slug: string): string =>
+  slug
     .split(/[^a-zA-Z0-9]+/)
     .filter(Boolean)
     .map((word, index) =>

@@ -8,13 +8,13 @@ import {
   CONTACT_FORM_LIMITS,
   CONTACT_PREVIEW_DATE_FORMAT,
   EMAIL_PATTERN,
-  buildContactPreviewCode,
 } from "../../constants/constants";
 import type { ContactFormStatus } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import MailAPI from "../../services/mailAPI";
 import Loading from "../loading/Loading";
 import ContactPreview from "./ContactPreview";
+import { buildContactPreviewLines } from "./contactPreviewLines";
 import ContactQuickActions from "./ContactQuickActions";
 
 export type FormEmailValues = {
@@ -83,7 +83,7 @@ const ContactForm = () => {
     }
   };
 
-  const previewCode = buildContactPreviewCode(inputValue, formattedDate);
+  const previewLines = buildContactPreviewLines(inputValue, formattedDate);
 
   const {
     name: nameErrorId,
@@ -207,7 +207,7 @@ const ContactForm = () => {
               )}
             </div>
 
-            {isNarrow && <ContactPreview code={previewCode} collapsible />}
+            {isNarrow && <ContactPreview lines={previewLines} collapsible />}
 
             <button
               type="submit"
@@ -231,7 +231,7 @@ const ContactForm = () => {
       </div>
       {!isNarrow && (
         <div className="contact-form__aside">
-          <ContactPreview code={previewCode} collapsible={false} />
+          <ContactPreview lines={previewLines} collapsible={false} />
         </div>
       )}
     </div>

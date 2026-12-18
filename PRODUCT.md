@@ -20,7 +20,7 @@ Frames a Frontend Developer's body of work inside an authentic, interactive sing
 
 ## Operating Context
 
-- **Runtime & Stack:** React 18, TypeScript, Vite, SCSS + CSS custom properties, Ant Design (`Tree`), `react-hook-form`, `react-highlight` / `highlight.js`, and Axios mail API integration, deployed on Vercel.
+- **Runtime & Stack:** React 18, TypeScript, Vite, plain CSS + custom properties, a custom ARIA tree for the Explorer, `react-hook-form`, and Axios mail API integration, deployed on Vercel.
 - **Evaluation Scene:** Reviewers arrive cold at the root URL (`WelcomePage`). They expect immediate role clarity, one-click navigation to flagship projects (`Shop & Go`, `Issue Tracker`, `Test Bank`), responsive mobile/tablet fallback when opening links on phones, and zero broken or placeholder tabs.
 
 ## Capabilities and Constraints

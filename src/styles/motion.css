@@ -1,0 +1,55 @@
+/*
+ * Motion shared across views. Durations, easing and travel distances come from the
+ * tokens in tokens.css; component stylesheets own their own transitions.
+ *
+ * Reduced motion: movement (the --shift-* distances, the tide, grid expansion) is
+ * removed; opacity fades and the theme crossfade stay, and stay short.
+ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Theme switch: the new theme rises from the status bar to the top edge like a tide,
+ * revealed over the old theme, which stays still underneath. The root snapshots come
+ * from document.startViewTransition (see src/hooks/themeTransition.ts); without that
+ * API the theme simply switches.
+ */
+@keyframes theme-tide {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* No default root crossfade, and no plus-lighter blend: the layers must not add up. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-tide var(--dur-focal) var(--ease-tide) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: fade-in var(--dur-base) var(--ease-out) both;
+  }
+}
+
+/* Hover and focus colour transitions would run inside the snapshot; settle them instantly. */
+:root[data-theme-transition] *,
+:root[data-theme-transition] *::before,
+:root[data-theme-transition] *::after {
+  transition: none !important;
+}

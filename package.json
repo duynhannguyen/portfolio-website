@@ -11,13 +11,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "antd": "^5.16.4",
     "axios": "^1.7.2",
     "ffmpeg": "^0.0.4",
-    "highlight.js": "^11.9.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-highlight": "^0.15.0",
     "react-hook-form": "^7.51.5",
     "react-icons": "^5.1.0"
   },
@@ -27,7 +24,6 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.22",
-    "@types/react-highlight": "^0.12.8",
     "@typescript-eslint/eslint-plugin": "^7.2.0",
     "@typescript-eslint/parser": "^7.2.0",
     "@vitejs/plugin-react-swc": "^3.5.0",

@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { FiChevronRight } from "react-icons/fi";
 import type { AboutMeSection } from "../../constants/constants";
+import Collapse from "../collapse/Collapse";
 
 type AboutMeCardProps = {
   section: AboutMeSection;
@@ -12,7 +13,15 @@ const AboutMeCard = ({ section, collapsible }: AboutMeCardProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const headingId = `about-me-${section.id}`;
   const highlightsId = useId();
-  const showHighlights = !collapsible || isOpen;
+  const highlights = (
+    <ul className="about-me-highlights chip-list chip-list--lead" id={highlightsId}>
+      {section.highlights.map((highlight) => (
+        <li key={highlight} className="chip">
+          {highlight}
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <section
@@ -38,13 +47,7 @@ const AboutMeCard = ({ section, collapsible }: AboutMeCardProps) => {
       </h2>
       <p className="about-me-card-period">{section.period}</p>
       <p className="about-me-card-summary">{section.summary}</p>
-      {showHighlights && (
-        <ul className="about-me-highlights" id={highlightsId}>
-          {section.highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-      )}
+      {collapsible ? <Collapse open={isOpen}>{highlights}</Collapse> : highlights}
     </section>
   );
 };

@@ -1,12 +1,10 @@
 import "./FolderStructure.css";
-import { ConfigProvider, Tree } from "antd";
-import type { TreeDataNode, TreeProps } from "antd";
-import { Key, ReactNode, useState } from "react";
-import { FiChevronDown } from "react-icons/fi";
+import type { Key, ReactNode } from "react";
 import { IDE_CHROME_COPY, fileList, mainPage } from "../../constants/constants";
-import ProjectFillter from "../projectFillter/ProjectFillter";
+import ProjectFillter, { FilterClearButton } from "../projectFillter/ProjectFillter";
 import ContactSection from "../contactSection/ContactSection";
 import { OpenableFileKey, isOpenableFileKey } from "../mainSection/workspaceTabs";
+import ExplorerTree from "./ExplorerTree";
 
 type FolderStructureProps = {
   folderTitle: string;
@@ -14,6 +12,8 @@ type FolderStructureProps = {
   onOpenFile: (fileKey: OpenableFileKey) => void;
   onClose: () => void;
   fillterOptions: string[];
+  /** Visible projects per tag, for the counts beside the filter options. */
+  tagCounts: Record<string, number>;
   getFillter: (option: string) => void;
   onClearFilters: () => void;
 };
@@ -24,19 +24,6 @@ const SIDEBAR_HEADERS: Record<string, string> = {
   [mainPage.contact]: IDE_CHROME_COPY.sidebarHeaders.contact,
 };
 
-/** Explorer tree data derived from the (never mutated) `fileList` constant. */
-const TREE_DATA: TreeDataNode[] = fileList.map((folder) => ({
-  title: folder.title,
-  key: folder.key,
-  children: folder.children.map((file) => ({
-    title: file.title,
-    key: file.key,
-    isLeaf: true,
-  })),
-}));
-
-const EXPLORER_TREE_THEME = { token: { fontFamily: "var(--font-mono)" } };
-
 const FolderStructure = ({
   folderTitle,
   selectedKey,
@@ -44,21 +31,10 @@ const FolderStructure = ({
   onClose,
   getFillter,
   fillterOptions,
+  tagCounts,
   onClearFilters,
 }: FolderStructureProps) => {
-  // bio/ is open by default so about-me.md is visible without an extra click.
-  const [expandTree, setExpandTree] = useState<Key[]>(["bio"]);
-
-  const onSelect: TreeProps["onSelect"] = (_selectedKeys, info) => {
-    const { key, children } = info.node;
-    if (children) {
-      setExpandTree((current) =>
-        current.includes(key)
-          ? current.filter((expanded) => expanded !== key)
-          : [...current, key]
-      );
-      return;
-    }
+  const openFile = (key: Key) => {
     if (isOpenableFileKey(key)) onOpenFile(key);
   };
 
@@ -69,7 +45,7 @@ const FolderStructure = ({
         <ProjectFillter
           getFillter={getFillter}
           fillterOptions={fillterOptions}
-          onClearFilters={onClearFilters}
+          tagCounts={tagCounts}
         />
       );
       break;
@@ -78,20 +54,23 @@ const FolderStructure = ({
       break;
     default:
       sidebarBody = (
-        <ConfigProvider theme={EXPLORER_TREE_THEME}>
-          <Tree
-            className="folder-structure"
-            blockNode
-            switcherIcon={<FiChevronDown aria-hidden="true" />}
-            onSelect={onSelect}
-            onExpand={setExpandTree}
-            treeData={TREE_DATA}
-            expandedKeys={expandTree}
-            selectedKeys={selectedKey}
-          />
-        </ConfigProvider>
+        <ExplorerTree
+          folders={fileList}
+          selectedKeys={selectedKey}
+          onActivateFile={openFile}
+          ariaLabel={IDE_CHROME_COPY.explorerTreeLabel}
+        />
       );
   }
+
+  // The Clear action sits on the heading row, so the list below never moves.
+  const headerAction =
+    folderTitle === mainPage.project && fillterOptions.length > 0 ? (
+      <FilterClearButton
+        count={fillterOptions.length}
+        onClear={onClearFilters}
+      />
+    ) : null;
 
   return (
     <>
@@ -102,7 +81,12 @@ const FolderStructure = ({
         onClick={onClose}
       />
       <aside className="folder-structure-wrap" aria-label={folderTitle}>
-        <h2 className="sidebar-title">{SIDEBAR_HEADERS[folderTitle] ?? folderTitle}</h2>
+        <div className="sidebar-header">
+          <h2 className="sidebar-title">
+            {SIDEBAR_HEADERS[folderTitle] ?? folderTitle}
+          </h2>
+          {headerAction}
+        </div>
         <div className="folder-wrap">{sidebarBody}</div>
       </aside>
     </>

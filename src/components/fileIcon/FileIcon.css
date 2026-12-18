@@ -1,0 +1,6 @@
+.file-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}

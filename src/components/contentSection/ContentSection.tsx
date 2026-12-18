@@ -37,14 +37,20 @@ const ContentSection = ({
         id={WORKSPACE_PANEL_ID}
         aria-labelledby={activeTab ? getTabId(activeTab.key) : undefined}
       >
-        {activeTab?.key === "projects" ? (
-          <Project
-            myProjects={myProjects}
-            activeFilters={activeFilters}
-            onClearFilters={onClearFilters}
-          />
-        ) : (
-          activeTab?.component
+        {activeTab && (
+          // Keyed by tab: a view still mounts and unmounts as before (it keeps no
+          // state across tabs), and the incoming one fades in.
+          <div key={activeTab.key} className="content-view">
+            {activeTab.key === "projects" ? (
+              <Project
+                myProjects={myProjects}
+                activeFilters={activeFilters}
+                onClearFilters={onClearFilters}
+              />
+            ) : (
+              activeTab.component
+            )}
+          </div>
         )}
       </div>
     </div>

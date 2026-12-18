@@ -1,4 +1,5 @@
 import { Key, useEffect, useMemo, useState } from "react";
+import AboutMe from "../aboutMe/AboutMe";
 import ContentSection from "../contentSection/ContentSection";
 import NavigateSection from "../navigateSection/NavigateSection";
 import "./MainSection.css";
@@ -8,7 +9,6 @@ import {
   ProjectCounts,
   TabFileKey,
   WORKSPACE_FILES,
-  fileList,
   mainPage,
   projectList,
 } from "../../constants/constants";
@@ -22,6 +22,10 @@ import {
   openOrFocusTab,
 } from "./workspaceTabs";
 import { isNarrowViewport } from "./viewport";
+import {
+  countProjectsByTag,
+  filterProjectsByTags,
+} from "../projectFillter/filterProjects";
 
 export type MainSectionProps = {
   onActiveFileChange?: (fileKey: TabFileKey) => void;
@@ -30,6 +34,7 @@ export type MainSectionProps = {
 
 /** Activity Bar views that open their own file when selected. */
 const VIEW_FILE: Record<string, OpenableFileKey | undefined> = {
+  [mainPage.personal]: "about-me",
   [mainPage.project]: "projects",
   [mainPage.contact]: "contact",
 };
@@ -47,17 +52,14 @@ const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
         component: <ContactForm />,
         isActive: true,
       };
-    case "about-me": {
-      const file = fileList
-        .flatMap((folder) => folder.children)
-        .find((child) => child.key === fileKey);
+    case "about-me":
+      // Built here, not in constants: AboutMe imports its copy from constants.
       return {
         key: fileKey,
         title: filename,
-        component: file?.component,
+        component: <AboutMe />,
         isActive: true,
       };
-    }
   }
 };
 
@@ -74,12 +76,10 @@ const MainSection = ({
   const selectedKey: Key[] = activeTab ? [activeTab.key] : [];
 
   const myProjects = useMemo(
-    () =>
-      projectList.filter((project) =>
-        fillterOptions.every((option) => project.projectTag.includes(option))
-      ),
+    () => filterProjectsByTags(projectList, fillterOptions),
     [fillterOptions]
   );
+  const tagCounts = useMemo(() => countProjectsByTag(myProjects), [myProjects]);
 
   useEffect(() => {
     onActiveFileChange?.(activeFileKey);
@@ -172,6 +172,7 @@ const MainSection = ({
           onClose={() => setFolderTitle("")}
           getFillter={toggleFillter}
           fillterOptions={fillterOptions}
+          tagCounts={tagCounts}
           onClearFilters={clearFilters}
         />
       )}

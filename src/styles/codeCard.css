@@ -1,0 +1,81 @@
+/*
+ * Shared look of the two code cards: the Welcome card (myLife.ts) and the
+ * Contact live preview (message.ts). Each card keeps its own body layout; the
+ * header, the numbered line rows and the syntax colours are defined once here.
+ */
+.code-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--bg-chrome);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.code-card-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-fill);
+}
+
+.code-lines {
+  display: block;
+  font-family: inherit;
+}
+
+/* One row per logical line; the number stays top-aligned when the text wraps. */
+.code-line {
+  display: flex;
+  align-items: flex-start;
+  padding-right: 16px;
+}
+
+/* Line numbers: decorative, never selected or copied (the markup is aria-hidden too). */
+.code-line-number {
+  flex: 0 0 3ch;
+  box-sizing: content-box;
+  padding: 0 16px;
+  text-align: right;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.code-line-text {
+  min-width: 0;
+  white-space: pre;
+}
+
+.code-lines--wrap .code-line-text {
+  flex: 1 1 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.token-keyword {
+  color: var(--syntax-keyword);
+}
+
+.token-property {
+  color: var(--syntax-property);
+}
+
+.token-string {
+  color: var(--syntax-string);
+}
+
+.token-number {
+  color: var(--syntax-number);
+}
+
+.token-comment {
+  color: var(--syntax-comment);
+}
+
+.token-punctuation {
+  color: var(--text-secondary);
+}

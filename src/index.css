@@ -72,13 +72,13 @@ a {
   height: 100%;
 }
 
+/*
+ * Reduced motion does not switch motion off. Spatial movement is removed through the
+ * --shift-* tokens (tokens.css) and per-rule overrides; opacity and colour changes
+ * stay, and are short, so state changes remain legible.
+ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 }

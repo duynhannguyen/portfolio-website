@@ -1,14 +1,14 @@
 import { MY_LIFE_CODE_DATA, WELCOME_COPY } from "../../constants/constants";
+import CodeLines from "../codeCard/CodeLines";
+import {
+  keyword,
+  property,
+  punctuation,
+  string,
+  type CodeLine,
+} from "../codeCard/codeTokens";
+import "../../styles/codeCard.css";
 import "./CodeProfileCard.css";
-
-type TokenKind = "keyword" | "property" | "string" | "punctuation";
-type CodeToken = { kind: TokenKind; text: string };
-type CodeLine = readonly CodeToken[];
-
-const keyword = (text: string): CodeToken => ({ kind: "keyword", text });
-const property = (text: string): CodeToken => ({ kind: "property", text });
-const string = (text: string): CodeToken => ({ kind: "string", text });
-const punctuation = (text: string): CodeToken => ({ kind: "punctuation", text });
 
 const field = (key: string, value: string): CodeLine => [
   punctuation("  "),
@@ -43,22 +43,7 @@ const CodeProfileCard = () => (
       <span className="code-card-filename">{WELCOME_COPY.codeCardFilename}</span>
     </figcaption>
     <pre className="code-card-body" tabIndex={0}>
-      <code>
-        {CODE_LINES.map((line, index) => (
-          <span className="code-line" key={index}>
-            <span className="code-line-number" aria-hidden="true">
-              {index + 1}
-            </span>
-            <span className="code-line-text">
-              {line.map((token, tokenIndex) => (
-                <span className={`token-${token.kind}`} key={tokenIndex}>
-                  {token.text}
-                </span>
-              ))}
-            </span>
-          </span>
-        ))}
-      </code>
+      <CodeLines lines={CODE_LINES} />
     </pre>
   </figure>
 );

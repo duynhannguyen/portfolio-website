@@ -58,7 +58,7 @@
   align-items: center;
   gap: 4px;
   color: var(--text-secondary);
-  transition: color 0.2s ease;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .header-link:hover {
@@ -81,16 +81,38 @@
   flex-shrink: 0;
 }
 
+/* Touch (any width) and phones: the bar grows to 44px so the CV and GitHub
+   links are full-size targets. Mouse pointers on wide screens keep 38px. */
+@media (max-width: 640px), (pointer: coarse) {
+  .header-wrap {
+    height: 44px;
+  }
+
+  .header-links {
+    gap: 0;
+  }
+
+  .header-link {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+}
+
+/* Phones: the title keeps only the name (with the project suffix it would be
+   truncated next to the links) and the grid gives the links their full width. */
 @media (max-width: 640px) {
   .header-wrap {
-    grid-template-columns: auto 1fr auto;
-    padding: 0 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 0 4px 0 12px;
   }
 
   .header-title {
     justify-self: start;
   }
 
+  .header-title-project,
   .header-link-label {
     display: none;
   }

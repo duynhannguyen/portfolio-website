@@ -4,36 +4,42 @@
   gap: 2px;
 }
 
-/* Fixed height so the list does not jump when the Clear button appears. */
-.fillter-toolbar {
-  display: flex;
-  align-items: center;
-  height: 36px;
-  padding-left: 8px;
-}
-
+/* Lives on the sidebar heading row (FolderStructure), right-aligned beside the
+   title. The row has a fixed height, so the button appearing moves nothing; the
+   ::after extends the hit area to 44px without growing the visible button
+   (biased upward so it stays clear of the first option row). */
 .fillter-clear {
+  position: relative;
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--border-strong);
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 6px;
   border-radius: 6px;
-  background-color: var(--bg-elevated);
-  color: var(--text-primary);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
   cursor: pointer;
+}
+
+.fillter-clear::after {
+  content: "";
+  position: absolute;
+  inset: -14px -4px -6px;
 }
 
 .fillter-clear:hover {
   background-color: var(--bg-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .fillter-clear:focus-visible {
   outline: 2px solid var(--accent-text);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .fillter-count {
@@ -41,20 +47,28 @@
   padding: 0 5px;
   box-sizing: border-box;
   border-radius: 9px;
-  background-color: var(--accent-fill);
-  color: var(--accent-on-fill);
+  background-color: var(--accent-wash);
+  color: var(--accent-wash-text);
   font-size: 11px;
   font-weight: 600;
   line-height: 18px;
   text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The label and its count share one grid cell, so the count can sit on the
+   label's right edge without being inside the label. */
+.fillter-row {
+  display: grid;
 }
 
 .fillter-option {
+  grid-area: 1 / 1;
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0 34px 0 8px;
   border-radius: 6px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
@@ -62,15 +76,50 @@
   cursor: pointer;
 }
 
+/* Touch screens get full 44px rows (DESIGN.md touch target rule). */
+@media (pointer: coarse) {
+  .fillter-option {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .fillter-option {
-    transition: background-color 0.15s ease;
+    transition: background-color var(--dur-fast) var(--ease-out);
   }
 }
 
 .fillter-option:hover {
   background-color: var(--bg-hover);
   color: var(--text-primary);
+}
+
+/* No visible project has this tag together with the current selection. Still
+   selectable; dimmed with the muted ink (not opacity) so it stays AA. */
+.fillter-option--empty,
+.fillter-option--empty .frameWork-icon {
+  color: var(--text-muted);
+}
+
+/* Visible count of projects that carry the tag; the spoken form ("6 projects")
+   is the hidden description the checkbox points to. */
+.fillter-option-count {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: end;
+  min-width: 2ch;
+  margin-right: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* --text-muted on the hover wash is 4.3:1 in Light; step up to secondary. */
+.fillter-row:hover .fillter-option-count {
+  color: var(--text-secondary);
 }
 
 .fillter-checkbox {
@@ -120,12 +169,19 @@
   opacity: 1;
 }
 
+/* The brand logos are one-colour Simple Icons that fill with `currentColor`,
+   so they follow the theme tokens: secondary when idle, accent when checked. */
 .frameWork-icon {
   display: inline-flex;
   flex: none;
   width: 16px;
   height: 16px;
   overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.fillter-option:has(input:checked) .frameWork-icon {
+  color: var(--accent-text);
 }
 
 .frameWork-icon svg {

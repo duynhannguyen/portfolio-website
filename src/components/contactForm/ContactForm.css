@@ -239,16 +239,11 @@
   background-color: var(--bg-elevated);
 }
 
+/* The header look (chrome fill, aqua dot, filename) is .code-card-header in
+   styles/codeCard.css, shared with the Welcome card. Round it to the card's inner radius. */
 .contact-preview-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin: 0;
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--text-muted);
+  border-radius: 7px 7px 0 0;
 }
 
 .contact-preview-toggle {
@@ -258,14 +253,13 @@
   border-top: 0;
   border-right: 0;
   border-left: 0;
-  border-radius: 8px 8px 0 0;
-  background: transparent;
   text-align: left;
   cursor: pointer;
 }
 
+/* A gradient keeps the chrome fill visible under the hover wash. */
 .contact-preview-toggle:hover {
-  background-color: var(--bg-hover);
+  background-image: linear-gradient(var(--bg-hover), var(--bg-hover));
 }
 
 .contact-preview-chevron {
@@ -278,17 +272,23 @@
 
 .contact-preview-body {
   position: relative;
-  padding: 16px 20px;
+  padding: 16px 0;
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
+  color: var(--syntax-property);
 }
 
-.contact-preview-body[data-collapsed="true"] {
-  max-height: calc(3 * 1.7em + 32px);
-  overflow: hidden;
+/* The line rows (styles/codeCard.css) wrap inside their own cell, so nothing scrolls sideways. */
+.contact-preview-code {
+  margin: 0;
+  font: inherit;
+  tab-size: 2;
 }
 
-.contact-preview-body[data-collapsed="true"]::after {
+/* Collapsed: only the first three source lines are rendered (the rest sit in a Collapse
+   that opens in place), and this fade softens where the cut falls. */
+.contact-preview-body[data-collapsed]::after {
   content: "";
   position: absolute;
   right: 0;
@@ -296,79 +296,36 @@
   left: 0;
   height: 2.4em;
   background: linear-gradient(to bottom, transparent, var(--bg-elevated));
+  opacity: 0;
   pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.contact-preview pre {
-  margin: 0;
+.contact-preview-body[data-collapsed="true"]::after {
+  opacity: 1;
 }
 
-.contact-preview .preview-code {
-  display: block;
-  padding: 0;
-  background: transparent;
-  color: var(--syntax-property);
-  font-family: var(--font-mono);
-  font-size: inherit;
-  line-height: inherit;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  text-align: left;
+/* A form or the thank-you card that replaces the other one fades in; it is an opacity
+   change only, so it stays under reduced motion. */
+.form-submit,
+.email-noti {
+  animation: fade-in var(--dur-slow) var(--ease-out) both;
 }
 
-.contact-preview .hljs-keyword,
-.contact-preview .hljs-built_in,
-.contact-preview .hljs-literal {
-  color: var(--syntax-keyword);
+.form-submit__input,
+.form-submit__textarea,
+.form-submit__btn,
+.email-noti-btn,
+.contact-quick-action,
+.contact-preview-toggle {
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-.contact-preview .hljs-string {
-  color: var(--syntax-string);
-}
-
-.contact-preview .hljs-number {
-  color: var(--syntax-number);
-}
-
-.contact-preview .hljs-comment {
-  color: var(--syntax-comment);
-}
-
-.contact-preview .hljs-attr,
-.contact-preview .hljs-property,
-.contact-preview .hljs-variable,
-.contact-preview .hljs-title,
-.contact-preview .hljs-params {
-  color: var(--syntax-property);
-}
-
+/* The chevron turns with the preview; a rotation is movement, so reduced motion skips it. */
 @media (prefers-reduced-motion: no-preference) {
-  .form-submit,
-  .email-noti {
-    animation: contact-fade-in 0.25s ease-out both;
-  }
-
-  .form-submit__input,
-  .form-submit__textarea,
-  .form-submit__btn,
-  .email-noti-btn,
-  .contact-quick-action,
-  .contact-preview-toggle {
-    transition:
-      border-color 0.15s ease,
-      background-color 0.15s ease;
-  }
-
   .contact-preview-chevron {
-    transition: transform 0.2s ease;
-  }
-}
-
-@keyframes contact-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+    transition: transform var(--dur-base) var(--ease-out);
   }
 }

@@ -66,23 +66,6 @@ export const CONTACT_PREVIEW_DATE_FORMAT = {
   options: { weekday: "short", day: "numeric", month: "short" },
 } as const satisfies { locale: string; options: Intl.DateTimeFormatOptions };
 
-export const buildContactPreviewCode = (
-  values: { name?: string; email?: string; message?: string },
-  formattedDate: string,
-) => `const button = document.querySelector("#sendBtn");
-
-const message = {
-  name: "${values.name ?? ""}",
-  email: "${values.email ?? ""}",
-  message: "${values.message ?? ""}",
-  date: "${formattedDate}",
-};
-
-button.addEventListener("click", () => {
-  form.send(message);
-});
-`;
-
 export type TabFileKey = "welcome" | "about-me" | "projects" | "contact";
 export type TabLanguage = "TSX" | "MD" | "TS";
 
@@ -122,8 +105,14 @@ export const WORKSPACE_FILES: Record<TabFileKey, WorkspaceFileMeta> = {
 
 export type ProjectCounts = { shown: number; total: number };
 
+/** Titlebar text, split so narrow screens can keep only the name. */
+const WORKSPACE_NAME = "nguyen-duy-nhan";
+const WORKSPACE_PROJECT = "cousins-ide";
+
 export const IDE_CHROME_COPY = {
-  workspaceTitle: "nguyen-duy-nhan — cousins-ide",
+  workspaceName: WORKSPACE_NAME,
+  workspaceProject: WORKSPACE_PROJECT,
+  workspaceTitle: `${WORKSPACE_NAME} — ${WORKSPACE_PROJECT}`,
   statusAvailability: "Open to Frontend Roles",
   gitBranch: "main",
   encoding: "UTF-8",
@@ -133,6 +122,7 @@ export const IDE_CHROME_COPY = {
   activityBarLabel: "Activity bar",
   closeSidebarLabel: "Close sidebar",
   openFilesLabel: "Open files",
+  explorerTreeLabel: "Explorer files",
   closeTabLabel: (title: string) => `Close ${title}`,
   projectCountLabel: (shown: number, total: number) =>
     `${shown} / ${total} projects`,
@@ -151,6 +141,8 @@ export const PROJECTS_COPY = {
   liveDemoLabel: "Live Demo",
   sourceLabel: "Source",
   filterClearLabel: "Clear",
+  filterCountLabel: (count: number) =>
+    count === 1 ? "1 project" : `${count} projects`,
   emptyTitle: "No projects match all selected tags",
   emptyHint: "Projects must include every selected tag. Try removing one.",
   clearFiltersLabel: "Clear filters",
@@ -176,6 +168,30 @@ export const PROJECTS_COPY = {
 /** Tags shown on a collapsed project row before the "+n" count. */
 export const PROJECTS_PEEK_TAG_LIMIT = 3;
 
+/**
+ * Display names of every technology in the portfolio, in the vendor's official
+ * casing. The Projects filter, the project tags, the Welcome card and About Me all
+ * read these, because the filter matches a project by comparing the exact strings.
+ */
+export const TECH_NAMES = {
+  react: "React",
+  nextjs: "Next.js",
+  typescript: "TypeScript",
+  javascript: "JavaScript",
+  html: "HTML",
+  css: "CSS",
+  scss: "SCSS",
+  tailwind: "Tailwind CSS",
+  antDesign: "Ant Design",
+  redux: "Redux",
+  reduxToolkit: "Redux Toolkit",
+  express: "Express.js",
+  postgres: "PostgreSQL",
+  mongodb: "MongoDB",
+  socketio: "Socket.IO",
+  stripe: "Stripe",
+} as const;
+
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
   roleSubtitle: "Frontend Developer · 1+ yr exp",
@@ -194,7 +210,12 @@ export const MY_LIFE_CODE_DATA = {
   role: "Frontend Developer",
   experience: "1+ year",
   location: "Ho Chi Minh City",
-  coreStack: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+  coreStack: [
+    TECH_NAMES.react,
+    TECH_NAMES.typescript,
+    TECH_NAMES.nextjs,
+    TECH_NAMES.tailwind,
+  ],
   status: "Open to Frontend Roles",
 } as const;
 
@@ -251,17 +272,17 @@ export const ABOUT_ME_META = {
     "Frontend Developer in Ho Chi Minh City bringing engineering precision and calm visual craft to React & TypeScript interfaces.",
   coreStackHeading: "Core Stack",
   coreStack: [
-    "React",
-    "TypeScript",
-    "Next.js",
-    "JavaScript",
-    "Tailwind CSS",
-    "SCSS",
-    "Ant Design",
-    "Redux",
-    "Express.js",
-    "PostgreSQL",
-    "MongoDB",
+    TECH_NAMES.react,
+    TECH_NAMES.typescript,
+    TECH_NAMES.nextjs,
+    TECH_NAMES.javascript,
+    TECH_NAMES.tailwind,
+    TECH_NAMES.scss,
+    TECH_NAMES.antDesign,
+    TECH_NAMES.redux,
+    TECH_NAMES.express,
+    TECH_NAMES.postgres,
+    TECH_NAMES.mongodb,
   ],
   cvButtonLabel: "Download CV.pdf",
 } as const;

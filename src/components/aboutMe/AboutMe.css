@@ -91,16 +91,8 @@
   line-height: 1.65;
 }
 
-.about-me-highlights,
-.about-me-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-}
-
 .about-me-highlights {
-  padding-top: 16px;
+  margin-top: 16px;
 }
 
 .about-me-card-toggle {
@@ -136,20 +128,6 @@
   box-shadow: inset 2px 0 0 var(--accent-fill);
 }
 
-.about-me-highlights li {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background-color: var(--tag-neutral-bg);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.about-me-highlights li:first-child {
-  background-color: var(--accent-wash);
-  color: var(--accent-wash-text);
-}
-
 .about-me-stack {
   display: flex;
   flex-direction: column;
@@ -160,16 +138,6 @@
 .about-me-stack-heading {
   font-size: 1.0625rem;
   font-weight: 600;
-  color: var(--text-primary);
-}
-
-.about-me-badges li {
-  padding: 4px 10px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  background-color: var(--bg-elevated);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
   color: var(--text-primary);
 }
 
@@ -195,27 +163,14 @@
   background-color: var(--accent-fill-hover);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .about-me {
-    animation: about-me-enter 0.3s ease-out both;
-  }
-
-  .about-me-cv {
-    transition: background-color 0.15s ease;
-  }
-
-  .about-me-card-chevron {
-    transition: transform 0.2s ease;
-  }
+.about-me-cv {
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-@keyframes about-me-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* The chevron turns with the card; a rotation is movement, so reduced motion skips it.
+   The view's entrance is the shared one in ContentSection. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-me-card-chevron {
+    transition: transform var(--dur-base) var(--ease-out);
   }
 }

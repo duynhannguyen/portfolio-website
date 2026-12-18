@@ -10,7 +10,13 @@ const Header = () => {
         <span className="header-dot header-dot-sand" />
         <span className="header-dot header-dot-aqua" />
       </div>
-      <div className="header-title">{IDE_CHROME_COPY.workspaceTitle}</div>
+      <div className="header-title">
+        {IDE_CHROME_COPY.workspaceName}
+        <span className="header-title-project">
+          {" — "}
+          {IDE_CHROME_COPY.workspaceProject}
+        </span>
+      </div>
       <nav className="header-links">
         <a
           href={CV_PATH}

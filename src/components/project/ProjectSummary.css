@@ -28,31 +28,6 @@
   line-height: 1.6;
 }
 
-.project-summary__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.project-summary__tag {
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: var(--tag-neutral-bg);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-.project-summary__tag:first-child {
-  background-color: var(--accent-wash);
-  color: var(--accent-wash-text);
-}
-
 .project-summary__actions {
   display: flex;
   flex-wrap: wrap;

@@ -148,7 +148,7 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 ### Primary
 - **Aqua Splash** (`#85CED1`): Primary CTA fill, `2.5px` active markers, status dot, dark-mode accent text (`#6EC0C4` / `#9AD8DB` hover).
 - **Deep Lagoon Teal** (`#236B70` Light / `#85CED1` Dark): Text accent (`--accent-text`, ≥5.7:1) for links, `//` eyebrows, and `:focus-visible` rings.
-- **Tidal Wash** (`rgba(133, 206, 209, 0.24)` / `rgba(133, 206, 209, 0.16)`): Selected Explorer row and primary chip fill.
+- **Tidal Wash** (`rgba(133, 206, 209, 0.24)` / `rgba(133, 206, 209, 0.16)`): Selected Explorer row and the lead chip fill.
 
 ### Neutral
 - **Surfaces:** Canvas (`#FAF7F0` / `#152227`), Sidebar (`#F5F1E7` / `#121E23`), Chrome (`#F1ECE1` / `#101A1E`; Light Status Bar `#EDF6F6` + `#265358` ink), Elevated (`#FFFFFF` / `#1B2B31`).
@@ -173,7 +173,7 @@ Coastal dual-theme palette centered on **Aqua Splash (`#85CED1`)**.
 
 ## Layout
 
-Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects, About Me and Contact fill the Canvas and lay themselves out by their own width (see Responsive layout): Projects is a split pane or a peek list, not a card grid. Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar.
+Desktop (`> 768px`) `100dvh` shell: `38px` Titlebar (`44px` on phones and touch devices) + workspace (`48px` Activity Bar + `240px` collapsible Sidebar + `40px` Tab Bar + scrollable Canvas) + `28px` Status Bar. Projects, About Me and Contact fill the Canvas and lay themselves out by their own width (see Responsive layout): Projects is a split pane or a peek list, not a card grid. Tablet (`≤ 768px`) uses an overlay Sidebar drawer; mobile (`≤ 640px`) docks a `48px` Activity Bar.
 
 ### Responsive layout
 Projects, About Me and Contact switch layout on the width of their own content pane, not the window. A shared hook (`useContainerNarrow`) measures the view's root element and treats `0 < width ≤ 720px` as narrow; an unmeasured pane renders the wide layout. No `@media` or `@container` rule switches these views (only `prefers-reduced-motion`), and each root exposes `data-layout="wide|narrow"`.
@@ -190,7 +190,7 @@ Flat at rest with 1px hairlines and no drop shadows. Hover changes background on
 
 ## Shapes
 
-`0px` flush IDE panes; `6px–8px` controls and chips; `10px` peek list and split-pane browser frame, `8px` screenshots (`16:10` in the peek list, `16:9` in the split pane, `object-fit: cover`); `2.5px` `#85CED1` active bars.
+`0px` flush IDE panes; `4px` chips; `6px–8px` controls; `10px` peek list and split-pane browser frame, `8px` screenshots (`16:10` in the peek list, `16:9` in the split pane, `object-fit: cover`); `2.5px` `#85CED1` active bars.
 
 ## Components
 
@@ -198,10 +198,12 @@ Flat at rest with 1px hairlines and no drop shadows. Hover changes background on
 - **Shape:** `8px` radius on Welcome and Project actions, `6px` on form controls; `44px` minimum height (touch target).
 - **Primary:** Aqua Splash fill with `#12262B` ink (Light) / `#0E1B1F` (Dark), `Figtree` 600 at `1rem` (`0.9375rem` on the Welcome actions), `0 20px` padding. Hover shifts to the `--accent-fill-hover` step; no glow.
 - **Secondary:** Elevated fill, `1px solid var(--border-strong)`, primary ink; hover uses the `--bg-hover` wash.
+- **Text link:** the Welcome `CV.pdf` link is not a button: `Fira Code` `0.875rem`, accent text, no side padding and a `44px` tall box. When the action row wraps, its text lines up with the left edge of the buttons.
 - **Focus:** `2px solid var(--accent-text)` outline at `2px` offset on every interactive element. Disabled and sending states keep the shape and dim to `0.8`.
 
 ### Chips
-- **Style:** `Fira Code` `11px`, `4px` radius; the first tag uses Tidal Wash with `--accent-wash-text`, the rest `--tag-neutral-bg`.
+- **Style:** one shared chip (`src/styles/chips.css`): `Fira Code` `11px`, `4px` radius, `2px 8px` padding. Projects (summary, peek rows, empty-state filters), About Me highlights and the Core Stack all use it, with `--tag-neutral-bg` and `--text-secondary`.
+- **Lead:** only a list marked `chip-list--lead` (the project summary and the About Me highlights) gives its first chip Tidal Wash with `--accent-wash-text`; peek rows, Core Stack and empty-state filters stay all neutral. The `+n` overflow count has no fill.
 
 ### Cards / Containers
 - **Corner Style:** `8px` for About Me, success and code-preview cards; `12px` for the Projects empty-state card.
@@ -213,15 +215,21 @@ Flat at rest with 1px hairlines and no drop shadows. Hover changes background on
 - **Error / Disabled:** `aria-invalid="true"` swaps the border to `--status-error` and shows the message below the field. A failed send shows a `role="alert"` banner with a `--status-error` border; a slow send shows a `role="status"` banner with a `--status-warning` border. Typed values are never cleared on failure.
 
 ### Navigation
-- **Style:** `Fira Code` chrome. Activity Bar buttons are `--text-muted` when idle and `--text-primary` when active, with a `2.5px` Aqua Splash marker. Tabs use the same marker; sidebar rows are `32px`-`36px` tall with `6px` radius and a `--bg-hover` wash. At `768px` and below the Sidebar becomes an overlay drawer.
+- **Style:** `Fira Code` chrome. Activity Bar buttons use `Lucide` line icons (`22px`, `1.75` stroke) in `--text-muted` when idle and `--text-primary` when active, with a `2.5px` Aqua Splash marker. Tabs use the same marker. The Explorer is a custom WAI-ARIA tree with `36px` rows; Filter rows are `32px`. Rows have `6px` radius and a `--bg-hover` wash. At `768px` and below the Sidebar becomes an overlay drawer.
+- **Titlebar:** window dots, the workspace title, and the `CV.pdf` and GitHub links. At `640px` and below the title shortens to `nguyen-duy-nhan` (the `cousins-ide` suffix would truncate beside the links), the GitHub label is icon-only, and the bar grows to `44px` so both links are full-size targets. Touch devices get the `44px` bar at any width. Wider screens with a mouse keep the full title at `38px`.
+
+### Filter Sidebar
+The Projects sidebar (`FILTER BY STACK`) lists one checkbox row per technology. Its heading row has a fixed `36px` height and holds the title on the left and, only while a filter is active, **Clear** on the right: accent text with a Tidal Wash count pill. The list below never moves when Clear appears, and no space is reserved for it. A `::after` extends its hit area to `44px` without growing the button.
+
+Each row ends with a faceted count: the number of currently visible projects (the active filters are AND-ed) that carry the tag, which is also the result size if that tag is added next. It is `Fira Code` `11px`, `--text-muted`, right-aligned, with tabular numbers, and `aria-hidden`; the checkbox keeps its plain name and points `aria-describedby` at hidden text such as "6 projects". A tag with no visible match stays enabled and its label dims to `--text-muted` (never opacity, to keep AA contrast). On row hover the count steps up to `--text-secondary`.
 
 ### Live Code Preview
-The Contact view mirrors the typed form values as a JavaScript snippet. Highlight classes map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property` (`#16272C` / `#DCE7E8`), so the block follows both themes without a bundled highlight.js stylesheet.
+The Contact view mirrors the typed form values as a JavaScript snippet. Its tokens (`token-keyword`, `token-string`, `token-number`, `token-comment`, `token-property`) map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property` (`#16272C` / `#DCE7E8`), so the block follows both themes with no highlighter library. The snippet is a fixed token model shared with the Welcome card: one row per source line, a decorative `aria-hidden` line number beside a code cell that wraps (`pre-wrap`, `overflow-wrap: anywhere`), and typed values escaped like JavaScript string literals (a typed line break shows as `\n`, never as a second row).
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** pair `#85CED1` fills with `#12262B` / `#0E1B1F` ink and sync Ant Design `Tree` + syntax blocks to CSS variables.
+- **Do** pair `#85CED1` fills with `#12262B` / `#0E1B1F` ink and drive the Explorer tree (a custom WAI-ARIA tree) and syntax blocks from CSS variables.
 
 ### Don't:
 - **Don't** place `#85CED1` text on light surfaces or retain legacy purple/neon tokens and `width` / `scale(0)` animations.

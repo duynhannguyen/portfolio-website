@@ -45,10 +45,6 @@
   cursor: pointer;
 }
 
-.projects-split__item svg {
-  flex: none;
-}
-
 .projects-split__item:hover {
   background-color: var(--bg-hover);
 }
@@ -104,7 +100,10 @@
   font-weight: 500;
 }
 
+/* The screen is 16:9, so capping the frame's width at 44vh * 16 / 9 caps the
+   screen's height at 44vh while the chrome bar and the image stay the same width. */
 .projects-split__browser {
+  max-width: min(100%, calc(44vh * 16 / 9));
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
@@ -160,18 +159,9 @@
 }
 
 .projects-split__screen {
+  position: relative;
   aspect-ratio: 16 / 9;
-  max-height: 44vh;
   background-color: var(--bg-chrome);
-}
-
-.projects-split__screen img,
-.projects-split__thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
 }
 
 .projects-split__thumbs {
@@ -180,6 +170,7 @@
 }
 
 .projects-split__thumb {
+  position: relative;
   width: 96px;
   aspect-ratio: 16 / 10;
   padding: 0;
@@ -251,8 +242,19 @@
   color: var(--syntax-string);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .projects-split__item {
-    transition: background-color 0.15s ease;
-  }
+/* Selecting another project: the new title, description and snippet fade in (the
+   screenshot crossfades in FadeImage). Nothing is waiting on this to become visible. */
+.projects-split__swap[data-swapped="true"] {
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.projects-split__item {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+/* The thumbnails dim and light up as the choice changes. */
+.projects-split__thumb {
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }

@@ -1,0 +1,69 @@
+.explorer-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.explorer-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Files sit one level in; the chevron slot keeps their icon clear of the folder's. */
+.explorer-tree__row[aria-level="2"] {
+  padding-left: 24px;
+}
+
+.explorer-tree__row:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.explorer-tree__row[aria-selected="true"],
+.explorer-tree__row[aria-selected="true"]:hover {
+  background-color: var(--accent-wash);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.explorer-tree__row:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.explorer-tree__chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.explorer-tree__row[aria-expanded="true"] .explorer-tree__chevron {
+  transform: rotate(90deg);
+}
+
+.explorer-tree__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explorer-tree__row {
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .explorer-tree__chevron {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+}

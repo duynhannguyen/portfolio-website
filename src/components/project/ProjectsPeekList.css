@@ -74,27 +74,6 @@
   line-height: 1.5;
 }
 
-.projects-peek__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.projects-peek__tag {
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: var(--tag-neutral-bg);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-.projects-peek__tag--more {
-  color: var(--text-muted);
-}
-
 .projects-peek__panel {
   display: flex;
   flex-direction: column;
@@ -105,6 +84,7 @@
 }
 
 .projects-peek__shot {
+  position: relative;
   width: 100%;
   max-width: 560px;
   aspect-ratio: 16 / 10;
@@ -114,20 +94,13 @@
   background-color: var(--bg-chrome);
 }
 
-.projects-peek__shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+.projects-peek__row {
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
+/* The chevron turns with the panel; a rotation is movement, so reduced motion skips it. */
 @media (prefers-reduced-motion: no-preference) {
   .projects-peek__chevron {
-    transition: transform 0.2s ease;
-  }
-
-  .projects-peek__row {
-    transition: background-color 0.15s ease;
+    transition: transform var(--dur-base) var(--ease-out);
   }
 }

@@ -1,3 +1,32 @@
+/*
+ * Motion tokens, shared by every transition and keyframe. One easing (a confident
+ * exponential ease-out); durations follow the usual ladder: feedback 100-150ms,
+ * state 150-300ms, layout 300-500ms, one authored focal moment 500-800ms.
+ * Exits are shorter than entrances.
+ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The theme tide rises steadily and settles; --ease-out would snap 70% of it into the first frames. */
+  --ease-tide: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-exit: 180ms;
+  --dur-slow: 250ms;
+  --dur-layout: 400ms;
+  --dur-focal: 600ms;
+
+  /* How far an entrance travels. Reduced motion zeroes both, so entrances become plain fades. */
+  --shift-sm: 4px;
+  --shift-md: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --shift-sm: 0px;
+    --shift-md: 0px;
+  }
+}
+
 :root,
 [data-theme="light"] {
   color-scheme: light;

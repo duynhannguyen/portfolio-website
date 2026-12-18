@@ -1,0 +1,43 @@
+/*
+ * Shared chip (DESIGN.md "Chips"): Fira Code 11px on a 4px radius.
+ * Every tag list in the app uses it: project tags, the collapsed row tags, the
+ * empty-state filters, the About Me highlights and the Core Stack.
+ *
+ *   <ul class="chip-list">                  neutral chips
+ *   <ul class="chip-list chip-list--lead">  the first chip uses Tidal Wash
+ *   <li class="chip chip--more">+2</li>     overflow count, no fill
+ *
+ * Text pairs: --text-secondary on --tag-neutral-bg is at least 5.1:1 on every
+ * surface in both themes, --accent-wash-text on --accent-wash at least 6.9:1.
+ */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--tag-neutral-bg);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.chip-list--lead > .chip:first-child {
+  background-color: var(--accent-wash);
+  color: var(--accent-wash-text);
+}
+
+/* A count, not a technology: drop the fill. --text-muted fails 4.5:1 on the dark chip fill. */
+.chip--more {
+  background-color: transparent;
+}

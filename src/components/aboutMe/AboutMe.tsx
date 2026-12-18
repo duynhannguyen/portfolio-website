@@ -27,9 +27,11 @@ const AboutMe = () => {
           <h2 className="about-me-stack-heading" id="about-me-stack-heading">
             {ABOUT_ME_META.coreStackHeading}
           </h2>
-          <ul className="about-me-badges">
+          <ul className="chip-list">
             {ABOUT_ME_META.coreStack.map((tech) => (
-              <li key={tech}>{tech}</li>
+              <li key={tech} className="chip">
+                {tech}
+              </li>
             ))}
           </ul>
           <a

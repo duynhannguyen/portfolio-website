@@ -1,6 +1,7 @@
 import { Key, KeyboardEvent, useEffect, useRef } from "react";
 import { FiX } from "react-icons/fi";
 import { ChildrenType, IDE_CHROME_COPY } from "../../constants/constants";
+import FileIcon from "../fileIcon/FileIcon";
 import { WORKSPACE_PANEL_ID, getTabId } from "../mainSection/workspaceTabs";
 import "./TabBar.css";
 
@@ -79,6 +80,7 @@ const TabBar = ({ tabs, onSelectTab, onCloseTab }: TabBarProps) => {
             onClick={() => onSelectTab(tab.key)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
+            <FileIcon />
             {tab.title}
           </button>
           <button

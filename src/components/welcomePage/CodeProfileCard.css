@@ -8,24 +8,6 @@
   font-family: var(--font-mono);
 }
 
-.code-card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background-color: var(--bg-chrome);
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.code-card-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent-fill);
-}
-
 .code-card-body {
   margin: 0;
   padding: 16px 0;
@@ -43,43 +25,7 @@
   outline-offset: -2px;
 }
 
-.code-card-body code {
-  display: block;
+.code-card-body .code-lines {
   width: max-content;
   min-width: 100%;
-  font-family: inherit;
-}
-
-.code-line {
-  display: flex;
-  padding-right: 16px;
-}
-
-.code-line-number {
-  flex: 0 0 3ch;
-  box-sizing: content-box;
-  padding: 0 16px;
-  text-align: right;
-  color: var(--text-muted);
-  user-select: none;
-}
-
-.code-line-text {
-  white-space: pre;
-}
-
-.token-keyword {
-  color: var(--syntax-keyword);
-}
-
-.token-property {
-  color: var(--syntax-property);
-}
-
-.token-string {
-  color: var(--syntax-string);
-}
-
-.token-punctuation {
-  color: var(--text-secondary);
 }

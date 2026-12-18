@@ -1,10 +1,11 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ContactForm from "../components/contactForm/ContactForm";
 import { CONTACT_FORM_COPY, CONTACT_FORM_LIMITS, CONTACT_INFO } from "../constants/constants";
 import MailAPI from "../services/mailAPI";
 import { installContainerWidth } from "../test/containerWidth";
+import { stubCollapseDuration } from "../test/transitionDuration";
 
 type SendMailResponse = Awaited<ReturnType<typeof MailAPI.sendMail>>;
 
@@ -13,6 +14,8 @@ const fillForm = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.type(screen.getByLabelText(/_email/i), "hr@company.com");
   await user.type(screen.getByLabelText(/_message/i), "Let's interview!");
 };
+
+const previewRegion = () => screen.getByRole("region", { name: CONTACT_FORM_COPY.previewAriaLabel });
 
 describe("ContactForm submission & live preview", () => {
   let dom: ReturnType<typeof installContainerWidth> | undefined;
@@ -127,7 +130,7 @@ describe("ContactForm submission & live preview", () => {
     const regionId = toggle.getAttribute("aria-controls");
     expect(regionId).toBeTruthy();
     expect(document.getElementById(regionId as string)).toBeInTheDocument();
-    expect(document.querySelector(".preview-code")).toBeInTheDocument();
+    expect(previewRegion()).toHaveTextContent("#sendBtn");
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
@@ -144,7 +147,33 @@ describe("ContactForm submission & live preview", () => {
     expect(screen.queryByRole("link", { name: CONTACT_INFO.email })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /message\.ts/ })).not.toBeInTheDocument();
     expect(screen.getByText(CONTACT_FORM_COPY.previewFileName)).toBeInTheDocument();
-    expect(document.querySelector(".preview-code")).toBeInTheDocument();
+    expect(previewRegion()).toHaveTextContent("#sendBtn");
+  });
+
+  it("keeps a typed line break and quote inside one escaped string literal on a single preview row", async () => {
+    dom = installContainerWidth(1000);
+    const user = userEvent.setup();
+    render(<ContactForm />);
+
+    await user.type(screen.getByLabelText(/_message/i), 'He said "hi"{Enter}Second line');
+
+    const literal = within(previewRegion()).getByText(/He said/);
+    expect(literal).toHaveTextContent('"He said \\"hi\\"\\nSecond line"');
+    const row = literal.closest(".code-line");
+    expect(row).toHaveTextContent('message: "He said');
+    expect(within(previewRegion()).queryByText(/^Second line/)).not.toBeInTheDocument();
+  });
+
+  it("numbers the preview with one aria-hidden cell per source line", () => {
+    dom = installContainerWidth(1000);
+    render(<ContactForm />);
+
+    const numbers = previewRegion().querySelectorAll(".code-line-number");
+    expect(Array.from(numbers, (cell) => cell.textContent)).toEqual(
+      Array.from({ length: 12 }, (_, index) => String(index + 1)),
+    );
+    numbers.forEach((cell) => expect(cell).toHaveAttribute("aria-hidden", "true"));
+    expect(previewRegion().querySelector("[tabindex]")).toBeNull();
   });
 
   it("keeps typed values when the layout changes from wide to narrow", async () => {
@@ -173,5 +202,51 @@ describe("ContactForm submission & live preview", () => {
     await user.click(screen.getByRole("button", { name: /send message/i }));
     expect(await screen.findByText(/thank you/i)).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: CONTACT_FORM_COPY.quickActionsAriaLabel })).toBeInTheDocument();
+  });
+
+  describe("narrow preview toggle", () => {
+    const lineNumbers = () =>
+      Array.from(previewRegion().querySelectorAll(".code-line-number"), (cell) => cell.textContent);
+
+    it("shows the first three source lines when collapsed and numbers the rest on from 4 when open", async () => {
+      dom = installContainerWidth(500);
+      const user = userEvent.setup();
+      render(<ContactForm />);
+
+      expect(lineNumbers()).toEqual(["1", "2", "3"]);
+      expect(previewRegion()).toHaveTextContent("#sendBtn");
+
+      await user.click(screen.getByRole("button", { name: new RegExp(CONTACT_FORM_COPY.previewFileName, "i") }));
+      expect(lineNumbers()).toEqual(Array.from({ length: 12 }, (_, index) => String(index + 1)));
+
+      await user.click(screen.getByRole("button", { name: new RegExp(CONTACT_FORM_COPY.previewFileName, "i") }));
+      expect(lineNumbers()).toEqual(["1", "2", "3"]);
+    });
+
+    it("keeps the lines that are leaving inert and out of the accessibility tree until they are gone", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      const restoreDuration = stubCollapseDuration("180ms");
+      dom = installContainerWidth(500);
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<ContactForm />);
+      const toggle = screen.getByRole("button", { name: new RegExp(CONTACT_FORM_COPY.previewFileName, "i") });
+
+      await user.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await user.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(toggle).toHaveFocus();
+
+      expect(lineNumbers()).toHaveLength(12);
+      const leaving = previewRegion().querySelector(".collapse > .collapse__inner > div");
+      expect(leaving).toHaveAttribute("inert");
+      expect(leaving).toHaveAttribute("aria-hidden", "true");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(400);
+      });
+      expect(lineNumbers()).toEqual(["1", "2", "3"]);
+      restoreDuration();
+    });
   });
 });

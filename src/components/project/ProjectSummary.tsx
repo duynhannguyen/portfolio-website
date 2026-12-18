@@ -1,6 +1,6 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import { PROJECTS_COPY } from "../../constants/constants";
-import { toDisplayName, type ProjectItem } from "./projectDisplay";
+import type { ProjectItem } from "./projectDisplay";
 import "./ProjectSummary.css";
 
 type ProjectSummaryProps = {
@@ -9,7 +9,7 @@ type ProjectSummaryProps = {
 };
 
 const ProjectSummary = ({ project, headingLevel }: ProjectSummaryProps) => {
-  const title = toDisplayName(project.projectName);
+  const title = project.projectName;
   const Heading = `h${headingLevel}` as const;
 
   return (
@@ -17,11 +17,11 @@ const ProjectSummary = ({ project, headingLevel }: ProjectSummaryProps) => {
       <Heading className="project-summary__title">{title}</Heading>
       <p className="project-summary__descr">{project.projectDescr}</p>
       <ul
-        className="project-summary__tags"
+        className="chip-list chip-list--lead"
         aria-label={PROJECTS_COPY.tagsAriaLabel(title)}
       >
         {project.projectTag.map((tag) => (
-          <li key={tag} className="project-summary__tag">
+          <li key={tag} className="chip">
             {tag}
           </li>
         ))}

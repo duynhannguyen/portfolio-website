@@ -37,25 +37,6 @@
   line-height: 1.5;
 }
 
-.project-empty__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.project-empty__filter {
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: var(--tag-neutral-bg);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
 .project-empty__clear {
   margin-top: 0.25rem;
   padding: 0 1rem;

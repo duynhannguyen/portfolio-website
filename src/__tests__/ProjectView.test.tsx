@@ -47,7 +47,7 @@ describe.each([
     await openProjects(user, containerWidth);
 
     fireEvent(window, new Event("load"));
-    expect(screen.getAllByText(/Shopandgo|Shop & Go/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Shop & Go/).length).toBeGreaterThan(0);
     expect(screen.getAllByText("Stripe").length).toBeGreaterThan(0);
   });
 
@@ -56,7 +56,7 @@ describe.each([
     await openProjects(user, containerWidth);
 
     await user.click(screen.getByLabelText("MongoDB"));
-    await user.click(screen.getByLabelText("PostgresSQL"));
+    await user.click(screen.getByLabelText("PostgreSQL"));
 
     expect(screen.getByText(/no projects match/i)).toBeInTheDocument();
     expect(
@@ -94,17 +94,17 @@ describe.each([
     const user = userEvent.setup();
     await openProjects(user, containerWidth);
 
-    expect(screen.getByAltText("Shopandgo screenshot")).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "Shopandgo tech stack" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Live Demo: Shopandgo" })).toHaveAttribute(
+    expect(screen.getByAltText("Shop & Go screenshot")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Shop & Go tech stack" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Live Demo: Shop & Go" })).toHaveAttribute(
       "rel",
       "noopener noreferrer",
     );
-    expect(screen.getByRole("link", { name: "Source code: Shopandgo" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source code: Shop & Go" })).toBeInTheDocument();
     expect(PROJECTS_COPY.sourceAriaLabel("X")).toBe("Source code: X");
 
     await user.click(screen.getByLabelText("MongoDB"));
-    await user.click(screen.getByLabelText("PostgresSQL"));
+    await user.click(screen.getByLabelText("PostgreSQL"));
     expect(screen.getByRole("list", { name: "Selected tags" })).toBeInTheDocument();
   });
 });
@@ -129,7 +129,7 @@ describe("Projects wide layout (split pane)", () => {
       "aria-current",
     );
     expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 2, name: "Weather-app" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Weather App" })).toBeInTheDocument();
   });
 
   it("shows the breadcrumb, the address bar host and the code snippet of the selection", async () => {
@@ -145,11 +145,11 @@ describe("Projects wide layout (split pane)", () => {
     const user = userEvent.setup();
     await openProjects(user, WIDE);
 
-    const first = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shopandgo", 1) });
-    const second = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shopandgo", 2) });
+    const first = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shop & Go", 1) });
+    const second = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shop & Go", 2) });
     expect(first).toHaveAttribute("aria-pressed", "true");
     expect(second).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByAltText("Shopandgo screenshot")).toHaveAttribute(
+    expect(screen.getByAltText("Shop & Go screenshot")).toHaveAttribute(
       "src",
       expect.stringContaining("front"),
     );
@@ -157,10 +157,27 @@ describe("Projects wide layout (split pane)", () => {
     await user.click(second);
     expect(second).toHaveAttribute("aria-pressed", "true");
     expect(first).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByAltText("Shopandgo screenshot")).toHaveAttribute(
+    expect(screen.getByAltText("Shop & Go screenshot")).toHaveAttribute(
       "src",
       expect.stringContaining("back"),
     );
+  });
+
+  it("loads the visible screenshot eagerly and defers the thumbnails", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    const main = screen.getByAltText("Shop & Go screenshot");
+    expect(main).not.toHaveAttribute("loading");
+    expect(main).toHaveAttribute("decoding", "async");
+    const thumbs = screen
+      .getAllByRole("button", { name: /Shop & Go, view/ })
+      .map((button) => within(button).getByRole("presentation"));
+    expect(thumbs).toHaveLength(2);
+    thumbs.forEach((thumb) => {
+      expect(thumb).toHaveAttribute("loading", "lazy");
+      expect(thumb).toHaveAttribute("decoding", "async");
+    });
   });
 
   it("falls back to the first remaining project when a filter removes the selected one", async () => {
@@ -217,10 +234,10 @@ describe("Projects narrow layout (peek list)", () => {
     await openProjects(user, NARROW);
 
     const row = rowByName("shopandgo.tsx");
-    const peek = screen.getByRole("region", { name: "Shopandgo" });
+    const peek = screen.getByRole("region", { name: "Shop & Go" });
     expect(row).toHaveAttribute("aria-controls", peek.id);
     expect(rowByName("issue-tracker.tsx")).not.toHaveAttribute("aria-controls");
-    expect(within(peek).getByRole("heading", { level: 2, name: "Shopandgo" })).toBeInTheDocument();
+    expect(within(peek).getByRole("heading", { level: 2, name: "Shop & Go" })).toBeInTheDocument();
     const heading = within(peek).getByRole("heading", { level: 2 });
     const shots = within(peek).getAllByRole("img");
     expect(shots).toHaveLength(2);
@@ -229,11 +246,21 @@ describe("Projects narrow layout (peek list)", () => {
     ).toBeTruthy();
   });
 
+  it("loads the first screenshot of the open peek eagerly and defers the second", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    const [first, second] = within(screen.getByRole("region", { name: "Shop & Go" })).getAllByRole("img");
+    expect(first).not.toHaveAttribute("loading");
+    expect(second).toHaveAttribute("loading", "lazy");
+    expect(second).toHaveAttribute("decoding", "async");
+  });
+
   it("shows at most 3 tags on a row plus a +n count", async () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    // Shopandgo has 5 tags -> 3 shown, "+2"
+    // Shop & Go has 5 tags -> 3 shown, "+2"
     expect(within(rowByName("shopandgo.tsx")).getByText("+2")).toBeInTheDocument();
   });
 
@@ -343,11 +370,19 @@ describe("Projects empty state keeps a measurable root", () => {
     await openProjects(user, NARROW);
 
     await user.click(screen.getByLabelText("MongoDB"));
-    await user.click(screen.getByLabelText("PostgresSQL"));
+    await user.click(screen.getByLabelText("PostgreSQL"));
     expect(document.querySelector(".project-view")).toHaveAttribute("data-layout", "narrow");
 
     await user.click(screen.getByRole("button", { name: /clear filters/i }));
     expect(document.querySelector(".project-view")).toHaveAttribute("data-layout", "narrow");
     expect(screen.getAllByRole("button", { expanded: true }).length).toBeGreaterThan(0);
+  });
+});
+
+describe("Project screenshots", () => {
+  it("points every front and back image at a WebP file", () => {
+    const paths = projectList.flatMap((project) => [project.projectImg.front, project.projectImg.back]);
+    expect(paths).toHaveLength(20);
+    paths.forEach((path) => expect(path).toMatch(/\.webp$/));
   });
 });

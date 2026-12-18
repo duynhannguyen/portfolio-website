@@ -1,10 +1,11 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
 import WelcomePage from "../components/welcomePage/WelcomePage";
 import AboutMe from "../components/aboutMe/AboutMe";
 import { installContainerWidth } from "../test/containerWidth";
+import { stubCollapseDuration } from "../test/transitionDuration";
 
 describe("WelcomePage first viewport & consolidated AboutMe", () => {
   it("renders 1+ yr positioning, theme-aware myLife.ts code card, and opens tabs without duplicating existing tabs", async () => {
@@ -36,7 +37,7 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     // Opening a second file and returning via the Explorer must not duplicate about-me.md
     await user.click(screen.getByRole("button", { name: /^projects$/i }));
     await user.click(await screen.findByRole("button", { name: /personal info/i }));
-    await user.click(await screen.findByText("about-me.md", { selector: ".ant-tree-title" }));
+    await user.click(await screen.findByRole("treeitem", { name: "about-me.md" }));
     expect(screen.getAllByRole("tab", { name: "about-me.md" })).toHaveLength(1);
   });
 
@@ -91,6 +92,37 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
       expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
       await user.click(toggle);
       expect(screen.queryByText("GPA: 3.02")).not.toBeInTheDocument();
+    });
+
+    it("narrow: closing highlights animate out inert, are not announced, then leave the DOM", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      const restoreDuration = stubCollapseDuration("0.18s");
+      try {
+        const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+        width = installContainerWidth(500);
+        render(<AboutMe />);
+        const toggle = screen.getByRole("button", { name: /HUTECH/i });
+
+        await user.click(toggle);
+        expect(toggle).toHaveAttribute("aria-expanded", "true");
+        expect(screen.getByText("GPA: 3.02").closest("[inert]")).toBeNull();
+
+        await user.click(toggle);
+        // The state is closed at once; the content only finishes its exit.
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
+        expect(toggle).not.toHaveAttribute("aria-controls");
+        const closing = screen.getByText("GPA: 3.02").closest("ul")?.parentElement;
+        expect(closing).toHaveAttribute("inert");
+        expect(closing).toHaveAttribute("aria-hidden", "true");
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(400);
+        });
+        expect(screen.queryByText("GPA: 3.02")).not.toBeInTheDocument();
+      } finally {
+        restoreDuration();
+        vi.useRealTimers();
+      }
     });
 
     it("wide: shows every highlight and has no card toggle buttons", () => {

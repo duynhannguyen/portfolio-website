@@ -31,8 +31,33 @@ describe("Workspace IDE navigation & immutable tab lifecycle", () => {
     const user = userEvent.setup();
     render(<MainSection />);
     await user.click(screen.getByRole("button", { name: /personal info/i }));
-    expect(await screen.findByText("about-me.md")).toBeInTheDocument();
+    expect(await screen.findByRole("treeitem", { name: "about-me.md" })).toBeInTheDocument();
     expect(screen.queryByText("Interests")).not.toBeInTheDocument();
+  });
+
+  it("opens and focuses the about-me.md tab from the Personal info Activity Bar button, like Projects and Contact", async () => {
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+    const personalInfo = () => screen.getByRole("button", { name: /personal info/i });
+
+    await user.click(personalInfo());
+    expect(screen.getByRole("tab", { name: "about-me.md", selected: true })).toBeInTheDocument();
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
+    expect(screen.getByRole("tree")).toBeInTheDocument();
+
+    // Toggling the same button closes the sidebar and leaves the tab open.
+    await user.click(personalInfo());
+    expect(screen.queryByRole("tree")).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "about-me.md", selected: true })).toBeInTheDocument();
+
+    // Coming back from another view re-focuses the same tab instead of duplicating it.
+    await user.click(screen.getByRole("button", { name: /contact/i }));
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("contact");
+    await user.click(personalInfo());
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
+    expect(screen.getByRole("tab", { name: "about-me.md", selected: true })).toBeInTheDocument();
   });
 
   it("closing the active middle tab activates an adjacent tab and reports it", async () => {
@@ -42,7 +67,6 @@ describe("Workspace IDE navigation & immutable tab lifecycle", () => {
 
     await user.click(screen.getByRole("button", { name: /^projects$/i }));
     await user.click(screen.getByRole("button", { name: /personal info/i }));
-    await user.click(await screen.findByText("about-me.md"));
     expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
     await user.click(screen.getByRole("button", { name: /contact/i }));
     expect(onActiveFileChange).toHaveBeenLastCalledWith("contact");
@@ -173,7 +197,6 @@ describe("tablist keyboard and ARIA pattern", () => {
     render(<MainSection onActiveFileChange={onActiveFileChange} />);
     await user.click(screen.getByRole("button", { name: /^projects$/i }));
     await user.click(screen.getByRole("button", { name: /personal info/i }));
-    await user.click(await screen.findByText("about-me.md"));
     await user.click(screen.getByRole("button", { name: /contact/i }));
     return { user, onActiveFileChange };
   };
@@ -310,7 +333,7 @@ describe("narrow viewport sidebar drawer", () => {
 
     await user.click(screen.getByRole("button", { name: /personal info/i }));
     expect(queryDrawer()).toBeInTheDocument();
-    await user.click(await screen.findByText("about-me.md"));
+    await user.click(await screen.findByRole("treeitem", { name: "about-me.md" }));
     expect(onActiveFileChange).toHaveBeenLastCalledWith("about-me");
     expect(queryDrawer()).not.toBeInTheDocument();
   });
@@ -321,7 +344,7 @@ describe("narrow viewport sidebar drawer", () => {
     render(<MainSection />);
 
     await user.click(screen.getByRole("button", { name: /personal info/i }));
-    await user.click(await screen.findByText("about-me.md"));
+    await user.click(await screen.findByRole("treeitem", { name: "about-me.md" }));
     expect(queryDrawer()).toBeInTheDocument();
   });
 
@@ -360,5 +383,85 @@ describe("tablist modifier keys", () => {
     expect(event.defaultPrevented).toBe(false);
     expect(onActiveFileChange).not.toHaveBeenCalled();
     expect(screen.getByRole("tab", { name: "contact.ts" })).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+describe("view entrance and the Activity Bar marker", () => {
+  const panel = () => screen.getByRole("tabpanel");
+  const activityBar = () => within(screen.getByRole("navigation", { name: /activity bar/i }));
+  const contentView = () => panel().querySelector(".content-view");
+
+  it("wraps the active view in a wrapper keyed by tab, so only a newly selected tab fades in", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    await user.click(activityBar().getByRole("button", { name: "Projects" }));
+    await user.click(activityBar().getByRole("button", { name: "Contact" }));
+
+    const contact = contentView();
+    expect(contact).toBeInTheDocument();
+    expect(contact).toContainElement(screen.getByRole("form"));
+
+    // Typing and opening or closing the sidebar change nothing about which view is active.
+    await user.type(screen.getByLabelText(/_name/i), "Recruiter");
+    await user.click(activityBar().getByRole("button", { name: "Contact" }));
+    expect(contentView()).toBe(contact);
+    expect(screen.getByLabelText(/_name/i)).toHaveValue("Recruiter");
+
+    // Selecting another tab replaces the wrapper (and with it the view): that is what plays the entrance.
+    await user.click(screen.getByRole("tab", { name: "projects.tsx" }));
+    expect(contentView()).not.toBe(contact);
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(panel().querySelectorAll(".content-view")).toHaveLength(1);
+  });
+
+  it("still starts a view fresh when its tab is selected again, as before the entrance existed", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    await user.click(activityBar().getByRole("button", { name: "Projects" }));
+    await user.click(activityBar().getByRole("button", { name: "Contact" }));
+    await user.type(screen.getByLabelText(/_name/i), "Recruiter");
+
+    await user.click(screen.getByRole("tab", { name: "projects.tsx" }));
+    await user.click(screen.getByRole("tab", { name: "contact.ts" }));
+
+    expect(screen.getByLabelText(/_name/i)).toHaveValue("");
+  });
+
+  it("slides one marker between the Activity Bar buttons and fades it out in place when the sidebar closes", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    const marker = () => document.querySelector(".activity-bar-marker") as HTMLElement;
+    const index = () =>
+      (document.querySelector(".activity-bar-track") as HTMLElement).style.getPropertyValue(
+        "--marker-index"
+      );
+    const pressed = () =>
+      activityBar()
+        .getAllByRole("button")
+        .map((button) => button.getAttribute("aria-pressed"));
+
+    expect(document.querySelectorAll(".activity-bar-marker")).toHaveLength(1);
+    expect(marker()).toHaveAttribute("data-visible", "false");
+    expect(marker()).toHaveAttribute("aria-hidden", "true");
+    expect(pressed()).toEqual(["false", "false", "false"]);
+
+    await user.click(activityBar().getByRole("button", { name: "Projects" }));
+    expect(marker()).toHaveAttribute("data-visible", "true");
+    expect(index()).toBe("1");
+    expect(pressed()).toEqual(["false", "true", "false"]);
+
+    await user.click(activityBar().getByRole("button", { name: "Contact" }));
+    expect(index()).toBe("2");
+    expect(pressed()).toEqual(["false", "false", "true"]);
+
+    // Closing keeps the marker where it was, so it fades out there instead of sliding away.
+    await user.click(activityBar().getByRole("button", { name: "Contact" }));
+    expect(marker()).toHaveAttribute("data-visible", "false");
+    expect(index()).toBe("2");
+    expect(pressed()).toEqual(["false", "false", "false"]);
+
+    await user.click(activityBar().getByRole("button", { name: "Personal info" }));
+    expect(marker()).toHaveAttribute("data-visible", "true");
+    expect(index()).toBe("0");
   });
 });

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { toFileName, toIdentifier } from "../components/project/projectDisplay";
 import {
+  ABOUT_ME_META,
   ABOUT_ME_SECTIONS,
   CONTACT_FORM_LIMITS,
   CONTACT_INFO,
@@ -8,6 +10,7 @@ import {
   GITHUB_URL,
   IDE_CHROME_COPY,
   MY_LIFE_CODE_DATA,
+  TECH_NAMES,
   THEME_STORAGE_KEY,
   WELCOME_COPY,
   WORKSPACE_FILES,
@@ -33,6 +36,72 @@ describe("portfolio constants & consolidated IA", () => {
     expect(projectList).toHaveLength(10);
     const names = techList.map((t) => t.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
+
+  it("gives every project one display title, with a stable slug behind its file name and identifier", () => {
+    expect(projectList.map((p) => p.projectName)).toEqual([
+      "Shop & Go",
+      "Issue Tracker",
+      "Weather App",
+      "Simple Calendar",
+      "Password Generator",
+      "Photo Community Template",
+      "Social Editor Template",
+      "Test Bank",
+      "Todo List",
+      "Beat Maker",
+    ]);
+    // The slugs are what visitors see as file names and snippet identifiers; they must not drift with titles.
+    expect(projectList.map((p) => toFileName(p.slug))).toEqual([
+      "shopandgo.tsx",
+      "issue-tracker.tsx",
+      "weather-app.tsx",
+      "simple-calendar.tsx",
+      "password-generator.tsx",
+      "photo-community-template.tsx",
+      "social-editor-template.tsx",
+      "test-bank.tsx",
+      "todo-list.tsx",
+      "beat-maker.tsx",
+    ]);
+    expect(projectList.map((p) => toIdentifier(p.slug))).toEqual([
+      "shopandgo",
+      "issueTracker",
+      "weatherApp",
+      "simpleCalendar",
+      "passwordGenerator",
+      "photoCommunityTemplate",
+      "socialEditorTemplate",
+      "testBank",
+      "todoList",
+      "beatMaker",
+    ]);
+    expect(new Set(projectList.map((p) => p.slug)).size).toBe(projectList.length);
+  });
+
+  it("spells each technology one way in the filter, the project tags, the Welcome card and About Me", () => {
+    const known = new Set<string>(Object.values(TECH_NAMES));
+    const projectTags = new Set(projectList.flatMap((p) => p.projectTag));
+    for (const tag of projectTags) expect(known).toContain(tag);
+    // Every filter option must match at least one project, or its checkbox would always show an empty list.
+    for (const tech of techList) expect(projectTags).toContain(tech.name);
+    for (const name of [...MY_LIFE_CODE_DATA.coreStack, ...ABOUT_ME_META.coreStack]) {
+      expect(known).toContain(name);
+    }
+    expect(techList.map((t) => t.name)).toEqual([
+      "CSS",
+      "Express.js",
+      "HTML",
+      "JavaScript",
+      "MongoDB",
+      "Next.js",
+      "PostgreSQL",
+      "React",
+      "Redux",
+      "SCSS",
+      "Tailwind CSS",
+      "TypeScript",
+    ]);
   });
 
   it("centralizes contact info, limits, IDE chrome, welcome, and about-me copy", () => {
