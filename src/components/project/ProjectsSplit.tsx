@@ -39,7 +39,9 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
   const shot = shotChoice.name === selected.projectName ? shotChoice.shot : "front";
 
   const title = selected.projectName;
-  const host = liveHost(selected.projectLink.live);
+  const host = selected.projectLink.live
+    ? liveHost(selected.projectLink.live)
+    : null;
   const { snippet } = PROJECTS_COPY;
 
   return (
@@ -85,7 +87,9 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
                 <span />
                 <span />
               </span>
-              <span className="projects-split__url">{host}</span>
+              <span className="projects-split__url">
+                {host ?? toFileName(selected.slug)}
+              </span>
             </div>
             <div className="projects-split__screen">
               {/* The visible preview loads eagerly; only the thumbnails below defer. */}
@@ -143,11 +147,13 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
                 ))}
                 ],
               </span>
-              <span className="project-code__line">
-                {"  "}
-                {snippet.liveKey}:{" "}
-                <span className="project-code__string">"{host}"</span>,
-              </span>
+              {host && (
+                <span className="project-code__line">
+                  {"  "}
+                  {snippet.liveKey}:{" "}
+                  <span className="project-code__string">"{host}"</span>,
+                </span>
+              )}
               <span className="project-code__line">{"};"}</span>
             </code>
           </pre>

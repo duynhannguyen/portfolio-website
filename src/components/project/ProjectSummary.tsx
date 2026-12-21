@@ -27,16 +27,18 @@ const ProjectSummary = ({ project, headingLevel }: ProjectSummaryProps) => {
         ))}
       </ul>
       <div className="project-summary__actions">
-        <a
-          className="project-summary__btn project-summary__btn--live"
-          href={project.projectLink.live}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={PROJECTS_COPY.liveAriaLabel(title)}
-        >
-          {PROJECTS_COPY.liveDemoLabel}
-          <FiArrowUpRight aria-hidden="true" />
-        </a>
+        {project.projectLink.live && (
+          <a
+            className="project-summary__btn project-summary__btn--live"
+            href={project.projectLink.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={PROJECTS_COPY.liveAriaLabel(title)}
+          >
+            {PROJECTS_COPY.liveDemoLabel}
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
         <a
           className="project-summary__btn project-summary__btn--source"
           href={project.projectLink.gitHub}

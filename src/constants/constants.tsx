@@ -118,7 +118,7 @@ export type ProjectData = {
   readonly slug: string;
   readonly projectImg: { readonly front: string; readonly back: string };
   readonly projectDescr: string;
-  readonly projectLink: { readonly gitHub: string; readonly live: string };
+  readonly projectLink: { readonly gitHub: string; readonly live?: string };
   /** Spelled with TECH_NAMES, which the Projects filter matches against exactly. */
   readonly projectTag: readonly string[];
 };
@@ -135,7 +135,6 @@ export const projectList: ProjectData[] = [
       "E-commerce website built with Next.js and integrated with Stripe.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/Ecommerce-NextJS",
-      live: "https://www.shopandgo.online/",
     },
     projectTag: [
       TECH_NAMES.nextjs,
