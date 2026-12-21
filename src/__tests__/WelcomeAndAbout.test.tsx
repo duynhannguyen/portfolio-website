@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import MainSection from "../components/mainSection/MainSection";
 import WelcomePage from "../components/welcomePage/WelcomePage";
 import AboutMe from "../components/aboutMe/AboutMe";
+import { CV_PATH } from "../constants/constants";
 import { installContainerWidth } from "../test/containerWidth";
 import { stubCollapseDuration } from "../test/transitionDuration";
 
@@ -14,7 +15,7 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
 
     expect(screen.getByText(/frontend developer · 1\+ yr exp/i)).toBeInTheDocument();
     expect(screen.getByText(/myLife\.ts/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", "/cv.pdf");
+    expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
 
     await user.click(screen.getByRole("button", { name: /view projects/i }));
     // Re-clicking Projects in Activity Bar twice must not duplicate projects.tsx tab
@@ -66,7 +67,7 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     expect(screen.getByText(/1\+ year experience/i)).toBeInTheDocument();
     expect(screen.queryByText(/myLife_dark\.png/i)).not.toBeInTheDocument();
     expect(document.querySelector("img")).toBeNull();
-    expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", "/cv.pdf");
+    expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
   });
 
   describe("container layouts", () => {
@@ -144,7 +145,7 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
       expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute(
         "href",
-        "/cv.pdf"
+        CV_PATH
       );
     });
   });

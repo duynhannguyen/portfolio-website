@@ -3,7 +3,8 @@ export type ThemeMode = "light" | "dark";
 export const THEME_STORAGE_KEY = "nhan-portfolio-theme" as const;
 export const DEFAULT_THEME: ThemeMode = "light";
 
-export const CV_PATH = "/cv.pdf" as const;
+export const CV_PATH =
+  "https://drive.google.com/file/d/18zP8Dwx9pDwtztewk6X0PlkY2IKCmImq/view?usp=sharing" as const;
 export const GITHUB_URL = "https://github.com/duynhannguyen" as const;
 
 export const CONTACT_INFO = {

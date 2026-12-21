@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
+import { CV_PATH } from "../constants/constants";
 import { useTheme } from "../hooks/useTheme";
 
 const ThemeProbe = () => {
@@ -48,7 +49,7 @@ describe("useTheme + IDE Titlebar & Status Bar", () => {
         <Footer activeFileKey="about-me" theme="light" onToggleTheme={() => {}} />
       </>
     );
-    expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", "/cv.pdf");
+    expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
     expect(screen.getByText("MD")).toBeInTheDocument();
     expect(screen.getByText(/open to frontend roles/i)).toBeInTheDocument();
   });

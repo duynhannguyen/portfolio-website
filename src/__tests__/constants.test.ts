@@ -23,7 +23,9 @@ describe("portfolio constants & consolidated IA", () => {
   it("exposes theme defaults, CV path, and editor file metadata", () => {
     expect(THEME_STORAGE_KEY).toBe("nhan-portfolio-theme");
     expect(DEFAULT_THEME).toBe("light");
-    expect(CV_PATH).toBe("/cv.pdf");
+    expect(CV_PATH).toBe(
+      "https://drive.google.com/file/d/18zP8Dwx9pDwtztewk6X0PlkY2IKCmImq/view?usp=sharing"
+    );
     expect(WORKSPACE_FILES["about-me"].filename).toBe("about-me.md");
     expect(WORKSPACE_FILES.projects.language).toBe("TSX");
     expect(WORKSPACE_FILES.contact.language).toBe("TS");
