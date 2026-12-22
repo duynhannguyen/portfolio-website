@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import {
   ABOUT_ME_META,
@@ -5,11 +6,18 @@ import {
   CV_PATH,
 } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
+import HermitCrab from "../mascot/HermitCrab";
+import { useInterest } from "../mascot/useInterest";
 import AboutMeCard from "./AboutMeCard";
 import "./AboutMe.css";
 
+/** The garment technology years: the stitching on the crab's shell comes from them. */
+const GARMENT_SECTION_ID = "hutech-education";
+
 const AboutMe = () => {
   const { ref, isNarrow } = useContainerNarrow<HTMLElement>();
+  const { isInterested: isCvInterest, interestHandlers } = useInterest();
+  const [isAtGarment, setIsAtGarment] = useState(false);
 
   return (
     <article
@@ -34,21 +42,34 @@ const AboutMe = () => {
               </li>
             ))}
           </ul>
-          <a
-            className="about-me-cv"
-            href={CV_PATH}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {ABOUT_ME_META.cvButtonLabel}
-            <FiArrowUpRight aria-hidden="true" />
-          </a>
+          <div className="about-me-actions">
+            <a
+              className="about-me-cv"
+              href={CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...interestHandlers}
+            >
+              {ABOUT_ME_META.cvButtonLabel}
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+            <HermitCrab
+              className="about-me-crab"
+              mood={isCvInterest ? "wave" : "idle"}
+              act={isAtGarment ? "stitch" : undefined}
+            />
+          </div>
         </section>
       </div>
 
       <div className="about-me-cards">
         {ABOUT_ME_SECTIONS.map((section) => (
-          <AboutMeCard key={section.id} section={section} collapsible={isNarrow} />
+          <AboutMeCard
+            key={section.id}
+            section={section}
+            collapsible={isNarrow}
+            onHover={section.id === GARMENT_SECTION_ID ? setIsAtGarment : undefined}
+          />
         ))}
       </div>
     </article>

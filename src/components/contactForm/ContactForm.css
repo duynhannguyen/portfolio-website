@@ -23,6 +23,18 @@
   min-width: 0;
 }
 
+/* The space above the preview is where the crab stands. In a wide pane it also lines the
+   preview up with the first input, below that input's label. */
+.contact-form__preview {
+  position: relative;
+  min-width: 0;
+  margin-top: 28px;
+}
+
+.contact-form[data-layout="narrow"] .contact-form__preview {
+  margin-top: 36px;
+}
+
 .contact-quick-actions {
   display: flex;
   flex-wrap: wrap;

@@ -1,17 +1,21 @@
 import type { CSSProperties } from "react";
-import { useIdleAct } from "./useIdleAct";
+import { IDLE_ACTS, useIdleAct } from "./useIdleAct";
+import type { IdleAct } from "./useIdleAct";
 import "./HermitCrab.css";
 
 /**
  * idle: glances about, and sleeps in the dark theme. watch: follows the Welcome tide,
  * jumps when it hits the wall, and cheers. wave: greets. hide: stays in its shell.
  * duck: a quick dip into the shell and back. glance: looks down at what it stands on.
+ * type: taps on a small keyboard for as long as the mood lasts.
  */
-export type CrabMood = "idle" | "watch" | "wave" | "hide" | "duck" | "glance";
+export type CrabMood = "idle" | "watch" | "wave" | "hide" | "duck" | "glance" | "type";
 
 type HermitCrabProps = {
   mood?: CrabMood;
   className?: string;
+  /** Makes an idle crab do this one act now, in place of its usual round. */
+  act?: IdleAct["name"];
   /** Length of a duck or glance; the caller ends the mood after it. */
   reactionMs?: number;
 };
@@ -21,8 +25,9 @@ type HermitCrabProps = {
  * on this one is from Nhan's years in garment technology. Decorative: the text beside it
  * carries the meaning. Every state is static CSS; motion only leads into it.
  */
-const HermitCrab = ({ mood = "idle", className = "", reactionMs }: HermitCrabProps) => {
-  const act = useIdleAct(mood === "idle");
+const HermitCrab = ({ mood = "idle", className = "", act: askedAct, reactionMs }: HermitCrabProps) => {
+  const ownAct = useIdleAct(mood === "idle" && !askedAct);
+  const act = askedAct ? IDLE_ACTS.find(({ name }) => name === askedAct) : ownAct;
   const actMs = reactionMs ?? act?.ms;
 
   return (
@@ -52,6 +57,10 @@ const HermitCrab = ({ mood = "idle", className = "", reactionMs }: HermitCrabPro
         <g className="hermit-crab__body">
           <path className="hermit-crab__stalks" d="M66 88l-4-18M94 88l4-18" />
           <ellipse className="hermit-crab__skin" cx="80" cy="104" rx="42" ry="23" />
+          <g className="hermit-crab__keyboard">
+            <rect x="20" y="119" width="120" height="19" rx="5" />
+            <path className="hermit-crab__keys" d="M30 125h104M38 132h88" />
+          </g>
           <path
             className="hermit-crab__skin hermit-crab__claw hermit-crab__claw--left"
             d="M40 104c-16 2-26-6-26-18 0-10 8-16 16-14l-4 11 12-4c6 8 6 16 2 25z"

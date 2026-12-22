@@ -100,7 +100,8 @@
 .hermit-crab__snore,
 .hermit-crab__needle,
 .hermit-crab__thread,
-.hermit-crab__bubbles {
+.hermit-crab__bubbles,
+.hermit-crab__keyboard {
   visibility: hidden;
 }
 
@@ -143,6 +144,30 @@
 
 .hermit-crab[data-mood="hide"] :is(.hermit-crab__body, .hermit-crab__legs) {
   opacity: 0;
+}
+
+/* Typing: the claws turn down onto the keys, and the eyes follow them. */
+.hermit-crab[data-mood="type"] .hermit-crab__keyboard {
+  visibility: visible;
+  fill: #FAF7F0;
+}
+
+.hermit-crab__keys {
+  stroke: #236B70;
+  stroke-width: 4;
+  stroke-dasharray: 1 7;
+}
+
+.hermit-crab[data-mood="type"] .hermit-crab__claw--left {
+  transform: translate(8px, -6px) scaleY(-1);
+}
+
+.hermit-crab[data-mood="type"] .hermit-crab__claw--right {
+  transform: translate(-8px, -6px) scaleY(-1);
+}
+
+.hermit-crab[data-mood="type"] .hermit-crab__pupils {
+  translate: 0 4px;
 }
 
 /*
@@ -298,6 +323,14 @@
 
   .hermit-crab[data-mood="duck"] .hermit-crab__figure {
     animation: crab-pop var(--act-ms) ease-out;
+  }
+
+  .hermit-crab[data-mood="type"] .hermit-crab__claw--left {
+    animation: crab-tap 240ms ease-in-out infinite;
+  }
+
+  .hermit-crab[data-mood="type"] .hermit-crab__claw--right {
+    animation: crab-tap 240ms -120ms ease-in-out infinite;
   }
 
   .hermit-crab[data-mood="glance"] .hermit-crab__pupils {
@@ -518,6 +551,12 @@
   18%,
   80% {
     transform: translateY(2px) rotate(-9deg);
+  }
+}
+
+@keyframes crab-tap {
+  50% {
+    translate: 0 -11px;
   }
 }
 

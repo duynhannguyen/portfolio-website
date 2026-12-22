@@ -1,12 +1,22 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import AboutMe from "../components/aboutMe/AboutMe";
+import ContactForm from "../components/contactForm/ContactForm";
 import Project from "../components/project/Project";
 import HermitCrab from "../components/mascot/HermitCrab";
 import { IDLE_ACTS } from "../components/mascot/useIdleAct";
 import ProjectCrab from "../components/mascot/ProjectCrab";
 import WelcomePage from "../components/welcomePage/WelcomePage";
-import { MY_LIFE_CODE_DATA, PROJECTS_COPY, WELCOME_COPY, projectList } from "../constants/constants";
+import {
+  ABOUT_ME_META,
+  CONTACT_FORM_COPY,
+  MY_LIFE_CODE_DATA,
+  PROJECTS_COPY,
+  WELCOME_COPY,
+  projectList,
+} from "../constants/constants";
+import MailAPI from "../services/mailAPI";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -135,6 +145,63 @@ describe("hermit crab and welcome tide", () => {
     expectAtButton(false);
     act(() => live.focus());
     expectAtButton(true);
+  });
+
+  it("types along on Contact until shortly after the last key", () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<ContactForm />);
+      const mood = () => container.querySelector(".contact-crab .hermit-crab")?.getAttribute("data-mood");
+      expect(mood()).toBe("idle");
+      fireEvent.input(screen.getByLabelText(/_name/i), { target: { value: "R" } });
+      expect(mood()).toBe("type");
+      act(() => void vi.advanceTimersByTime(700));
+      fireEvent.input(screen.getByLabelText(/_name/i), { target: { value: "Re" } });
+      act(() => void vi.advanceTimersByTime(700));
+      expect(mood()).toBe("type");
+      act(() => void vi.advanceTimersByTime(300));
+      expect(mood()).toBe("idle");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("hides when a send fails, and leaves one waving crab when it works", async () => {
+    const send = vi.spyOn(MailAPI, "sendMail").mockRejectedValueOnce(new Error("Network down"));
+    send.mockResolvedValueOnce({} as Awaited<ReturnType<typeof MailAPI.sendMail>>);
+    const user = userEvent.setup();
+    const { container } = render(<ContactForm />);
+    const moods = () =>
+      [...container.querySelectorAll(".hermit-crab")].map((crab) => crab.getAttribute("data-mood"));
+    await user.type(screen.getByLabelText(/_name/i), "R");
+    await user.type(screen.getByLabelText(/_email/i), "r@example.com");
+    await user.type(screen.getByLabelText(/_message/i), "Hi");
+
+    await user.click(screen.getByRole("button", { name: CONTACT_FORM_COPY.submitLabel }));
+    await screen.findByRole("alert");
+    expect(moods()).toEqual(["hide"]);
+
+    await user.click(screen.getByRole("button", { name: CONTACT_FORM_COPY.submitLabel }));
+    await screen.findByText(CONTACT_FORM_COPY.success.title);
+    expect(moods()).toEqual(["wave"]);
+    send.mockRestore();
+  });
+
+  it("waves at the CV link and mends its shell at the garment card on About Me", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<AboutMe />);
+    const crab = container.querySelector(".hermit-crab");
+    const cv = screen.getByRole("link", { name: ABOUT_ME_META.cvButtonLabel });
+    await user.hover(cv);
+    expect(crab).toHaveAttribute("data-mood", "wave");
+    await user.unhover(cv);
+    expect(crab).toHaveAttribute("data-mood", "idle");
+
+    const garment = screen.getByRole("region", { name: /HUTECH/ });
+    await user.hover(garment);
+    expect(crab).toHaveAttribute("data-act", "stitch");
+    await user.unhover(garment);
+    expect(crab).not.toHaveAttribute("data-act");
   });
 
   it("hides in its shell when no project matches", () => {

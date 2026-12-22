@@ -13,6 +13,7 @@ import type { ContactFormStatus } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import MailAPI from "../../services/mailAPI";
 import Loading from "../loading/Loading";
+import ContactCrab from "../mascot/ContactCrab";
 import HermitCrab from "../mascot/HermitCrab";
 import ContactPreview from "./ContactPreview";
 import { buildContactPreviewLines } from "./contactPreviewLines";
@@ -85,6 +86,19 @@ const ContactForm = () => {
   };
 
   const previewLines = buildContactPreviewLines(inputValue, formattedDate);
+
+  const preview = (
+    <div className="contact-form__preview">
+      {/* After a send the crab waves on the thank-you card instead. */}
+      {status !== "Success" && (
+        <ContactCrab
+          typed={Object.values(inputValue).join("\n")}
+          failed={status === "Error"}
+        />
+      )}
+      <ContactPreview lines={previewLines} collapsible={isNarrow} />
+    </div>
+  );
 
   const {
     name: nameErrorId,
@@ -208,7 +222,7 @@ const ContactForm = () => {
               )}
             </div>
 
-            {isNarrow && <ContactPreview lines={previewLines} collapsible />}
+            {isNarrow && preview}
 
             <button
               type="submit"
@@ -231,9 +245,7 @@ const ContactForm = () => {
         )}
       </div>
       {!isNarrow && (
-        <div className="contact-form__aside">
-          <ContactPreview lines={previewLines} collapsible={false} />
-        </div>
+        <div className="contact-form__aside">{preview}</div>
       )}
     </div>
   );

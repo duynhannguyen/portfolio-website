@@ -7,9 +7,11 @@ type AboutMeCardProps = {
   section: AboutMeSection;
   /** Narrow panes hide the highlights behind a toggle on the heading. */
   collapsible: boolean;
+  /** Reports when the pointer enters and leaves the card. */
+  onHover?: (hovered: boolean) => void;
 };
 
-const AboutMeCard = ({ section, collapsible }: AboutMeCardProps) => {
+const AboutMeCard = ({ section, collapsible, onHover }: AboutMeCardProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const headingId = `about-me-${section.id}`;
   const highlightsId = useId();
@@ -28,6 +30,8 @@ const AboutMeCard = ({ section, collapsible }: AboutMeCardProps) => {
       className="about-me-card"
       aria-labelledby={headingId}
       data-open={collapsible ? isOpen : undefined}
+      onPointerEnter={() => onHover?.(true)}
+      onPointerLeave={() => onHover?.(false)}
     >
       <h2 className="about-me-card-heading" id={headingId}>
         {collapsible ? (

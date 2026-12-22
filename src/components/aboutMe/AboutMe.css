@@ -141,6 +141,17 @@
   color: var(--text-primary);
 }
 
+.about-me-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.about-me-crab {
+  flex: none;
+  width: 64px;
+}
+
 .about-me-cv {
   display: inline-flex;
   align-items: center;
