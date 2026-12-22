@@ -135,6 +135,7 @@ export const projectList: ProjectData[] = [
       "E-commerce website built with Next.js and integrated with Stripe.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/Ecommerce-NextJS",
+      live: "https://shopandgo-ecommerce.vercel.app/",
     },
     projectTag: [
       TECH_NAMES.nextjs,

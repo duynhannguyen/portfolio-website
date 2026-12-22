@@ -96,18 +96,12 @@ describe.each([
 
     expect(screen.getByAltText("Shop & Go screenshot")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Shop & Go tech stack" })).toBeInTheDocument();
-    expect(
-      screen.queryByRole("link", { name: "Live Demo: Shop & Go" }),
-    ).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Source code: Shop & Go" })).toBeInTheDocument();
-    expect(PROJECTS_COPY.sourceAriaLabel("X")).toBe("Source code: X");
-
-    // Projects that still have a live URL expose Live Demo with safe link rel.
-    await user.click(screen.getByRole("button", { name: /^issue-tracker\.tsx/ }));
-    expect(screen.getByRole("link", { name: "Live Demo: Issue Tracker" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Live Demo: Shop & Go" })).toHaveAttribute(
       "rel",
       "noopener noreferrer",
     );
+    expect(screen.getByRole("link", { name: "Source code: Shop & Go" })).toBeInTheDocument();
+    expect(PROJECTS_COPY.sourceAriaLabel("X")).toBe("Source code: X");
 
     await user.click(screen.getByLabelText("MongoDB"));
     await user.click(screen.getByLabelText("PostgreSQL"));
@@ -143,15 +137,10 @@ describe("Projects wide layout (split pane)", () => {
     await openProjects(user, WIDE);
 
     expect(screen.getByText("shopandgo.tsx", { selector: "strong" })).toBeInTheDocument();
-    expect(screen.getByText("shopandgo.tsx", { selector: ".projects-split__url" })).toBeInTheDocument();
-    expect(screen.getByText("shopandgo", { selector: ".project-code__name" })).toBeInTheDocument();
-    expect(screen.queryByText(/www\.shopandgo\.online/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/live:/)).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "issue-tracker.tsx" }));
     expect(
-      screen.getByText("issue-tracker-rose.vercel.app", { selector: ".projects-split__url" }),
+      screen.getByText("shopandgo-ecommerce.vercel.app", { selector: ".projects-split__url" }),
     ).toBeInTheDocument();
+    expect(screen.getByText("shopandgo", { selector: ".project-code__name" })).toBeInTheDocument();
     expect(screen.getByText(/live:/)).toBeInTheDocument();
   });
 
@@ -228,7 +217,7 @@ describe("Projects narrow layout (peek list)", () => {
         .filter((button) => /\.tsx/.test(button.textContent ?? ""));
     expect(projectRows()).toHaveLength(1);
     expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "true");
-    expect(screen.queryAllByRole("link", { name: /live demo/i })).toHaveLength(0);
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
 
     await user.click(rowByName("issue-tracker.tsx"));
     expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "false");
@@ -374,7 +363,7 @@ describe("Projects mounted with a filter that matches nothing", () => {
       "aria-expanded",
       "true",
     );
-    expect(screen.queryAllByRole("link", { name: /live demo/i })).toHaveLength(0);
+    expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Source code: Shop & Go" })).toBeInTheDocument();
   });
 });
