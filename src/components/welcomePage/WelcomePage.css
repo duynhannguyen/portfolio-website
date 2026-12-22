@@ -1,4 +1,21 @@
+/* Spans the whole pane, so the tide reaches both side walls. */
+.welcome-view {
+  position: relative;
+  display: grid;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.welcome-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* The bottom padding keeps the content above the resting water. */
 .welcome-page {
+  position: relative;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -6,9 +23,31 @@
   gap: 48px;
   width: 100%;
   max-width: 1120px;
-  min-height: 100%;
   margin: 0 auto;
-  padding: 32px 40px;
+  padding: 96px 40px 128px;
+}
+
+.welcome-card {
+  position: relative;
+  min-width: 0;
+}
+
+/* The crab stands on the card's top edge. */
+.welcome-crab {
+  position: absolute;
+  right: 24px;
+  bottom: calc(100% - 6px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  animation: fade-in var(--dur-layout) var(--ease-out) var(--dur-focal) backwards;
+}
+
+.welcome-crab:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .welcome-pitch {
@@ -142,14 +181,22 @@
   .welcome-page {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    gap: 32px;
-    padding: 32px 24px;
+    gap: 80px;
+    padding: 32px 24px 128px;
   }
 }
 
 @media (max-width: 480px) {
   .welcome-page {
-    padding: 24px 16px;
+    padding: 24px 16px 112px;
+  }
+
+  .welcome-crab .hermit-crab {
+    width: 76px;
+  }
+
+  .welcome-role {
+    font-size: 0.8125rem;
   }
 
   .welcome-actions {

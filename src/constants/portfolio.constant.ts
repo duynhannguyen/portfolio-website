@@ -114,7 +114,7 @@ export const IDE_CHROME_COPY = {
   workspaceName: WORKSPACE_NAME,
   workspaceProject: WORKSPACE_PROJECT,
   workspaceTitle: `${WORKSPACE_NAME} — ${WORKSPACE_PROJECT}`,
-  statusAvailability: "Open to Frontend Roles",
+  statusAvailability: "Open to Full-Stack Roles",
   gitBranch: "main",
   encoding: "UTF-8",
   cvLabel: "CV.pdf",
@@ -155,7 +155,8 @@ export const PROJECTS_COPY = {
   listLabel: "Projects",
   listTitle: "projects/",
   breadcrumbRoot: "projects",
-  secondScreenshotAlt: (title: string) => `${title} screenshot 2`,
+  enlargeLabel: (title: string) => `View ${title} screenshot full size`,
+  closeImageLabel: "Close full size image",
   thumbnailAriaLabel: (title: string, view: number) => `${title}, view ${view}`,
   peekRegionLabel: (title: string) => title,
   moreTagsLabel: (count: number) => `+${count}`,
@@ -187,6 +188,7 @@ export const TECH_NAMES = {
   redux: "Redux",
   reduxToolkit: "Redux Toolkit",
   express: "Express.js",
+  nestjs: "NestJS",
   postgres: "PostgreSQL",
   mongodb: "MongoDB",
   socketio: "Socket.IO",
@@ -195,20 +197,22 @@ export const TECH_NAMES = {
 
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
-  roleSubtitle: "Frontend Developer · 1+ yr exp",
-  lead: "Building clean, responsive React & TypeScript interfaces with calm attention to detail.",
+  roleSubtitle: "Frontend → Full-Stack Developer · 1+ yr exp",
+  lead: "Building clean, responsive React & TypeScript interfaces, and growing into full-stack with NestJS & PostgreSQL.",
   actions: {
     projects: "View Projects",
     about: "About Me",
     cv: "CV.pdf",
   },
+  playTideLabel: "Play the wave",
+  stopTideLabel: "Stop the wave",
   codeCardFilename: "myLife.ts",
   codeCardAriaLabel: "Developer profile TypeScript snippet",
 } as const;
 
 export const MY_LIFE_CODE_DATA = {
   name: "Nguyen Duy Nhan",
-  role: "Frontend Developer",
+  role: "Frontend → Full-Stack Developer",
   experience: "1+ year",
   location: "Ho Chi Minh City",
   coreStack: [
@@ -216,8 +220,10 @@ export const MY_LIFE_CODE_DATA = {
     TECH_NAMES.typescript,
     TECH_NAMES.nextjs,
     TECH_NAMES.tailwind,
+    TECH_NAMES.nestjs,
+    TECH_NAMES.postgres,
   ],
-  status: "Open to Frontend Roles",
+  status: "Open to Full-Stack Roles",
 } as const;
 
 export type AboutMeSection = {
@@ -230,15 +236,16 @@ export type AboutMeSection = {
 
 export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
   {
-    id: "frontend-focus",
-    heading: "Frontend Development",
+    id: "full-stack-focus",
+    heading: "Frontend → Full-Stack Development",
     period: "1+ Year Experience",
     summary:
-      "Focused on building clean, responsive web interfaces with React, TypeScript, Next.js, Tailwind CSS, Ant Design, and REST APIs. I take a proactive approach to writing reusable code, researching unfamiliar problems independently before asking for help, and collaborating with teammates to ship dependable products.",
+      "Focused on building clean, responsive web interfaces with React, TypeScript, Next.js, Tailwind CSS, Ant Design, and REST APIs, and now growing into full-stack work with NestJS and PostgreSQL. I take a proactive approach to writing reusable code, researching unfamiliar problems independently before asking for help, and collaborating with teammates to ship dependable products.",
     highlights: [
       "React & TypeScript",
       "Next.js & Tailwind CSS",
       "Reusable UI & REST APIs",
+      "Growing into NestJS & PostgreSQL",
     ],
   },
   {
@@ -246,7 +253,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
     heading: "Career Transition into Software Engineering",
     period: "Self-Driven Pivot",
     summary:
-      "First encountered programming when a friend asked for help generating data. Discovering how much I enjoyed solving problems with code led me to research software engineering deeply, complete a formal programming course, and continue advancing my frontend craft.",
+      "First encountered programming when a friend asked for help generating data. Discovering how much I enjoyed solving problems with code led me to research software engineering deeply, complete a formal programming course, and continue advancing from frontend toward full-stack development.",
     highlights: [
       "Programming Course Graduate",
       "Continuous Self-Learning",
@@ -270,7 +277,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
 export const ABOUT_ME_META = {
   title: "About Me",
   intro:
-    "Frontend Developer in Ho Chi Minh City bringing engineering precision and calm visual craft to React & TypeScript interfaces.",
+    "Frontend Developer in Ho Chi Minh City moving into full-stack, bringing engineering precision and calm visual craft from React & TypeScript interfaces to NestJS & PostgreSQL backends.",
   coreStackHeading: "Core Stack",
   coreStack: [
     TECH_NAMES.react,
@@ -281,6 +288,7 @@ export const ABOUT_ME_META = {
     TECH_NAMES.scss,
     TECH_NAMES.antDesign,
     TECH_NAMES.redux,
+    TECH_NAMES.nestjs,
     TECH_NAMES.express,
     TECH_NAMES.postgres,
     TECH_NAMES.mongodb,

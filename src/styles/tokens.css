@@ -84,6 +84,12 @@
   --dot-coral: #E8B4A0;
   --dot-sand: #E8CE8E;
   --dot-aqua: #85CED1;
+
+  /* Welcome tide */
+  --tide-front: #85CED1;
+  --tide-deep: #4FA7AD;
+  --tide-back: #B9E0DF;
+  --tide-foam: #FFFFFF;
 }
 
 [data-theme="dark"] {
@@ -129,4 +135,10 @@
   --syntax-property: #DCE7E8;
   --syntax-number: #E6C98C;
   --syntax-comment: #6F878C;
+
+  /* Welcome tide */
+  --tide-front: #35808A;
+  --tide-deep: #1C4B53;
+  --tide-back: #234E55;
+  --tide-foam: #A7DFE1;
 }

@@ -121,6 +121,7 @@ describe("portfolio constants & consolidated IA", () => {
     });
     expect(WELCOME_COPY.name).toBe("Nguyen Duy Nhan");
     expect(MY_LIFE_CODE_DATA.coreStack).toContain("React");
+    expect(MY_LIFE_CODE_DATA.coreStack).toEqual(expect.arrayContaining(["NestJS", "PostgreSQL"]));
     expect(ABOUT_ME_SECTIONS.length).toBeGreaterThanOrEqual(3);
   });
 });

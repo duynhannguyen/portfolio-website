@@ -226,6 +226,10 @@ Each row ends with a faceted count: the number of currently visible projects (th
 ### Live Code Preview
 The Contact view mirrors the typed form values as a JavaScript snippet. Its tokens (`token-keyword`, `token-string`, `token-number`, `token-comment`, `token-property`) map to `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-comment` and `--syntax-property` (`#16272C` / `#DCE7E8`), so the block follows both themes with no highlighter library. The snippet is a fixed token model shared with the Welcome card: one row per source line, a decorative `aria-hidden` line number beside a code cell that wraps (`pre-wrap`, `overflow-wrap: anywhere`), and typed values escaped like JavaScript string literals (a typed line break shows as `\n`, never as a second row).
 
+### Mascot & Welcome Tide
+- **Hermit crab (`HermitCrab`)**: decorative, `aria-hidden`, same colours in both themes. Moods: `idle` (looks around, blows bubbles, peeks from its shell or mends its stitching, with a rest between acts; asleep in the dark theme), `watch` (follows the tide, jumps at the impact), `wave` (message sent), `hide` (no matching project), `duck` and `glance` (project or screenshot changed). On Projects it stands on the browser frame (`ProjectCrab`) and moves to the Live Demo button to wave while that link is hovered or focused. One crab per view.
+- **Tide (`StackTide`)**: one 9s run per visit, then still. A simulated wave (shallow water equations, `tide.ts`) enters on the left, grows, breaks on the right wall and washes back, carrying the core stack icons. It always passes behind the content; the crab stops or replays it. Reduced motion: still water until the visitor clicks the crab.
+
 ## Do's and Don'ts
 
 ### Do:

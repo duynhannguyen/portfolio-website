@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PROJECTS_COPY } from "../../constants/constants";
 import FileIcon from "../fileIcon/FileIcon";
+import ProjectCrab from "../mascot/ProjectCrab";
 import FadeImage from "./FadeImage";
 import ProjectSummary from "./ProjectSummary";
 import {
@@ -29,11 +30,14 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
     name: selected?.projectName ?? "",
     shot: "front",
   });
+  const [isInviting, setIsInviting] = useState(false);
   // The text under the screenshot fades in whenever a different project is selected, but
   // not on the first render: the view's own entrance already covers that.
   const [swap, setSwap] = useState({ name: selected?.projectName ?? "", changed: false });
   if (selected && swap.name !== selected.projectName) {
     setSwap({ name: selected.projectName, changed: true });
+    // The link under the pointer is replaced without a leave event.
+    setIsInviting(false);
   }
   if (!selected) return null;
   const shot = shotChoice.name === selected.projectName ? shotChoice.shot : "front";
@@ -80,23 +84,26 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
             <strong>{toFileName(selected.slug)}</strong>
           </p>
 
-          <div className="projects-split__browser">
-            <div className="projects-split__bar">
-              <span className="projects-split__dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-              <span className="projects-split__url">
-                {host ?? toFileName(selected.slug)}
-              </span>
-            </div>
-            <div className="projects-split__screen">
-              {/* The visible preview loads eagerly; only the thumbnails below defer. */}
-              <FadeImage
-                src={selected.projectImg[shot]}
-                alt={PROJECTS_COPY.screenshotAlt(title)}
-              />
+          <div className="projects-split__stage">
+            <ProjectCrab projectName={title} shot={shot} away={isInviting} />
+            <div className="projects-split__browser">
+              <div className="projects-split__bar">
+                <span className="projects-split__dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span className="projects-split__url">
+                  {host ?? toFileName(selected.slug)}
+                </span>
+              </div>
+              <div className="projects-split__screen">
+                {/* The visible preview loads eagerly; only the thumbnails below defer. */}
+                <FadeImage
+                  src={selected.projectImg[shot]}
+                  alt={PROJECTS_COPY.screenshotAlt(title)}
+                />
+              </div>
             </div>
           </div>
 
@@ -120,7 +127,11 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
             className="projects-split__swap"
             data-swapped={swap.changed}
           >
-            <ProjectSummary project={selected} headingLevel={2} />
+            <ProjectSummary
+              project={selected}
+              headingLevel={2}
+              onLiveInterest={setIsInviting}
+            />
           </div>
 
           <pre

@@ -51,7 +51,7 @@ describe("useTheme + IDE Titlebar & Status Bar", () => {
     );
     expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
     expect(screen.getByText("MD")).toBeInTheDocument();
-    expect(screen.getByText(/open to frontend roles/i)).toBeInTheDocument();
+    expect(screen.getByText(/open to full-stack roles/i)).toBeInTheDocument();
   });
 
   it("shows the project count only on projects.tsx and only when counts are given", () => {

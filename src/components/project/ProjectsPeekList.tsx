@@ -1,8 +1,8 @@
-import { useCallback, useId, useLayoutEffect, useRef } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
 import { FiChevronRight } from "react-icons/fi";
 import { PROJECTS_COPY, PROJECTS_PEEK_TAG_LIMIT } from "../../constants/constants";
 import Collapse from "../collapse/Collapse";
-import FadeImage from "./FadeImage";
+import PeekGallery from "./PeekGallery";
 import ProjectSummary from "./ProjectSummary";
 import { toFileName, type ProjectItem } from "./projectDisplay";
 import "./ProjectsPeekList.css";
@@ -27,6 +27,7 @@ const findScrollParent = (element: HTMLElement): HTMLElement | null => {
 
 const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProps) => {
   const baseId = useId();
+  const [isInviting, setIsInviting] = useState(false);
   const rowRefs = useRef(new Map<string, HTMLButtonElement>());
   // Set by a click that opens a row; consumed once the row has been brought into view.
   const pendingScrollName = useRef<string | null>(null);
@@ -73,6 +74,7 @@ const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProp
               aria-controls={isOpen ? peekId : undefined}
               onClick={() => {
                 pendingScrollName.current = isOpen ? null : project.projectName;
+                setIsInviting(false);
                 onToggle(isOpen ? null : project.projectName);
               }}
             >
@@ -101,20 +103,12 @@ const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProp
               className="projects-peek__panel"
               onClosed={revealPendingRow}
             >
-              <ProjectSummary project={project} headingLevel={2} />
-              <div className="projects-peek__shot">
-                <FadeImage
-                  src={project.projectImg.front}
-                  alt={PROJECTS_COPY.screenshotAlt(title)}
-                />
-              </div>
-              <div className="projects-peek__shot">
-                <FadeImage
-                  src={project.projectImg.back}
-                  alt={PROJECTS_COPY.secondScreenshotAlt(title)}
-                  loading="lazy"
-                />
-              </div>
+              <ProjectSummary
+                project={project}
+                headingLevel={2}
+                onLiveInterest={setIsInviting}
+              />
+              <PeekGallery project={project} crabAway={isInviting && isOpen} />
             </Collapse>
           </li>
         );

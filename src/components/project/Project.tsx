@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PROJECTS_COPY, projectList } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
+import HermitCrab from "../mascot/HermitCrab";
 import ProjectsPeekList from "./ProjectsPeekList";
 import ProjectsSplit from "./ProjectsSplit";
 import "./Project.css";
@@ -37,6 +38,7 @@ const Project = ({
     <div ref={ref} className="project-view" data-layout={isNarrow ? "narrow" : "wide"}>
       {myProjects.length === 0 ? (
         <div className="project-empty">
+          <HermitCrab mood="hide" />
           <p className="project-empty__title">{PROJECTS_COPY.emptyTitle}</p>
           <p className="project-empty__hint">{PROJECTS_COPY.emptyHint}</p>
           {activeFilters.length > 0 && (

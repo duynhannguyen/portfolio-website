@@ -71,3 +71,11 @@
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
+
+/* As tall as the buttons, so its arrival moves nothing. */
+.project-summary__crab {
+  flex: none;
+  width: 50px;
+  height: 44px;
+  animation: drift-in var(--dur-slow) var(--ease-out);
+}

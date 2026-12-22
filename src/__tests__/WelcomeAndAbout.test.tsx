@@ -13,7 +13,7 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     const user = userEvent.setup();
     render(<MainSection />);
 
-    expect(screen.getByText(/frontend developer · 1\+ yr exp/i)).toBeInTheDocument();
+    expect(screen.getByText(/frontend → full-stack developer · 1\+ yr exp/i)).toBeInTheDocument();
     expect(screen.getByText(/myLife\.ts/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
 

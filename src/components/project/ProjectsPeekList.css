@@ -83,17 +83,6 @@
   box-shadow: inset 2px 0 0 var(--accent-fill);
 }
 
-.projects-peek__shot {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  background-color: var(--bg-chrome);
-}
-
 .projects-peek__row {
   transition: background-color var(--dur-fast) var(--ease-out);
 }

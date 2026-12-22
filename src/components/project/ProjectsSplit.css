@@ -83,7 +83,8 @@
   flex-direction: column;
   gap: 16px;
   max-width: 880px;
-  padding: 20px 32px 48px;
+  /* The top leaves headroom for the crab standing on the browser frame. */
+  padding: 28px 32px 48px;
   box-sizing: border-box;
 }
 
@@ -102,8 +103,12 @@
 
 /* The screen is 16:9, so capping the frame's width at 44vh * 16 / 9 caps the
    screen's height at 44vh while the chrome bar and the image stay the same width. */
-.projects-split__browser {
+.projects-split__stage {
+  position: relative;
   max-width: min(100%, calc(44vh * 16 / 9));
+}
+
+.projects-split__browser {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;

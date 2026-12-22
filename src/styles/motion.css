@@ -137,7 +137,7 @@
   animation-delay: calc(var(--stagger) * var(--i, 7));
 }
 
-.projects-split__browser {
+.projects-split__stage {
   animation: rise-in var(--dur-layout) var(--ease-out) backwards;
   animation-delay: calc(var(--stagger) * 2);
 }

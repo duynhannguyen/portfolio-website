@@ -1,0 +1,66 @@
+.image-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+/* Only an open dialog gets a display value, or it would override the closed state. */
+.image-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+/* Scroll containment keeps the page behind the image from moving. */
+.image-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+.image-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0.88);
+}
+
+.image-lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  background-color: var(--bg-chrome);
+}
+
+.image-lightbox__close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.image-lightbox__close:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-lightbox[open] {
+    animation: fade-in var(--dur-base) var(--ease-out);
+  }
+}

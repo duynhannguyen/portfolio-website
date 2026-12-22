@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import "./ContactForm.css";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import {
   CONTACT_FORM_COPY,
   CONTACT_FORM_ERROR_IDS,
@@ -13,6 +13,7 @@ import type { ContactFormStatus } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import MailAPI from "../../services/mailAPI";
 import Loading from "../loading/Loading";
+import HermitCrab from "../mascot/HermitCrab";
 import ContactPreview from "./ContactPreview";
 import { buildContactPreviewLines } from "./contactPreviewLines";
 import ContactQuickActions from "./ContactQuickActions";
@@ -101,7 +102,7 @@ const ContactForm = () => {
       <div className="contact-form__submit">
         {status === "Success" ? (
           <div className="email-noti" role="status">
-            <FiCheckCircle className="email-noti-icon" aria-hidden="true" />
+            <HermitCrab mood="wave" />
             <h3 className="email-noti-title">{CONTACT_FORM_COPY.success.title}</h3>
             <p className="email-noti-message">{CONTACT_FORM_COPY.success.body}</p>
             <button

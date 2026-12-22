@@ -232,7 +232,7 @@ describe("Projects narrow layout (peek list)", () => {
     expect(screen.queryAllByRole("region")).toHaveLength(0);
   });
 
-  it("renders the open peek with the summary before both screenshots, linked by aria-controls", async () => {
+  it("renders the open peek with the summary before the screenshot, linked by aria-controls", async () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
@@ -242,21 +242,53 @@ describe("Projects narrow layout (peek list)", () => {
     expect(rowByName("issue-tracker.tsx")).not.toHaveAttribute("aria-controls");
     expect(within(peek).getByRole("heading", { level: 2, name: "Shop & Go" })).toBeInTheDocument();
     const heading = within(peek).getByRole("heading", { level: 2 });
-    const shots = within(peek).getAllByRole("img");
-    expect(shots).toHaveLength(2);
+    const shot = within(peek).getByRole("img", { name: "Shop & Go screenshot" });
     expect(
-      heading.compareDocumentPosition(shots[0]) & Node.DOCUMENT_POSITION_FOLLOWING,
+      heading.compareDocumentPosition(shot) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+    // Two thumbnails, like the wide layout, instead of two full-size screenshots.
+    expect(within(peek).getAllByRole("button", { name: /^Shop & Go, view \d$/ })).toHaveLength(2);
   });
 
-  it("loads the first screenshot of the open peek eagerly and defers the second", async () => {
+  it("loads the preview of the open peek eagerly and defers the thumbnails", async () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    const [first, second] = within(screen.getByRole("region", { name: "Shop & Go" })).getAllByRole("img");
-    expect(first).not.toHaveAttribute("loading");
-    expect(second).toHaveAttribute("loading", "lazy");
-    expect(second).toHaveAttribute("decoding", "async");
+    const peek = screen.getByRole("region", { name: "Shop & Go" });
+    const preview = within(peek).getByRole("img", { name: "Shop & Go screenshot" });
+    expect(preview).not.toHaveAttribute("loading");
+    const thumbs = within(peek)
+      .getAllByRole("button", { name: /^Shop & Go, view \d$/ })
+      .map((button) => button.querySelector("img"));
+    for (const thumb of thumbs) {
+      expect(thumb).toHaveAttribute("loading", "lazy");
+      expect(thumb).toHaveAttribute("decoding", "async");
+    }
+  });
+
+  it("switches the preview with the thumbnails, then opens the shown image full size", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, NARROW);
+
+    const peek = screen.getByRole("region", { name: "Shop & Go" });
+    const shopAndGo = projectList.find((project) => project.projectName === "Shop & Go")!;
+    await user.click(within(peek).getByRole("button", { name: "Shop & Go, view 2" }));
+    expect(within(peek).getByAltText("Shop & Go screenshot")).toHaveAttribute(
+      "src",
+      shopAndGo.projectImg.back,
+    );
+
+    const enlarge = within(peek).getByRole("button", {
+      name: PROJECTS_COPY.enlargeLabel("Shop & Go"),
+    });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await user.click(enlarge);
+
+    const dialog = screen.getByRole("dialog", { name: "Shop & Go screenshot" });
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", shopAndGo.projectImg.back);
+
+    await user.click(within(dialog).getByRole("button", { name: PROJECTS_COPY.closeImageLabel }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("shows at most 3 tags on a row plus a +n count", async () => {
