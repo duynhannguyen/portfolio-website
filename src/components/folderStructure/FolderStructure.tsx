@@ -2,6 +2,7 @@ import "./FolderStructure.css";
 import type { Key, ReactNode } from "react";
 import { IDE_CHROME_COPY, fileList, mainPage } from "../../constants/constants";
 import ProjectFillter, { FilterClearButton } from "../projectFillter/ProjectFillter";
+import CompanionPicker from "../companion/CompanionPicker";
 import ContactSection from "../contactSection/ContactSection";
 import { OpenableFileKey, isOpenableFileKey } from "../mainSection/workspaceTabs";
 import ExplorerTree from "./ExplorerTree";
@@ -22,6 +23,7 @@ const SIDEBAR_HEADERS: Record<string, string> = {
   [mainPage.personal]: IDE_CHROME_COPY.sidebarHeaders.explorer,
   [mainPage.project]: IDE_CHROME_COPY.sidebarHeaders.projects,
   [mainPage.contact]: IDE_CHROME_COPY.sidebarHeaders.contact,
+  [mainPage.companion]: IDE_CHROME_COPY.sidebarHeaders.companion,
 };
 
 const FolderStructure = ({
@@ -51,6 +53,9 @@ const FolderStructure = ({
       break;
     case mainPage.contact:
       sidebarBody = <ContactSection />;
+      break;
+    case mainPage.companion:
+      sidebarBody = <CompanionPicker />;
       break;
     default:
       sidebarBody = (

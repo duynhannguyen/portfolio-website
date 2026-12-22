@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PROJECTS_COPY } from "../../constants/constants";
-import ProjectCrab from "../mascot/ProjectCrab";
+import ProjectCompanion from "../companion/ProjectCompanion";
 import FadeImage from "./FadeImage";
 import ImageLightbox from "./ImageLightbox";
 import { liveHost, toFileName, type ProjectItem } from "./projectDisplay";
@@ -11,12 +11,12 @@ const SHOTS: readonly Shot[] = ["front", "back"];
 
 type PeekGalleryProps = {
   project: ProjectItem;
-  /** True while the crab is at the Live Demo button, in the summary above. */
-  crabAway: boolean;
+  /** True while the companion is at the Live Demo button, in the summary above. */
+  companionAway: boolean;
 };
 
 /** A small copy of the wide layout's preview: one screenshot, thumbnails, tap to enlarge. */
-const PeekGallery = ({ project, crabAway }: PeekGalleryProps) => {
+const PeekGallery = ({ project, companionAway }: PeekGalleryProps) => {
   const [shot, setShot] = useState<Shot>("front");
   const [enlarged, setEnlarged] = useState(false);
 
@@ -27,7 +27,7 @@ const PeekGallery = ({ project, crabAway }: PeekGalleryProps) => {
   return (
     <div className="peek-gallery">
       <div className="peek-gallery__stage">
-        <ProjectCrab projectName={title} shot={shot} away={crabAway} emerges />
+        <ProjectCompanion projectName={title} shot={shot} away={companionAway} emerges />
         <div className="peek-gallery__browser">
           <div className="peek-gallery__bar">
             <span className="peek-gallery__dots" aria-hidden="true">

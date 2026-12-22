@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PROJECTS_COPY } from "../../constants/constants";
 import FileIcon from "../fileIcon/FileIcon";
-import ProjectCrab from "../mascot/ProjectCrab";
+import ProjectCompanion from "../companion/ProjectCompanion";
 import FadeImage from "./FadeImage";
 import ProjectSummary from "./ProjectSummary";
 import {
@@ -85,7 +85,7 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
           </p>
 
           <div className="projects-split__stage">
-            <ProjectCrab projectName={title} shot={shot} away={isInviting} />
+            <ProjectCompanion projectName={title} shot={shot} away={isInviting} />
             <div className="projects-split__browser">
               <div className="projects-split__bar">
                 <span className="projects-split__dots" aria-hidden="true">

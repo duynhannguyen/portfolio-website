@@ -6,7 +6,7 @@
   max-width: 560px;
 }
 
-/* The margin is headroom for the crab standing on the browser frame. */
+/* The margin is headroom for the companion standing on the browser frame. */
 .peek-gallery__stage {
   position: relative;
   margin-top: 40px;

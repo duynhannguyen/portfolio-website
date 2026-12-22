@@ -23,7 +23,7 @@
   min-width: 0;
 }
 
-/* The space above the preview is where the crab stands. In a wide pane it also lines the
+/* The space above the preview is where the companion stands. In a wide pane it also lines the
    preview up with the first input, below that input's label. */
 .contact-form__preview {
   position: relative;

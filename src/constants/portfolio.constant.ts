@@ -3,6 +3,29 @@ export type ThemeMode = "light" | "dark";
 export const THEME_STORAGE_KEY = "nhan-portfolio-theme" as const;
 export const DEFAULT_THEME: ThemeMode = "light";
 
+export type CompanionId = "hermit-crab" | "cat" | "dog" | "octopus" | "penguin";
+
+export const COMPANION_STORAGE_KEY = "nhan-portfolio-companion" as const;
+export const DEFAULT_COMPANION: CompanionId = "hermit-crab";
+
+/** The companions in the order of the picker; each needs a drawing in companion/figures/. */
+export const COMPANION_LIST: readonly {
+  readonly id: CompanionId;
+  readonly name: string;
+  readonly trait: string;
+}[] = [
+  { id: "hermit-crab", name: "Hermit crab", trait: "Changes shells as it grows" },
+  { id: "cat", name: "Cat", trait: "Loves a warm keyboard" },
+  { id: "dog", name: "Dog", trait: "Always happy to fetch" },
+  { id: "octopus", name: "Octopus", trait: "Eight arms, full stack" },
+  { id: "penguin", name: "Penguin", trait: "At home on Linux servers" },
+];
+
+export const COMPANION_COPY = {
+  legend: "Choose a companion",
+  hint: "Your companion joins you on every page.",
+} as const;
+
 export const CV_PATH =
   "https://drive.google.com/file/d/18zP8Dwx9pDwtztewk6X0PlkY2IKCmImq/view?usp=sharing" as const;
 export const GITHUB_URL = "https://github.com/duynhannguyen" as const;
@@ -135,6 +158,7 @@ export const IDE_CHROME_COPY = {
     explorer: "EXPLORER",
     projects: "FILTER BY STACK",
     contact: "DIRECT CONTACT",
+    companion: "COMPANION",
   },
 } as const;
 

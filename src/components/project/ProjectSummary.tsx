@@ -1,7 +1,7 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import { PROJECTS_COPY } from "../../constants/constants";
-import HermitCrab from "../mascot/HermitCrab";
-import { useInterest } from "../mascot/useInterest";
+import Companion from "../companion/Companion";
+import { useInterest } from "../companion/useInterest";
 import type { ProjectItem } from "./projectDisplay";
 import "./ProjectSummary.css";
 
@@ -14,7 +14,7 @@ type ProjectSummaryProps = {
 
 const ProjectSummary = ({ project, headingLevel, onLiveInterest }: ProjectSummaryProps) => {
   const title = project.projectName;
-  // The crab comes to the Live Demo button and waves while the visitor considers it.
+  // The companion comes to the Live Demo button and waves while the visitor considers it.
   const { isInterested, interestHandlers } = useInterest(onLiveInterest);
   const Heading = `h${headingLevel}` as const;
 
@@ -55,7 +55,7 @@ const ProjectSummary = ({ project, headingLevel, onLiveInterest }: ProjectSummar
         >
           {PROJECTS_COPY.sourceLabel}
         </a>
-        {isInterested && <HermitCrab mood="wave" className="project-summary__crab" />}
+        {isInterested && <Companion mood="wave" className="project-summary__companion" />}
       </div>
     </div>
   );

@@ -1,0 +1,402 @@
+/* Dog: catches a ball, scratches its ear, digs up a bone, and shakes itself dry. */
+.dog-ear,
+.dog-tongue,
+.dog-hind-leg {
+  transform-box: view-box;
+}
+
+.dog-ear--left {
+  transform-origin: 46px 26px;
+}
+
+.dog-ear--right {
+  transform-origin: 114px 26px;
+}
+
+.dog-tongue {
+  transform-origin: 80px 87px;
+}
+
+.dog-hind-leg {
+  transform-origin: 112px 130px;
+}
+
+.dog-dirt {
+  fill: #9A7650;
+}
+
+.dog-hole {
+  fill: #5B4330;
+}
+
+.dog-drops {
+  fill: #85CED1;
+  stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .companion[data-companion="dog"] {
+    /* A dog greets with all of itself. */
+    &[data-mood="wave"] {
+      & .companion__figure {
+        animation: companion-hop 380ms 200ms 6 ease-out;
+      }
+
+      & .companion__claw--right {
+        animation: companion-claw-right 200ms 200ms 12 alternate ease-in-out;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 240ms ease-in-out 14;
+      }
+
+      & .dog-tongue {
+        animation: dog-pant 240ms ease-in-out 14 alternate;
+      }
+
+      & .dog-ear--left {
+        animation: dog-flap-left 380ms 200ms 6 ease-out;
+      }
+
+      & .dog-ear--right {
+        animation: dog-flap-right 380ms 200ms 6 ease-out;
+      }
+    }
+
+    &[data-act="fetch"] {
+      & .dog-ball {
+        visibility: visible;
+        animation: dog-ball var(--act-ms) linear;
+      }
+
+      & .dog-caught {
+        visibility: visible;
+        animation: dog-hold-ball var(--act-ms) linear;
+      }
+
+      & .companion__figure {
+        animation: dog-jump var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: dog-follow-ball var(--act-ms) ease-in-out;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 240ms ease-in-out 25;
+      }
+
+      & .dog-ear--left {
+        animation: dog-flap-left-once var(--act-ms) ease-out;
+      }
+
+      & .dog-ear--right {
+        animation: dog-flap-right-once var(--act-ms) ease-out;
+      }
+    }
+
+    &[data-act="scratch"] {
+      & .companion__head {
+        animation: dog-lean var(--act-ms) ease-in-out;
+      }
+
+      & .dog-hind-leg {
+        visibility: visible;
+        animation:
+          companion-prop var(--act-ms) linear,
+          dog-scratch 130ms ease-in-out 32 alternate;
+      }
+
+      & .dog-ear--right {
+        animation: dog-ear-rub 130ms ease-in-out 32 alternate;
+      }
+
+      & .companion__closed {
+        visibility: visible;
+        animation: companion-prop var(--act-ms) linear;
+      }
+
+      & .dog-tongue {
+        animation: dog-pant 260ms ease-in-out 16 alternate;
+      }
+    }
+
+    &[data-act="dig"] {
+      & .companion__head {
+        animation: dog-sniff var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: dog-dig-eyes var(--act-ms) ease-in-out;
+      }
+
+      & .dog-nose {
+        animation: dog-nose 180ms ease-in-out 12 alternate;
+      }
+
+      & .companion__claw--left {
+        animation: dog-dig 130ms 2.1s ease-in-out 16 alternate;
+      }
+
+      & .companion__claw--right {
+        animation: dog-dig 130ms 2.23s ease-in-out 16 alternate;
+      }
+
+      & .dog-hole {
+        visibility: visible;
+        animation: dog-hole var(--act-ms) ease-out;
+      }
+
+      & .dog-dirt circle {
+        --x: -44px;
+        visibility: visible;
+        animation: dog-dirt 520ms 2.2s ease-out 4 both;
+      }
+
+      & .dog-dirt circle:nth-child(2) {
+        --x: 44px;
+        animation-delay: 2.33s;
+      }
+
+      & .dog-dirt circle:nth-child(3) {
+        --x: -28px;
+        animation-delay: 2.46s;
+      }
+
+      & .dog-dirt circle:nth-child(4) {
+        --x: 28px;
+        animation-delay: 2.59s;
+      }
+
+      & .dog-bone {
+        visibility: visible;
+        animation: dog-bone var(--act-ms) linear;
+      }
+
+      & .companion__figure {
+        animation: dog-proud var(--act-ms) ease-in-out;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 240ms 4.6s ease-in-out 11;
+      }
+    }
+
+    &[data-act="shake"] {
+      & .companion__figure {
+        animation: dog-shake-body var(--act-ms) ease-in-out;
+      }
+
+      & .companion__head {
+        animation: dog-shake 110ms 800ms ease-in-out 18 alternate;
+      }
+
+      & .dog-ear--left {
+        animation: dog-fling-left 110ms 800ms ease-in-out 18 alternate;
+      }
+
+      & .dog-ear--right {
+        animation: dog-fling-right 110ms 800ms ease-in-out 18 alternate;
+      }
+
+      & .companion__closed {
+        visibility: visible;
+        animation: dog-shake-eyes var(--act-ms) linear;
+      }
+
+      & .dog-tongue {
+        animation: dog-pant 260ms 3s ease-in-out 6 alternate;
+      }
+
+      & .dog-drops path {
+        --x: -34px;
+        --y: -4px;
+        visibility: visible;
+        animation: dog-drop 480ms 850ms ease-out 4 both;
+      }
+
+      & .dog-drops path:nth-child(2) {
+        --x: 34px;
+        animation-delay: 1000ms;
+      }
+
+      & .dog-drops path:nth-child(3) {
+        --x: -20px;
+        --y: -26px;
+        animation-delay: 1150ms;
+      }
+
+      & .dog-drops path:nth-child(4) {
+        --x: 20px;
+        --y: -26px;
+        animation-delay: 920ms;
+      }
+
+      & .dog-drops path:nth-child(5) {
+        --y: 14px;
+        animation-delay: 1080ms;
+      }
+
+      & .dog-drops path:nth-child(6) {
+        --x: 34px;
+        --y: 14px;
+        animation-delay: 870ms;
+      }
+    }
+  }
+}
+
+@keyframes dog-pant {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.8); }
+}
+
+@keyframes dog-flap-left {
+  50% { transform: rotate(38deg); }
+}
+
+@keyframes dog-flap-right {
+  50% { transform: rotate(-38deg); }
+}
+
+/* One bounce, then into the mouth at 34%, where dog-hold-ball takes over. */
+@keyframes dog-ball {
+  0% { opacity: 0; transform: translate(106px, -40px); animation-timing-function: ease-in; }
+  3% { opacity: 1; }
+  11% { transform: translate(72px, 34px) rotate(-90deg); animation-timing-function: ease-out; }
+  23% { transform: translate(34px, -84px) rotate(-220deg); animation-timing-function: ease-in; }
+  34% { opacity: 1; transform: translate(0, -30px) rotate(-360deg); }
+  34.1%, 100% { opacity: 0; transform: translate(0, -30px) rotate(-360deg); }
+}
+
+@keyframes dog-hold-ball {
+  0%, 33.9% { opacity: 0; }
+  34%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes dog-jump {
+  0%, 20%, 44%, 52%, 60%, 68%, 90%, 100% { transform: none; }
+  27% { transform: scale(1.06, 0.88); }
+  34% { transform: translateY(-30px); }
+  40% { transform: scale(1.06, 0.9); }
+  48%, 56%, 64% { transform: translateY(-7px); }
+  74%, 84% { transform: rotate(-5deg); }
+  79% { transform: rotate(5deg); }
+}
+
+@keyframes dog-follow-ball {
+  0%, 42%, 100% { translate: 0; scale: 1; }
+  4% { translate: 4px -2px; scale: 1.2; }
+  11% { translate: 4px 4px; scale: 1.2; }
+  23% { translate: 3px -4px; scale: 1.2; }
+  34% { translate: 0 4px; scale: 1.2; }
+}
+
+@keyframes dog-flap-left-once {
+  0%, 28%, 44%, 100% { transform: none; }
+  37% { transform: rotate(46deg); }
+}
+
+@keyframes dog-flap-right-once {
+  0%, 28%, 44%, 100% { transform: none; }
+  37% { transform: rotate(-46deg); }
+}
+
+@keyframes dog-lean {
+  0%, 100% { transform: none; }
+  10%, 90% { transform: translate(5px, 4px) rotate(14deg); }
+}
+
+@keyframes dog-scratch {
+  from { transform: rotate(-3deg); }
+  to { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes dog-ear-rub {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(-24deg); }
+}
+
+/* Follows a scent along the ground, digs from 28% to 56%, and comes up with a bone. */
+@keyframes dog-sniff {
+  0%, 64%, 100% { transform: none; }
+  5%, 17% { transform: translate(-8px, 14px) rotate(-6deg); }
+  11% { transform: translate(10px, 16px) rotate(6deg); }
+  24%, 32%, 40%, 48% { transform: translateY(18px); }
+  28%, 36%, 44%, 54% { transform: translateY(12px); }
+  59% { transform: translateY(22px); }
+}
+
+@keyframes dog-dig-eyes {
+  0%, 64%, 100% { translate: 0; }
+  5%, 58% { translate: 0 5px; }
+}
+
+@keyframes dog-nose {
+  to { transform: translateY(-2px); }
+}
+
+@keyframes dog-dig {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(9px); }
+}
+
+@keyframes dog-hole {
+  0%, 28% { opacity: 0; transform: scale(0); }
+  32% { opacity: 1; }
+  54%, 90% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes dog-dirt {
+  0% { opacity: 0; transform: none; }
+  15% { opacity: 1; }
+  55% { opacity: 1; transform: translate(calc(var(--x) * 0.7), -38px); }
+  100% { opacity: 0; transform: translate(var(--x), 2px); }
+}
+
+@keyframes dog-bone {
+  0%, 59% { opacity: 0; }
+  60%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes dog-proud {
+  0%, 60%, 71%, 81%, 100% { transform: none; }
+  66%, 76% { transform: translateY(-14px); }
+  85%, 93% { transform: rotate(-4deg); }
+  89% { transform: rotate(4deg); }
+}
+
+@keyframes dog-shake-body {
+  0%, 6%, 72%, 100% { transform: none; }
+  16%, 60% { transform: scale(1.05, 0.92); }
+  66% { transform: translateY(-9px); }
+}
+
+@keyframes dog-shake {
+  from { transform: rotate(-13deg); }
+  to { transform: rotate(13deg); }
+}
+
+@keyframes dog-fling-left {
+  from { transform: rotate(12deg); }
+  to { transform: rotate(62deg); }
+}
+
+@keyframes dog-fling-right {
+  from { transform: rotate(-62deg); }
+  to { transform: rotate(-12deg); }
+}
+
+@keyframes dog-shake-eyes {
+  0%, 13%, 63%, 100% { opacity: 0; }
+  15%, 61% { opacity: 1; }
+}
+
+@keyframes dog-drop {
+  0% { opacity: 0; transform: scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}

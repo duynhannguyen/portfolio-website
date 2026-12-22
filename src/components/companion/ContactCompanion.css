@@ -1,11 +1,11 @@
 /* Stands on the top edge of its (positioned) parent, the message preview. */
-.contact-crab {
+.contact-companion {
   position: absolute;
   right: 20px;
   bottom: calc(100% - 4px);
   pointer-events: none;
 }
 
-.contact-crab .hermit-crab {
+.contact-companion .companion {
   width: 64px;
 }

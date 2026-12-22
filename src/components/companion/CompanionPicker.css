@@ -1,0 +1,81 @@
+.companion-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Read aloud with the group; the sidebar heading already shows it. */
+.companion-picker__legend,
+.companion-picker__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.companion-picker__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.companion-picker__row:hover {
+  background-color: var(--bg-hover);
+}
+
+.companion-picker__row:has(:checked) {
+  border-color: var(--accent-text);
+  background-color: var(--bg-elevated);
+}
+
+.companion-picker__row:has(:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.companion-picker .companion {
+  flex: none;
+  width: 56px;
+}
+
+.companion-picker__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.companion-picker__name {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.companion-picker__trait,
+.companion-picker__hint {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.companion-picker__hint {
+  margin: 8px 10px 0;
+}

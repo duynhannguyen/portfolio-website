@@ -83,7 +83,7 @@
   flex-direction: column;
   gap: 16px;
   max-width: 880px;
-  /* The top leaves headroom for the crab standing on the browser frame. */
+  /* The top leaves headroom for the companion standing on the browser frame. */
   padding: 28px 32px 48px;
   box-sizing: border-box;
 }

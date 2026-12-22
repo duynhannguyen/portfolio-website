@@ -1,0 +1,632 @@
+/* A companion's own colours stay the same in both themes, like a printed character. Its
+   skin colours and acts come from its own file in figures/. */
+.companion {
+  --companion-ink: #16272C;
+
+  display: block;
+  width: 96px;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--companion-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.companion__crab-legs {
+  stroke: var(--companion-skin-deep);
+  stroke-width: 7;
+}
+
+.companion__limb-fill {
+  stroke: var(--companion-skin);
+}
+
+.companion__patch {
+  fill: var(--companion-skin-deep);
+}
+
+.companion__markings {
+  stroke: var(--companion-skin-deep);
+  stroke-width: 5;
+}
+
+.companion__stitches {
+  stroke: #FAF7F0;
+  stroke-dasharray: 5 6;
+}
+
+.companion__stalks {
+  stroke: var(--companion-skin);
+  stroke-width: 6;
+}
+
+.companion__skin {
+  fill: var(--companion-skin);
+}
+
+.companion__cheek {
+  fill: var(--companion-skin-deep);
+  stroke: none;
+  opacity: 0.6;
+}
+
+.companion__eyeball {
+  fill: #FFFFFF;
+}
+
+.companion__pupils {
+  fill: var(--companion-ink);
+  stroke: none;
+  transform-box: fill-box;
+}
+
+.companion__closed {
+  fill: var(--companion-lids, var(--companion-skin));
+}
+
+.companion__closed path {
+  fill: none;
+}
+
+/* A head turns at the neck, and a shell around its own middle. */
+.companion__head {
+  transform-box: view-box;
+  transform-origin: 80px 96px;
+}
+
+.companion__shell {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Each claw turns where it joins the body, in viewBox units. */
+.companion__claw,
+.companion__arm {
+  transform-box: view-box;
+}
+
+.companion__claw--left {
+  transform-origin: 40px 104px;
+}
+
+.companion__claw--right {
+  transform-origin: 120px 104px;
+}
+
+/* The shoulders of the companions whose arms hang. */
+.companion__arm--left {
+  transform-origin: 54px 106px;
+}
+
+.companion__arm--right {
+  transform-origin: 106px 106px;
+}
+
+.companion__tail {
+  transform-box: view-box;
+  transform-origin: 50px 124px;
+}
+
+/* A thing that one act needs; the act's own rules show it while it runs. */
+.companion__bit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The needle and thread of the shared stitch act. */
+.companion__needle {
+  stroke: var(--companion-ink);
+  stroke-width: 4;
+}
+
+.companion__thread {
+  stroke: #D9A94A;
+  stroke-width: 3.5;
+}
+
+.companion__figure {
+  transform-origin: 50% 95%;
+}
+
+.companion__pupils {
+  transform-origin: center;
+}
+
+.companion__opening,
+.companion__closed,
+.companion__snore,
+.companion__needle,
+.companion__thread,
+.companion__bit,
+.companion__hideout,
+.companion__keyboard {
+  visibility: hidden;
+}
+
+/* Midnight: an idle companion sleeps. */
+[data-theme="dark"] .companion[data-mood="idle"] .companion__closed {
+  visibility: visible;
+}
+
+[data-theme="dark"] .companion[data-mood="idle"] .companion__snore {
+  visibility: visible;
+  stroke: var(--accent-text);
+}
+
+/* Hiding: only the shell is left, with two eyes in its dark opening. A companion without a
+   shell crouches, and its head shows above its own hideout. */
+.companion[data-mood="hide"] .companion__shell {
+  transform: translateY(var(--companion-drop, 40px));
+}
+
+.companion[data-mood="hide"] .companion__hideout {
+  visibility: visible;
+}
+
+.companion[data-mood="hide"] .companion__opening {
+  visibility: visible;
+  fill: var(--companion-ink);
+}
+
+.companion[data-mood="hide"] .companion__eyes {
+  transform: translateY(var(--companion-eyes-drop, var(--companion-drop, 40px)));
+}
+
+.companion[data-mood="hide"] :is(.companion__body, .companion__legs) {
+  opacity: 0;
+}
+
+/* Waving: hanging arms swing up at the shoulder; each companion then greets in its own way. */
+.companion[data-arms="down"][data-mood="wave"] .companion__arm--right {
+  transform: rotate(-80deg);
+}
+
+/* Typing: the claws turn down and wait just above the keys, and the eyes follow them. */
+.companion[data-mood="type"] .companion__keyboard {
+  visibility: visible;
+  fill: #FAF7F0;
+}
+
+.companion__keys {
+  stroke: #236B70;
+  stroke-width: 4;
+  stroke-dasharray: 1 7;
+}
+
+.companion[data-arms="up"][data-mood="type"] .companion__claw--left {
+  transform: translate(8px, -6px) scaleY(-1);
+}
+
+.companion[data-arms="up"][data-mood="type"] .companion__claw--right {
+  transform: translate(-8px, -6px) scaleY(-1);
+}
+
+.companion[data-mood="type"] .companion__claw {
+  translate: 0 -9px;
+}
+
+.companion[data-mood="type"] .companion__pupils {
+  translate: 0 4px;
+}
+
+/*
+ * Watching the tide. The 9s timeline matches TIDE_DURATION_S in welcomePage/tide.ts: the
+ * wave crosses until about 3s, hits the right wall, and is back on the left by 6s. This
+ * mood only appears while the tide runs, which under reduced motion is on request.
+ */
+.companion[data-mood="watch"] .companion__pupils {
+  animation: companion-follow 9s ease-in-out;
+}
+
+.companion[data-mood="watch"] .companion__figure {
+  animation: companion-startle 9s ease-in-out;
+}
+
+.companion[data-mood="watch"] .companion__legs {
+  animation: companion-scuttle 140ms 400ms 14 alternate ease-in-out;
+}
+
+.companion[data-mood="watch"] .companion__claw--left {
+  animation: companion-claw-left 260ms 2.9s 10 alternate ease-in-out;
+}
+
+.companion[data-mood="watch"] .companion__claw--right {
+  animation: companion-claw-right 260ms 2.9s 10 alternate ease-in-out;
+}
+
+.companion[data-arms="down"][data-mood="watch"] .companion__arm--left {
+  --arm-raised: 80deg;
+  animation: companion-cheer 9s ease-in-out;
+}
+
+.companion[data-arms="down"][data-mood="watch"] .companion__arm--right {
+  --arm-raised: -80deg;
+  animation: companion-cheer 9s ease-in-out;
+}
+
+.companion[data-mood="watch"] .companion__tail {
+  animation: companion-wag 500ms ease-in-out 18;
+}
+
+/* Idle life is short gestures with long rests between them, never constant movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .companion:not([data-mood="watch"], [data-mood="still"]) .companion__pupils {
+    animation: companion-blink 5s 1s infinite;
+  }
+
+  /* The one act they share; each companion's own acts are in figures/. A sleeping companion
+     has no act. */
+  .companion[data-act="stitch"] .companion__needle {
+    visibility: visible;
+    animation: companion-prop var(--act-ms) linear;
+  }
+
+  .companion[data-act="stitch"] .companion__thread {
+    visibility: visible;
+    animation: companion-prop var(--act-ms) linear;
+  }
+
+  .companion[data-act="stitch"] .companion__claw--right {
+    animation: companion-sew 0.8s 0.4s ease-in-out 5;
+  }
+
+  .companion[data-act="stitch"] .companion__stitches {
+    animation: companion-seam var(--act-ms) steps(10);
+  }
+
+  .companion[data-act="stitch"] .companion__pupils {
+    animation: companion-focus var(--act-ms) ease-in-out;
+  }
+
+  [data-theme="dark"] .companion[data-mood="idle"] .companion__figure {
+    animation: companion-breathe 5s ease-in-out infinite;
+  }
+
+  [data-theme="dark"] .companion[data-mood="idle"] .companion__snore {
+    animation: companion-snore 5s ease-in-out infinite;
+  }
+
+  .companion[data-mood="duck"] .companion__shell {
+    animation: companion-shell-drop var(--act-ms) ease-in-out;
+  }
+
+  .companion[data-mood="duck"] .companion__opening {
+    visibility: visible;
+    fill: var(--companion-ink);
+    animation: companion-opening var(--act-ms) linear;
+  }
+
+  .companion[data-mood="duck"] .companion__hideout {
+    visibility: visible;
+    animation: companion-opening var(--act-ms) linear;
+  }
+
+  .companion[data-mood="duck"] .companion__eyes {
+    animation: companion-eyes-drop var(--act-ms) ease-in-out;
+  }
+
+  .companion[data-mood="duck"] :is(.companion__body, .companion__legs) {
+    animation: companion-withdraw var(--act-ms) ease-in-out;
+  }
+
+  .companion[data-mood="duck"] .companion__figure {
+    animation: companion-pop var(--act-ms) ease-out;
+  }
+
+  /* One tap per key: data-tap swaps claws on each key, which starts the other claw's tap. */
+  .companion[data-tap="left"] .companion__claw--left,
+  .companion[data-tap="right"] .companion__claw--right {
+    animation: companion-tap 160ms ease-out;
+  }
+
+  .companion[data-mood="glance"] .companion__pupils {
+    animation: companion-look-down var(--act-ms) ease-in-out;
+  }
+
+  .companion[data-mood="glance"] .companion__figure {
+    animation: companion-lean-down var(--act-ms) ease-in-out;
+  }
+
+  .companion[data-mood="hide"] .companion__shell {
+    animation: companion-duck var(--dur-layout) var(--ease-out) 500ms backwards;
+  }
+
+  .companion[data-mood="hide"] .companion__eyes {
+    animation: companion-duck var(--dur-focal) var(--ease-out) 500ms backwards;
+  }
+
+  .companion[data-mood="hide"] :is(.companion__opening, .companion__hideout) {
+    animation: fade-in var(--dur-fast) var(--ease-out) 500ms backwards;
+  }
+
+  .companion[data-mood="hide"] :is(.companion__body, .companion__legs) {
+    animation: companion-tuck var(--dur-base) var(--ease-out) 500ms backwards;
+  }
+}
+
+/* `scale` and `translate` are separate properties, so a blink and a glance can overlap. */
+@keyframes companion-blink {
+  0%,
+  94%,
+  100% {
+    scale: 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+
+@keyframes companion-cheer {
+  0%,
+  29%,
+  64%,
+  100% {
+    transform: none;
+  }
+  33%,
+  60% {
+    transform: rotate(var(--arm-raised));
+  }
+}
+
+@keyframes companion-wag {
+  25% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(9deg);
+  }
+}
+
+/* Peek: tuck in, look around from the dark opening, then pop back out with a hop. */
+@keyframes companion-shell-drop {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  12%,
+  64% {
+    transform: translateY(var(--companion-drop, 40px));
+  }
+}
+
+@keyframes companion-eyes-drop {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  14%,
+  64% {
+    transform: translateY(var(--companion-eyes-drop, var(--companion-drop, 40px)));
+  }
+}
+
+@keyframes companion-opening {
+  0%,
+  7%,
+  68%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  64% {
+    opacity: 1;
+  }
+}
+
+@keyframes companion-withdraw {
+  0%,
+  2%,
+  72%,
+  100% {
+    opacity: 1;
+  }
+  9%,
+  65% {
+    opacity: 0;
+  }
+}
+
+@keyframes companion-pop {
+  0%,
+  66%,
+  84%,
+  100% {
+    transform: none;
+  }
+  75% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes companion-look-down {
+  0%,
+  100% {
+    translate: 0;
+  }
+  18%,
+  80% {
+    translate: -3px 4px;
+  }
+}
+
+@keyframes companion-lean-down {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  80% {
+    transform: translateY(2px) rotate(-9deg);
+  }
+}
+
+@keyframes companion-tap {
+  35% {
+    translate: 0 1px;
+  }
+}
+
+@keyframes companion-prop {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  94% {
+    opacity: 1;
+  }
+}
+
+/* Takes a part away for as long as companion-prop shows its stand-in. */
+@keyframes companion-prop-away {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  6%,
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes companion-sew {
+  50% {
+    transform: translate(-4px, -16px) rotate(-16deg);
+  }
+}
+
+@keyframes companion-seam {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes companion-focus {
+  0%,
+  100% {
+    translate: 0;
+  }
+  8%,
+  92% {
+    translate: 4px -3px;
+  }
+}
+
+@keyframes companion-breathe {
+  50% {
+    transform: scale(1.02, 0.96);
+  }
+}
+
+@keyframes companion-snore {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-6px, 8px);
+  }
+  40%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes companion-follow {
+  0%,
+  88%,
+  100% {
+    translate: 0;
+  }
+  5%,
+  12% {
+    translate: -4px 2px;
+  }
+  30%,
+  42% {
+    translate: 4px 2px;
+  }
+  64%,
+  76% {
+    translate: -4px 2px;
+  }
+}
+
+@keyframes companion-startle {
+  0%,
+  26%,
+  48%,
+  100% {
+    transform: none;
+  }
+  4% {
+    transform: translateY(-8px);
+  }
+  8% {
+    transform: none;
+  }
+  30% {
+    transform: scale(1.06, 0.88);
+  }
+  34% {
+    transform: translateY(-26px) rotate(5deg);
+  }
+  38% {
+    transform: scale(1.05, 0.92);
+  }
+  42% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+
+@keyframes companion-scuttle {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes companion-hop {
+  40% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes companion-claw-left {
+  from {
+    transform: translateY(-9px) rotate(12deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(-24deg);
+  }
+}
+
+@keyframes companion-claw-right {
+  from {
+    transform: translateY(-9px) rotate(-12deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(24deg);
+  }
+}
+
+@keyframes companion-duck {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes companion-tuck {
+  from {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-16px);
+  }
+}

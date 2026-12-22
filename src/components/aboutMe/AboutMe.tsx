@@ -6,12 +6,13 @@ import {
   CV_PATH,
 } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
-import HermitCrab from "../mascot/HermitCrab";
-import { useInterest } from "../mascot/useInterest";
+import Companion from "../companion/Companion";
+import { STITCH_ACT } from "../companion/figures/figure";
+import { useInterest } from "../companion/useInterest";
 import AboutMeCard from "./AboutMeCard";
 import "./AboutMe.css";
 
-/** The garment technology years: the stitching on the crab's shell comes from them. */
+/** The garment technology years: the stitching that every companion has comes from them. */
 const GARMENT_SECTION_ID = "hutech-education";
 
 const AboutMe = () => {
@@ -53,10 +54,10 @@ const AboutMe = () => {
               {ABOUT_ME_META.cvButtonLabel}
               <FiArrowUpRight aria-hidden="true" />
             </a>
-            <HermitCrab
-              className="about-me-crab"
+            <Companion
+              className="about-me-companion"
               mood={isCvInterest ? "wave" : "idle"}
-              act={isAtGarment ? "stitch" : undefined}
+              act={isAtGarment ? STITCH_ACT : undefined}
             />
           </div>
         </section>

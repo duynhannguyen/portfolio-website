@@ -1,0 +1,323 @@
+/* Cat: washes its face, plays with yarn, pushes a mug off the edge, and hunts a laser dot. */
+.cat-paw,
+.cat-tongue,
+.cat-yarn {
+  transform-box: view-box;
+}
+
+/* The middle of the ball, without its loose end. */
+.cat-yarn {
+  transform-origin: 126px 124px;
+}
+
+.cat-paw {
+  transform-origin: 114px 128px;
+}
+
+.cat-tongue {
+  transform-origin: 85px 86px;
+}
+
+.cat-laser {
+  fill: #D8432E;
+  stroke: rgb(216 67 46 / 0.3);
+  stroke-width: 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .companion[data-companion="cat"] {
+    /* Beckons like a lucky cat, with a slow blink. */
+    &[data-mood="wave"] {
+      & .companion__claw--right {
+        animation: cat-beckon 640ms 200ms ease-in-out 5;
+      }
+
+      & .companion__head {
+        animation: cat-tilt 3.4s ease-in-out;
+      }
+
+      & .companion__closed {
+        visibility: visible;
+        animation: cat-slow-blink 3.4s linear both;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 1.1s ease-in-out 3;
+      }
+    }
+
+    &[data-act="groom"] {
+      & .companion__arm--right {
+        animation: companion-prop-away var(--act-ms) linear;
+      }
+
+      & .cat-paw {
+        visibility: visible;
+        animation:
+          companion-prop var(--act-ms) linear,
+          cat-wash-paw var(--act-ms) ease-in-out;
+      }
+
+      & .companion__head {
+        animation: cat-wash-head var(--act-ms) ease-in-out;
+      }
+
+      & .companion__closed {
+        visibility: visible;
+        animation: cat-wash-eyes var(--act-ms) linear;
+      }
+
+      & .cat-tongue {
+        visibility: visible;
+        animation: cat-lick var(--act-ms) ease-in-out;
+      }
+    }
+
+    &[data-act="yarn"] {
+      & .cat-yarn {
+        visibility: visible;
+        animation: cat-yarn-roll var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--left {
+        animation: cat-hug-left var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--right {
+        animation: cat-hug-right var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: cat-watch-yarn var(--act-ms) ease-in-out;
+      }
+
+      & .companion__closed {
+        visibility: visible;
+        animation: cat-purr-eyes var(--act-ms) linear;
+      }
+
+      & .companion__head {
+        animation: cat-purr var(--act-ms) ease-in-out;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 1.25s ease-in-out 6;
+      }
+    }
+
+    &[data-act="mug"] {
+      & .cat-mug {
+        visibility: visible;
+        animation: cat-mug-fall var(--act-ms) ease-in-out;
+      }
+
+      & .cat-steam {
+        animation: cat-steam 1s ease-in-out 5 alternate;
+      }
+
+      & .companion__arm--right {
+        animation: cat-push var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: cat-innocent var(--act-ms) ease-in-out;
+      }
+
+      & .companion__head {
+        animation: cat-innocent-head var(--act-ms) ease-in-out;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 2s ease-in-out 4;
+      }
+    }
+
+    &[data-act="hunt"] {
+      & .cat-laser {
+        visibility: visible;
+        animation: cat-laser var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: cat-stalk-eyes var(--act-ms) ease-in-out;
+      }
+
+      & .companion__figure {
+        animation: cat-pounce var(--act-ms) ease-in-out;
+      }
+
+      & .companion__claw {
+        animation: cat-pounce-paws var(--act-ms) ease-in-out;
+      }
+
+      & .companion__tail {
+        animation: companion-wag 420ms ease-in-out 16;
+      }
+    }
+  }
+}
+
+@keyframes cat-beckon {
+  50% { transform: rotate(26deg) translateY(6px); }
+}
+
+@keyframes cat-tilt {
+  15%, 85% { transform: rotate(-7deg); }
+}
+
+@keyframes cat-slow-blink {
+  0%, 24%, 52%, 100% { opacity: 0; }
+  28%, 48% { opacity: 1; }
+}
+
+/* Licks the paw until 34%, wipes the cheek and ear three times, and licks again. */
+@keyframes cat-wash-paw {
+  0%, 100% { transform: translateY(18px); }
+  8%, 16%, 24%, 32%, 78%, 86% { transform: none; }
+  12%, 20%, 28%, 82% { transform: translateY(5px); }
+  38%, 50%, 62% { transform: translate(6px, -40px) rotate(8deg); }
+  44%, 56%, 68% { transform: translate(-2px, -10px); }
+}
+
+@keyframes cat-wash-head {
+  0%, 100% { transform: none; }
+  8%, 32%, 78%, 88% { transform: translateY(3px) rotate(5deg); }
+  38%, 50%, 62% { transform: translate(3px, 6px) rotate(15deg); }
+  44%, 56%, 68% { transform: translate(1px, 5px) rotate(9deg); }
+}
+
+@keyframes cat-wash-eyes {
+  0%, 6%, 92%, 100% { opacity: 0; }
+  8%, 90% { opacity: 1; }
+}
+
+@keyframes cat-lick {
+  0%, 8%, 16%, 24%, 34%, 78%, 86%, 100% { transform: scaleY(0); }
+  12%, 20%, 28%, 82% { transform: scaleY(1.2); }
+}
+
+/* In from the right, a bat at 21%, back again, and a long hug. */
+@keyframes cat-yarn-roll {
+  0% { opacity: 0; translate: 74px 0; rotate: 330deg; }
+  4% { opacity: 1; }
+  14%, 20% { translate: 10px 0; rotate: 45deg; }
+  30% { translate: 52px 0; rotate: 230deg; }
+  42% { translate: -46px 0; rotate: -200deg; }
+  50%, 60%, 70%, 80% { translate: -46px 0; rotate: -190deg; }
+  55%, 65%, 75% { translate: -46px 0; rotate: -212deg; }
+  92% { opacity: 1; }
+  97%, 100% { opacity: 0; translate: 74px 0; rotate: 330deg; }
+}
+
+@keyframes cat-hug-left {
+  0%, 36%, 84%, 100% { transform: none; }
+  42%, 52%, 62%, 72%, 80% { transform: rotate(-58deg); }
+  47%, 57%, 67%, 77% { transform: rotate(-42deg); }
+}
+
+@keyframes cat-hug-right {
+  0%, 14%, 26%, 36%, 90%, 100% { transform: none; }
+  17% { transform: rotate(16deg); }
+  21%, 85% { transform: rotate(-46deg); }
+  42%, 52%, 62%, 72% { transform: rotate(42deg); }
+  47%, 57%, 67%, 77% { transform: rotate(58deg); }
+}
+
+@keyframes cat-watch-yarn {
+  0%, 100% { translate: 0; scale: 1; }
+  4%, 34% { translate: 4px 4px; scale: 1.3; }
+  42% { translate: 0 5px; scale: 1.3; }
+  49%, 84% { translate: 0 5px; scale: 1; }
+  90%, 96% { translate: 4px 4px; scale: 1; }
+}
+
+@keyframes cat-purr-eyes {
+  0%, 49%, 81%, 100% { opacity: 0; }
+  50%, 80% { opacity: 1; }
+}
+
+@keyframes cat-purr {
+  0%, 40%, 84%, 100% { transform: none; }
+  50%, 70% { transform: translateY(5px) rotate(-6deg); }
+  60%, 80% { transform: translateY(5px) rotate(6deg); }
+}
+
+/* Two small nudges, each with a look at the visitor after it, then one push too many. */
+@keyframes cat-mug-fall {
+  0% { opacity: 0; transform: none; }
+  5%, 25% { opacity: 1; transform: none; }
+  29%, 45% { transform: translateX(6px); }
+  49%, 64% { transform: translateX(12px); }
+  68% {
+    opacity: 1;
+    transform: translate(22px, 2px) rotate(28deg);
+    animation-timing-function: ease-in;
+  }
+  76%, 100% { opacity: 0; transform: translate(40px, 92px) rotate(170deg); }
+}
+
+@keyframes cat-steam {
+  from { opacity: 0.2; }
+  to { transform: translateY(-3px); }
+}
+
+@keyframes cat-push {
+  0%, 18%, 38%, 42%, 58%, 62%, 78%, 100% { transform: none; }
+  24% { transform: rotate(-44deg); }
+  29%, 45% { transform: translateX(7px) rotate(-44deg); }
+  50%, 64% { transform: translateX(13px) rotate(-44deg); }
+  68%, 71% { transform: translateX(18px) rotate(-56deg); }
+}
+
+@keyframes cat-innocent {
+  0%, 8%, 33%, 42%, 53%, 61%, 100% { translate: 0; }
+  12%, 29%, 45%, 50%, 64%, 69% { translate: 4px 3px; }
+  75%, 80% { translate: 4px 5px; }
+  85%, 96% { translate: -4px -4px; }
+}
+
+@keyframes cat-innocent-head {
+  0%, 8%, 34%, 42%, 54%, 61%, 82%, 100% { transform: none; }
+  12%, 29%, 46%, 50%, 64%, 69% { transform: rotate(4deg); }
+  75%, 79% { transform: translate(3px, 4px) rotate(10deg); }
+  87%, 95% { transform: translateY(-2px) rotate(-8deg); }
+}
+
+/* The dot gets away from under the paws and turns up on the cat's own forehead. */
+@keyframes cat-laser {
+  0% { opacity: 0; transform: translateX(-56px); }
+  4%, 10% { opacity: 1; transform: translateX(-56px); }
+  20%, 24% { transform: translateX(44px); }
+  30% { transform: translateX(8px); }
+  38%, 63% { opacity: 1; transform: translateX(58px); }
+  65%, 73% { opacity: 0; transform: translateX(58px); }
+  74% { opacity: 0; transform: translate(34px, -92px); }
+  76%, 88% { opacity: 1; transform: translate(34px, -92px); }
+  92%, 100% { opacity: 0; transform: translate(34px, -92px); }
+}
+
+@keyframes cat-stalk-eyes {
+  0%, 100% { translate: 0; scale: 1; }
+  4%, 10% { translate: -4px 4px; scale: 1.35; }
+  20%, 24% { translate: 4px 4px; scale: 1.35; }
+  30% { translate: 1px 4px; scale: 1.35; }
+  38%, 68% { translate: 4px 4px; scale: 1.35; }
+  72% { translate: -4px 3px; scale: 1; }
+  78% { translate: 4px 3px; scale: 1; }
+  84%, 91% { translate: 0 -5px; scale: 1.2; }
+}
+
+@keyframes cat-pounce {
+  0%, 38%, 96%, 100% { transform: none; }
+  42%, 46%, 50%, 54% { transform: scale(1.05, 0.88) rotate(-3deg); }
+  44%, 48%, 52%, 56% { transform: scale(1.05, 0.88) rotate(3deg); }
+  60% { transform: translate(22px, -30px) rotate(12deg); }
+  64% { transform: translate(34px, 0) scale(1.08, 0.86); }
+  68%, 90% { transform: translate(34px, 0); }
+}
+
+@keyframes cat-pounce-paws {
+  0%, 56%, 70%, 100% { transform: none; }
+  60% { transform: translate(6px, -16px); }
+  64% { transform: translate(8px, 4px); }
+}

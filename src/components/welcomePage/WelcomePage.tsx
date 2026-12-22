@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { CV_PATH, WELCOME_COPY } from "../../constants/constants";
 import type { OpenableFileKey } from "../mainSection/workspaceTabs";
-import HermitCrab from "../mascot/HermitCrab";
+import Companion from "../companion/Companion";
 import CodeProfileCard from "./CodeProfileCard";
 import StackTide from "./StackTide";
 import "./WelcomePage.css";
@@ -19,7 +19,7 @@ const prefersReducedMotion = (): boolean =>
 let hasGreeted = false;
 
 const WelcomePage = ({ onOpenFile }: WelcomePageProps) => {
-  // Reduced motion: the tide never starts by itself, only when the visitor asks the crab.
+  // Reduced motion: the tide never starts by itself, only when the visitor asks the companion.
   const [isTidePlaying, setIsTidePlaying] = useState(
     () => !hasGreeted && !prefersReducedMotion()
   );
@@ -90,13 +90,13 @@ const WelcomePage = ({ onOpenFile }: WelcomePageProps) => {
         <div className="welcome-card">
           <button
             type="button"
-            className="welcome-crab"
+            className="welcome-companion"
             aria-label={
               isTideRunning ? WELCOME_COPY.stopTideLabel : WELCOME_COPY.playTideLabel
             }
             onClick={toggleTide}
           >
-            <HermitCrab mood={isTideRunning ? "watch" : "idle"} />
+            <Companion mood={isTideRunning ? "watch" : "idle"} />
           </button>
           <CodeProfileCard />
         </div>

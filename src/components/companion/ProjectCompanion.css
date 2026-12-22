@@ -1,5 +1,5 @@
 /* Stands on the top edge of its (positioned) parent, the project's browser frame. */
-.project-crab {
+.project-companion {
   position: absolute;
   right: 20px;
   bottom: calc(100% - 4px);
@@ -8,10 +8,10 @@
 }
 
 /* It has gone to the Live Demo button; ProjectSummary shows it there. */
-.project-crab[data-away="true"] {
+.project-companion[data-away="true"] {
   opacity: 0;
 }
 
-.project-crab .hermit-crab {
+.project-companion .companion {
   width: 64px;
 }

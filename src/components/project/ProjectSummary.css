@@ -73,7 +73,7 @@
 }
 
 /* As tall as the buttons, so its arrival moves nothing. */
-.project-summary__crab {
+.project-summary__companion {
   flex: none;
   width: 50px;
   height: 44px;

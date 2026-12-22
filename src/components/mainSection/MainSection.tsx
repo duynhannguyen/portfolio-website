@@ -93,10 +93,15 @@ const MainSection = ({
     });
   }, [visibleProjectCount, onVisibleProjectsChange]);
 
-  /** Keeps an open sidebar on the section that owns the newly active file. */
+  /**
+   * Keeps an open sidebar on the section that owns the newly active file. The companion
+   * picker belongs to no file, so it stays while the visitor tries it on several pages.
+   */
   const syncSidebarTo = (fileKey: TabFileKey) => {
     setFolderTitle((current) =>
-      current ? WORKSPACE_FILES[fileKey].sidebarSection : current
+      current && current !== mainPage.companion
+        ? WORKSPACE_FILES[fileKey].sidebarSection
+        : current
     );
   };
 

@@ -1,0 +1,330 @@
+/* Penguin: waddles, catches a fish, slides on its belly, and enjoys the snow. */
+.penguin-mouthful {
+  transform-box: view-box;
+  transform-origin: 80px 78px;
+}
+
+/* The snow piles up from the top of the head. */
+.penguin-snow-cap {
+  transform-origin: center bottom;
+}
+
+.penguin-flakes {
+  fill: #FFFFFF;
+  stroke: #5E9AA8;
+  stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .companion[data-companion="penguin"] {
+    /* Bows, then flaps as if it could take off. */
+    &[data-mood="wave"] {
+      & .companion__figure {
+        animation: penguin-bow 3.2s ease-in-out;
+      }
+
+      & .companion__arm--left {
+        animation: penguin-flap-left 180ms 1.1s ease-in-out 10 alternate;
+      }
+
+      & .companion__arm--right {
+        animation: penguin-flap-right 180ms 1.1s ease-in-out 10 alternate;
+      }
+    }
+
+    &[data-act="waddle"] {
+      & .companion__figure {
+        animation:
+          penguin-walk var(--act-ms) ease-in-out,
+          penguin-rock 560ms ease-in-out 10;
+      }
+
+      & .companion__arm--left {
+        animation: penguin-balance-left var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--right {
+        animation: penguin-balance-right var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: penguin-heading var(--act-ms) ease-in-out;
+      }
+    }
+
+    &[data-act="fish"] {
+      & .penguin-fish {
+        visibility: visible;
+        animation: penguin-fish var(--act-ms) linear;
+      }
+
+      & .penguin-mouthful {
+        visibility: visible;
+        animation: penguin-gulp var(--act-ms) ease-in-out;
+      }
+
+      & .companion__head {
+        animation: penguin-catch var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: penguin-follow-fish var(--act-ms) ease-in-out;
+      }
+
+      & .companion__figure {
+        animation: penguin-full var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--left {
+        animation: penguin-flap-left 170ms 3.6s ease-in-out 12 alternate;
+      }
+
+      & .companion__arm--right {
+        animation: penguin-flap-right 170ms 3.6s ease-in-out 12 alternate;
+      }
+
+      & .companion__closed {
+        visibility: visible;
+        animation: penguin-content var(--act-ms) linear;
+      }
+    }
+
+    &[data-act="slide"] {
+      & .companion__figure {
+        animation: penguin-slide var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--left {
+        animation: penguin-sweep-left var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--right {
+        animation: penguin-sweep-right var(--act-ms) ease-in-out;
+      }
+
+      & .penguin-spray {
+        visibility: visible;
+        animation: penguin-spray var(--act-ms) ease-out;
+      }
+    }
+
+    &[data-act="snow"] {
+      & .penguin-flakes circle {
+        visibility: visible;
+        animation: penguin-flake 2.4s linear 2 both;
+      }
+
+      & .penguin-flakes circle:nth-child(2) {
+        animation-delay: 0.7s;
+      }
+
+      & .penguin-flakes circle:nth-child(3) {
+        animation-delay: 1.5s;
+      }
+
+      & .penguin-flakes circle:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+
+      & .penguin-flakes circle:nth-child(5) {
+        animation-delay: 1.1s;
+      }
+
+      & .penguin-snow-cap {
+        visibility: visible;
+        animation: penguin-snow-cap var(--act-ms) ease-in-out;
+      }
+
+      & .companion__head {
+        animation: penguin-shake-off var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: penguin-watch-snow var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--left {
+        animation: penguin-joy-left var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--right {
+        animation: penguin-joy-right var(--act-ms) ease-in-out;
+      }
+    }
+  }
+}
+
+@keyframes penguin-bow {
+  0%, 28%, 42%, 54%, 66%, 100% { transform: none; }
+  10%, 18% { transform: scale(1.03, 0.86) rotate(7deg); }
+  36%, 48%, 60% { transform: translateY(-9px); }
+}
+
+@keyframes penguin-flap-left {
+  from { transform: rotate(14deg); }
+  to { transform: rotate(68deg); }
+}
+
+@keyframes penguin-flap-right {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(-68deg); }
+}
+
+@keyframes penguin-walk {
+  0%, 100% { translate: 0; }
+  26%, 32% { translate: -24px 0; }
+  76%, 82% { translate: 22px 0; }
+}
+
+@keyframes penguin-rock {
+  0%, 50%, 100% { transform: none; }
+  25% { transform: translateY(-3px) rotate(-9deg); }
+  75% { transform: translateY(-3px) rotate(9deg); }
+}
+
+@keyframes penguin-balance-left {
+  0%, 100% { transform: none; }
+  8%, 92% { transform: rotate(34deg); }
+}
+
+@keyframes penguin-balance-right {
+  0%, 100% { transform: none; }
+  8%, 92% { transform: rotate(-34deg); }
+}
+
+@keyframes penguin-heading {
+  0%, 100% { translate: 0; }
+  5%, 28% { translate: -4px 0; }
+  36%, 78% { translate: 4px 0; }
+  86%, 95% { translate: -4px 0; }
+}
+
+/* The fish leaps in from the left and lands head first in the beak at 34%. */
+@keyframes penguin-fish {
+  0% {
+    opacity: 0;
+    transform: translate(-96px, 50px) rotate(110deg);
+    animation-timing-function: ease-out;
+  }
+  5% { opacity: 1; }
+  20% {
+    transform: translate(-44px, -76px) rotate(180deg);
+    animation-timing-function: ease-in;
+  }
+  33% { opacity: 1; transform: translate(-1px, -10px) rotate(270deg); }
+  34%, 100% { opacity: 0; transform: translate(-1px, -6px) rotate(270deg); }
+}
+
+@keyframes penguin-gulp {
+  0%, 33% { opacity: 0; transform: none; }
+  34%, 40%, 46% { opacity: 1; transform: rotate(-5deg); }
+  37%, 43% { transform: rotate(5deg); }
+  52% { opacity: 1; transform: scaleY(0.5); }
+  56%, 100% { opacity: 0; transform: scaleY(0.2); }
+}
+
+@keyframes penguin-catch {
+  0%, 60%, 100% { transform: none; }
+  18% { transform: translateY(-3px) rotate(-7deg); }
+  33% { transform: translateY(-9px); }
+  46% { transform: translateY(-6px); }
+  54% { transform: translateY(5px); }
+}
+
+@keyframes penguin-follow-fish {
+  0%, 100% { translate: 0; }
+  4% { translate: -4px 4px; }
+  18% { translate: -4px -4px; }
+  32% { translate: 0 -4px; }
+  38%, 54% { translate: 0 4px; }
+}
+
+@keyframes penguin-full {
+  0%, 26%, 38%, 52%, 62%, 70%, 78%, 86%, 100% { transform: none; }
+  33% { transform: translateY(-10px); }
+  57% { transform: scale(1.09, 0.94); }
+  66%, 74%, 82% { transform: translateY(-7px); }
+}
+
+@keyframes penguin-content {
+  0%, 56%, 94%, 100% { opacity: 0; }
+  58%, 92% { opacity: 1; }
+}
+
+/* A short run, a dive on to the belly, a long slide, and up again. */
+@keyframes penguin-slide {
+  0%, 98%, 100% { transform: none; }
+  6% { transform: translateX(14px) rotate(6deg); }
+  12% { transform: translateX(28px) rotate(-6deg); }
+  18% { transform: translateX(40px) scale(1.05, 0.9); }
+  27% { transform: translate(66px, -58px) rotate(-50deg); }
+  33% {
+    transform: translate(76px, -36px) rotate(-84deg);
+    animation-timing-function: ease-out;
+  }
+  68%, 76% { transform: translate(26px, -38px) rotate(-80deg); }
+  86% { transform: translate(12px, -14px) rotate(-30deg); }
+  92% { transform: rotate(5deg); }
+}
+
+/* On its belly, the lower flipper lies against the body. */
+@keyframes penguin-sweep-left {
+  0%, 92%, 100% { transform: none; }
+  12% { transform: rotate(40deg); }
+  27%, 80% { transform: rotate(-48deg); }
+}
+
+@keyframes penguin-sweep-right {
+  0%, 92%, 100% { transform: none; }
+  18%, 76% { transform: rotate(-48deg); }
+}
+
+@keyframes penguin-spray {
+  0%, 33% { opacity: 0; transform: translateX(26px); }
+  38%, 52% { opacity: 1; }
+  68%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes penguin-flake {
+  0% { opacity: 0; transform: translate(0, -30px); }
+  10% { opacity: 1; }
+  35% { transform: translate(7px, 20px); }
+  65% { transform: translate(-5px, 80px); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(3px, 134px); }
+}
+
+@keyframes penguin-snow-cap {
+  0%, 16% { opacity: 0; transform: translateY(-3px) scale(0.6, 0.3); }
+  24% { opacity: 1; transform: translateY(-3px) scale(0.7, 0.45); }
+  56%, 72% { opacity: 1; transform: none; }
+  80% { opacity: 1; transform: translate(34px, 8px) rotate(24deg); }
+  88%, 100% { opacity: 0; transform: translate(64px, 70px) rotate(50deg); }
+}
+
+@keyframes penguin-shake-off {
+  0%, 66%, 84%, 100% { transform: none; }
+  69%, 74%, 79% { transform: rotate(-12deg); }
+  71.5%, 76.5% { transform: rotate(12deg); }
+}
+
+@keyframes penguin-watch-snow {
+  0%, 92%, 100% { translate: 0; }
+  6%, 12% { translate: -3px -4px; }
+  22%, 28% { translate: 3px -4px; }
+  38% { translate: -4px 2px; }
+  50%, 66% { translate: 0 -5px; }
+  82%, 89% { translate: 4px 4px; }
+}
+
+@keyframes penguin-joy-left {
+  0%, 26%, 52%, 100% { transform: none; }
+  30%, 36%, 42%, 48% { transform: rotate(64deg); }
+  33%, 39%, 45% { transform: rotate(24deg); }
+}
+
+@keyframes penguin-joy-right {
+  0%, 26%, 52%, 100% { transform: none; }
+  30%, 36%, 42%, 48% { transform: rotate(-64deg); }
+  33%, 39%, 45% { transform: rotate(-24deg); }
+}

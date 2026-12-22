@@ -108,7 +108,7 @@ const ProjectsPeekList = ({ projects, openName, onToggle }: ProjectsPeekListProp
                 headingLevel={2}
                 onLiveInterest={setIsInviting}
               />
-              <PeekGallery project={project} crabAway={isInviting && isOpen} />
+              <PeekGallery project={project} companionAway={isInviting && isOpen} />
             </Collapse>
           </li>
         );

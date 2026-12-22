@@ -97,7 +97,7 @@ describe("ContactForm submission & live preview", () => {
     await user.click(screen.getByRole("button", { name: /send/i }));
 
     expect(await screen.findByText(/thank you/i)).toBeInTheDocument();
-    expect(document.querySelector(".hermit-crab")).toHaveAttribute("data-mood", "wave");
+    expect(document.querySelector(".companion")).toHaveAttribute("data-mood", "wave");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /send another message/i }));

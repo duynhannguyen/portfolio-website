@@ -13,8 +13,8 @@ import type { ContactFormStatus } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import MailAPI from "../../services/mailAPI";
 import Loading from "../loading/Loading";
-import ContactCrab from "../mascot/ContactCrab";
-import HermitCrab from "../mascot/HermitCrab";
+import ContactCompanion from "../companion/ContactCompanion";
+import Companion from "../companion/Companion";
 import ContactPreview from "./ContactPreview";
 import { buildContactPreviewLines } from "./contactPreviewLines";
 import ContactQuickActions from "./ContactQuickActions";
@@ -89,9 +89,9 @@ const ContactForm = () => {
 
   const preview = (
     <div className="contact-form__preview">
-      {/* After a send the crab waves on the thank-you card instead. */}
+      {/* After a send the companion waves on the thank-you card instead. */}
       {status !== "Success" && (
-        <ContactCrab
+        <ContactCompanion
           typed={Object.values(inputValue).join("\n")}
           failed={status === "Error"}
         />
@@ -116,7 +116,7 @@ const ContactForm = () => {
       <div className="contact-form__submit">
         {status === "Success" ? (
           <div className="email-noti" role="status">
-            <HermitCrab mood="wave" />
+            <Companion mood="wave" />
             <h3 className="email-noti-title">{CONTACT_FORM_COPY.success.title}</h3>
             <p className="email-noti-message">{CONTACT_FORM_COPY.success.body}</p>
             <button

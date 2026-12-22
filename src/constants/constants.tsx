@@ -1,5 +1,5 @@
 import { Key, ReactNode } from "react";
-import { LuFileCode2, LuMail, LuUser } from "react-icons/lu";
+import { LuCat, LuFileCode2, LuMail, LuUser } from "react-icons/lu";
 import {
   SiCss3,
   SiExpress,
@@ -18,6 +18,7 @@ import {
 import { TECH_NAMES } from "./portfolio.constant";
 import type {
   AboutMeSection as PortfolioAboutMeSection,
+  CompanionId as PortfolioCompanionId,
   ProjectCounts as PortfolioProjectCounts,
   TabFileKey as PortfolioTabFileKey,
   TabLanguage as PortfolioTabLanguage,
@@ -29,6 +30,9 @@ import type {
 export {
   ABOUT_ME_META,
   ABOUT_ME_SECTIONS,
+  COMPANION_LIST,
+  COMPANION_COPY,
+  COMPANION_STORAGE_KEY,
   CONTACT_FORM_COPY,
   CONTACT_FORM_ERROR_IDS,
   CONTACT_FORM_LIMITS,
@@ -36,6 +40,7 @@ export {
   CONTACT_INFO,
   CONTACT_PREVIEW_DATE_FORMAT,
   CV_PATH,
+  DEFAULT_COMPANION,
   DEFAULT_THEME,
   EMAIL_PATTERN,
   GITHUB_URL,
@@ -52,6 +57,7 @@ export {
 
 export type ContactFormStatus = PortfolioContactFormStatus;
 export type AboutMeSection = PortfolioAboutMeSection;
+export type CompanionId = PortfolioCompanionId;
 export type ProjectCounts = PortfolioProjectCounts;
 export type TabFileKey = PortfolioTabFileKey;
 export type TabLanguage = PortfolioTabLanguage;
@@ -80,6 +86,7 @@ export const mainPage = {
   personal: "Personal info",
   project: "Projects",
   contact: "Contact",
+  companion: "Companion",
 };
 
 export const fileList: FileListType[] = [
@@ -108,6 +115,10 @@ export const iconList = [
   {
     icon: <LuMail title={mainPage.contact} />,
     title: mainPage.contact,
+  },
+  {
+    icon: <LuCat title={mainPage.companion} />,
+    title: mainPage.companion,
   },
 ];
 

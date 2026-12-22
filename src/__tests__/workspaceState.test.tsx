@@ -443,22 +443,22 @@ describe("view entrance and the Activity Bar marker", () => {
     expect(document.querySelectorAll(".activity-bar-marker")).toHaveLength(1);
     expect(marker()).toHaveAttribute("data-visible", "false");
     expect(marker()).toHaveAttribute("aria-hidden", "true");
-    expect(pressed()).toEqual(["false", "false", "false"]);
+    expect(pressed()).toEqual(["false", "false", "false", "false"]);
 
     await user.click(activityBar().getByRole("button", { name: "Projects" }));
     expect(marker()).toHaveAttribute("data-visible", "true");
     expect(index()).toBe("1");
-    expect(pressed()).toEqual(["false", "true", "false"]);
+    expect(pressed()).toEqual(["false", "true", "false", "false"]);
 
     await user.click(activityBar().getByRole("button", { name: "Contact" }));
     expect(index()).toBe("2");
-    expect(pressed()).toEqual(["false", "false", "true"]);
+    expect(pressed()).toEqual(["false", "false", "true", "false"]);
 
     // Closing keeps the marker where it was, so it fades out there instead of sliding away.
     await user.click(activityBar().getByRole("button", { name: "Contact" }));
     expect(marker()).toHaveAttribute("data-visible", "false");
     expect(index()).toBe("2");
-    expect(pressed()).toEqual(["false", "false", "false"]);
+    expect(pressed()).toEqual(["false", "false", "false", "false"]);
 
     await user.click(activityBar().getByRole("button", { name: "Personal info" }));
     expect(marker()).toHaveAttribute("data-visible", "true");

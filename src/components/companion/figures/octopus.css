@@ -1,0 +1,339 @@
+/* Octopus: juggles the stack, changes colour, jets up on ink, and gets out of a jar. */
+.octopus-tentacle {
+  transform-box: view-box;
+}
+
+.octopus-tentacle--left {
+  transform-origin: 58px 118px;
+}
+
+.octopus-tentacle--right {
+  transform-origin: 102px 118px;
+}
+
+.octopus-ink {
+  fill: #453A5E;
+}
+
+.octopus-glass {
+  fill: rgb(200 232 234 / 0.4);
+}
+
+.octopus-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .companion[data-companion="octopus"] {
+    /* Why wave one arm when there are more? */
+    &[data-mood="wave"] {
+      & .companion__figure {
+        animation: companion-hop 420ms 300ms 3 ease-out;
+      }
+
+      & .companion__arm--left {
+        transform: rotate(80deg);
+      }
+
+      & .companion__claw--left {
+        animation: companion-claw-left 280ms 300ms 10 alternate ease-in-out;
+      }
+
+      & .companion__claw--right {
+        animation: companion-claw-right 280ms 440ms 10 alternate ease-in-out;
+      }
+
+      & .octopus-tentacle--left {
+        animation: octopus-curl-left 280ms 370ms 10 alternate ease-in-out;
+      }
+
+      & .octopus-tentacle--right {
+        animation: octopus-curl-right 280ms 510ms 10 alternate ease-in-out;
+      }
+    }
+
+    &[data-act="juggle"] {
+      & .octopus-stack {
+        visibility: visible;
+        animation: companion-prop var(--act-ms) linear;
+      }
+
+      & .octopus-toss {
+        animation:
+          octopus-toss-x 1080ms linear infinite alternate,
+          octopus-toss-y 540ms ease-out infinite alternate;
+      }
+
+      & .octopus-toss:nth-child(2) {
+        animation-delay: -720ms;
+      }
+
+      & .octopus-toss:nth-child(3) {
+        animation-delay: -1440ms;
+      }
+
+      & .companion__arm--left {
+        --arm-raised: 96deg;
+        animation: octopus-hands-up var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--right {
+        --arm-raised: -96deg;
+        animation: octopus-hands-up var(--act-ms) ease-in-out;
+      }
+
+      & .companion__claw--left {
+        animation: octopus-throw 360ms ease-in-out 18 alternate;
+      }
+
+      & .companion__claw--right {
+        animation: octopus-throw 360ms ease-in-out 18 alternate-reverse;
+      }
+
+      & .companion__pupils {
+        animation: octopus-watch-stack var(--act-ms) ease-in-out;
+      }
+
+      & .octopus-tentacle--left {
+        animation: octopus-curl-left 720ms ease-in-out 9 alternate;
+      }
+
+      & .octopus-tentacle--right {
+        animation: octopus-curl-right 720ms ease-in-out 9 alternate-reverse;
+      }
+    }
+
+    &[data-act="camouflage"] {
+      & .companion__skin {
+        animation: octopus-skin var(--act-ms) linear;
+      }
+
+      & .companion__limb-fill {
+        animation: octopus-limbs var(--act-ms) linear;
+      }
+
+      & .companion__patch {
+        animation: octopus-spots var(--act-ms) linear;
+      }
+
+      /* At last only its eyes are left. */
+      & :is(.companion__shell, .companion__body, .companion__legs) {
+        animation: octopus-vanish var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: octopus-sneaky var(--act-ms) ease-in-out;
+      }
+    }
+
+    &[data-act="jet"] {
+      & .companion__figure {
+        animation: octopus-jet var(--act-ms) ease-in-out;
+      }
+
+      & :is(.octopus-tentacle--left, .companion__arm--right) {
+        animation: octopus-trail-left var(--act-ms) ease-in-out;
+      }
+
+      & :is(.octopus-tentacle--right, .companion__arm--left) {
+        animation: octopus-trail-right var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: octopus-look-up var(--act-ms) ease-in-out;
+      }
+
+      & .octopus-squirt circle {
+        --x: -26px;
+        visibility: visible;
+        animation: octopus-puff var(--act-ms) ease-out;
+      }
+
+      & .octopus-squirt circle:nth-child(2) {
+        --x: 26px;
+      }
+
+      & .octopus-squirt circle:nth-child(3) {
+        --x: 0px;
+      }
+    }
+
+    &[data-act="jar"] {
+      & .octopus-jar {
+        visibility: visible;
+        animation: octopus-jar var(--act-ms) ease-in-out;
+      }
+
+      & .octopus-lid {
+        animation: octopus-unscrew var(--act-ms) ease-in-out;
+      }
+
+      & .companion__figure {
+        animation: octopus-escape var(--act-ms) ease-in-out;
+      }
+
+      & .companion__pupils {
+        animation: octopus-look-around var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--left {
+        --arm-raised: 100deg;
+        animation: octopus-ta-da var(--act-ms) ease-in-out;
+      }
+
+      & .companion__arm--right {
+        --arm-raised: -100deg;
+        animation: octopus-ta-da var(--act-ms) ease-in-out;
+      }
+    }
+  }
+}
+
+@keyframes octopus-curl-left {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes octopus-curl-right {
+  from { transform: rotate(6deg); }
+  to { transform: rotate(-24deg); }
+}
+
+/* The two together make an arc from hand to hand. */
+@keyframes octopus-toss-x {
+  from { translate: -58px 0; }
+  to { translate: 58px 0; }
+}
+
+@keyframes octopus-toss-y {
+  from { transform: translateY(16px); }
+  to { transform: translateY(-76px); }
+}
+
+@keyframes octopus-hands-up {
+  0%, 100% { transform: none; }
+  7%, 93% { transform: rotate(var(--arm-raised)); }
+}
+
+@keyframes octopus-throw {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-7px); }
+}
+
+@keyframes octopus-watch-stack {
+  0%, 100% { translate: 0; }
+  8%, 40%, 72% { translate: -4px -4px; }
+  24%, 56%, 88% { translate: 4px -4px; }
+}
+
+@keyframes octopus-skin {
+  0%, 8%, 92%, 100% { fill: #BFA8DC; }
+  16%, 28% { fill: #E99A86; }
+  36%, 80% { fill: #85CED1; }
+}
+
+@keyframes octopus-limbs {
+  0%, 8%, 92%, 100% { stroke: #BFA8DC; }
+  16%, 28% { stroke: #E99A86; }
+  36%, 80% { stroke: #85CED1; }
+}
+
+@keyframes octopus-spots {
+  0%, 8%, 92%, 100% { fill: #8263AE; }
+  16%, 28% { fill: #FAF7F0; }
+  36%, 80% { fill: #236B70; }
+}
+
+@keyframes octopus-vanish {
+  0%, 44%, 82%, 100% { opacity: 1; }
+  54%, 74% { opacity: 0.08; }
+}
+
+@keyframes octopus-sneaky {
+  0%, 10%, 48%, 80%, 100% { translate: 0; }
+  18%, 28% { translate: -4px 4px; }
+  36%, 44% { translate: 4px 4px; }
+  56%, 61% { translate: -4px 0; }
+  66%, 73% { translate: 4px 0; }
+}
+
+/* Fills up, shoots out at 22%, and sinks back slowly. */
+@keyframes octopus-jet {
+  0%, 100% { transform: none; }
+  14%, 20% { transform: scale(1.1, 0.84); }
+  32% { transform: translateY(-40px) scale(0.9, 1.12); }
+  40% { transform: translateY(-46px); }
+  54% { transform: translate(-7px, -34px) rotate(-5deg); }
+  68% { transform: translate(7px, -20px) rotate(5deg); }
+  82% { transform: translate(-4px, -7px) rotate(-3deg); }
+  92% { transform: scale(1.04, 0.95); }
+}
+
+@keyframes octopus-trail-left {
+  0%, 100% { transform: none; }
+  16% { transform: rotate(14deg); }
+  32%, 40% { transform: rotate(-48deg); }
+  54%, 82% { transform: rotate(12deg); }
+  68% { transform: rotate(-12deg); }
+}
+
+@keyframes octopus-trail-right {
+  0%, 100% { transform: none; }
+  16% { transform: rotate(-14deg); }
+  32%, 40% { transform: rotate(48deg); }
+  54%, 82% { transform: rotate(-12deg); }
+  68% { transform: rotate(12deg); }
+}
+
+@keyframes octopus-look-up {
+  0%, 46%, 100% { translate: 0; }
+  12%, 36% { translate: 0 -4px; }
+  56%, 84% { translate: 0 4px; }
+}
+
+@keyframes octopus-puff {
+  0%, 20% { opacity: 0; transform: scale(0.2); }
+  24% { opacity: 1; }
+  44% { opacity: 0.85; transform: translate(var(--x), -4px) scale(1.4); }
+  74%, 100% { opacity: 0; transform: translate(calc(var(--x) * 1.5), -12px) scale(1.9); }
+}
+
+/* Any jar opens from the inside, if you turn the lid. */
+@keyframes octopus-jar {
+  0%, 92%, 100% { opacity: 0; }
+  8%, 84% { opacity: 1; }
+}
+
+@keyframes octopus-unscrew {
+  0%, 28% { transform: none; }
+  32%, 40%, 48% { transform: translate(5px, -2px) rotate(2deg); }
+  36%, 44%, 52% { transform: translate(-5px, -4px) rotate(-2deg); }
+  56% { transform: translateY(-6px); }
+  64% { opacity: 1; transform: translate(26px, -50px) rotate(60deg); }
+  74%, 100% { opacity: 0; transform: translate(60px, -14px) rotate(170deg); }
+}
+
+@keyframes octopus-escape {
+  0%, 100% { transform: none; }
+  8%, 24%, 54% { transform: scale(0.72); }
+  16% { transform: scale(0.76, 0.68); }
+  32%, 40%, 48% { transform: scale(0.7, 0.75) rotate(2deg); }
+  36%, 44%, 52% { transform: scale(0.7, 0.75) rotate(-2deg); }
+  60% { transform: scale(0.8, 0.62); }
+  68% { transform: translateY(-50px) scale(0.76, 0.9); }
+  74%, 84% { transform: translateY(-46px) scale(0.8); }
+  93% { transform: scale(1.06, 0.92); }
+}
+
+@keyframes octopus-look-around {
+  0%, 74%, 100% { translate: 0; }
+  12%, 18% { translate: -4px 0; }
+  22%, 27% { translate: 4px 0; }
+  32%, 66% { translate: 0 -4px; }
+}
+
+@keyframes octopus-ta-da {
+  0%, 26%, 62%, 94%, 100% { transform: none; }
+  32%, 54%, 72%, 85% { transform: rotate(var(--arm-raised)); }
+}

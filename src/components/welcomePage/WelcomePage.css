@@ -32,8 +32,8 @@
   min-width: 0;
 }
 
-/* The crab stands on the card's top edge. */
-.welcome-crab {
+/* The companion stands on the card's top edge. */
+.welcome-companion {
   position: absolute;
   right: 24px;
   bottom: calc(100% - 6px);
@@ -45,7 +45,7 @@
   animation: fade-in var(--dur-layout) var(--ease-out) var(--dur-focal) backwards;
 }
 
-.welcome-crab:focus-visible {
+.welcome-companion:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
@@ -191,7 +191,7 @@
     padding: 24px 16px 112px;
   }
 
-  .welcome-crab .hermit-crab {
+  .welcome-companion .companion {
     width: 76px;
   }
 
