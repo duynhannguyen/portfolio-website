@@ -57,6 +57,18 @@ describe("welcome tide simulation", () => {
     }
   });
 
+  it("peaks wallImpact and wall foam when the bore hits the right wall, then settles", () => {
+    let peakImpact = 0;
+    let peakWallFoam = 0;
+    const water = run((current) => {
+      peakImpact = Math.max(peakImpact, current.wallImpact);
+      peakWallFoam = Math.max(peakWallFoam, current.foam[current.foam.length - 1]);
+    });
+    expect(peakImpact).toBeGreaterThan(0.8);
+    expect(peakWallFoam).toBeGreaterThan(0.8);
+    expect(water.wallImpact).toBeLessThan(0.05);
+  });
+
   it("throws spray, stays finite, and is nearly still when it ends", () => {
     let drops = 0;
     const water = run(({ drops: airborne, level }) => {

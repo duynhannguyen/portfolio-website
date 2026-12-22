@@ -31,12 +31,14 @@ const RIGHT_DEPTH = 0.5;
 const RIGHT_BREADTH = 0.16;
 
 /** A front steeper than this (height per basin width) breaks and makes white water. */
-const BREAKING_SLOPE = 7;
-const FOAM_HALF_LIFE_S = 0.7;
+const BREAKING_SLOPE = 6.2;
+const FOAM_HALF_LIFE_S = 1.15;
+/** How long the wall-crash energy lingers after the bore hits the right wall. */
+const IMPACT_HALF_LIFE_S = 0.58;
 
 /** Droplets: gravity in height units per second squared. */
-const DROP_GRAVITY = 3.4;
-const MAX_DROPS = 320;
+const DROP_GRAVITY = 3.5;
+const MAX_DROPS = 560;
 
 export type Drop = {
   x: number;
@@ -72,6 +74,8 @@ export class TideWater {
   private readonly flow = new Float32Array(CELLS + 1);
   /** White water per cell, 0 to 1. */
   readonly foam = new Float32Array(CELLS);
+  /** Smoothed intensity (0 to 1) of the wave crashing into the right wall. */
+  wallImpact = 0;
   drops: Drop[] = [];
   readonly floats: Float[];
 
@@ -169,16 +173,32 @@ export class TideWater {
   private stepFoam(): void {
     const { level, velocity, foam } = this;
     const decay = 0.5 ** (STEP_S / FOAM_HALF_LIFE_S);
+    const impactDecay = 0.5 ** (STEP_S / IMPACT_HALF_LIFE_S);
     let previous = foam[0];
     for (let i = 1; i < CELLS - 1; i++) {
       const u = velocity[i];
       const old = foam[i];
       const upwind = u > 0 ? old - previous : foam[i + 1] - old;
       const steepness = (Math.abs(level[i + 1] - level[i - 1]) / (2 * DX)) - BREAKING_SLOPE;
-      const born = steepness > 0 ? Math.min(12, steepness * 1.2) * STEP_S : 0;
+      const born = steepness > 0 ? Math.min(18, steepness * 2.1) * STEP_S : 0;
       foam[i] = Math.min(1, (old - (u * STEP_S * upwind) / DX) * decay + born);
       previous = old;
     }
+
+    // Track the slam against the closed right wall so the crash plume outlives the 1-frame spike.
+    const wall = level[CELLS - 1];
+    const incoming = Math.max(0, velocity[CELLS - 6]);
+    const impact = incoming * Math.max(0, wall);
+    this.wallImpact = Math.max(this.wallImpact * impactDecay, Math.min(1, impact * 12));
+    if (impact > 0.008 || (this.wallImpact > 0.35 && wall > 0.25)) {
+      const span = 28;
+      const boil = (impact * 65 + this.wallImpact * 2.2) * STEP_S;
+      for (let i = CELLS - span; i < CELLS; i++) {
+        const weight = ((i - (CELLS - span)) / (span - 1)) ** 1.4;
+        foam[i] = Math.min(1, foam[i] + boil * weight);
+      }
+    }
+
     foam[CELLS - 1] = foam[CELLS - 2];
     foam[0] = foam[1];
   }
@@ -201,19 +221,29 @@ export class TideWater {
   private throwSpray(dt: number): void {
     const { level, velocity } = this;
     const wall = level[CELLS - 1];
-    // Water still moving into the wall has nowhere to go but up.
+    // Water still moving into the wall has nowhere to go but up and back.
     const impact = Math.max(0, velocity[CELLS - 6]) * Math.max(0, wall);
-    this.emit(impact * 2600 * dt, () => ({
-      x: 1 - this.random() ** 2 * 0.03,
-      y: wall * (0.8 + this.random() * 0.2),
-      vx: -this.random() * 0.12,
-      vy: 0.5 + this.random() * (0.6 + impact * 4),
-      size: 0.4 + this.random() * 0.6,
+    this.emit(impact * 4200 * dt, () => ({
+      x: 1 - this.random() ** 2 * 0.045,
+      y: wall * (0.72 + this.random() * 0.34),
+      vx: -(0.04 + this.random() * 0.24),
+      vy: 0.55 + this.random() * (0.95 + impact * 5.2),
+      size: 0.45 + this.random() * 0.85,
     }));
+    // Lingering bursts while the wall crash plume erupts and folds back left.
+    if (this.wallImpact > 0.22 && wall > 0.15) {
+      this.emit(this.wallImpact * 210 * dt, () => ({
+        x: 1 - this.random() ** 1.6 * 0.08,
+        y: wall * (0.75 + this.random() * 0.42),
+        vx: -(0.06 + this.random() * 0.26),
+        vy: 0.25 + this.random() * (0.85 + this.wallImpact * 0.7),
+        size: 0.4 + this.random() * 0.75,
+      }));
+    }
 
     let steepest = 0;
     let crest = 0;
-    for (let i = 2; i < CELLS - 8; i++) {
+    for (let i = 2; i < CELLS - 4; i++) {
       const slope = (level[i - 1] - level[i + 1]) / (2 * DX);
       if (slope * Math.sign(velocity[i]) > steepest) {
         steepest = Math.abs(slope);
@@ -222,12 +252,13 @@ export class TideWater {
     }
     if (steepest <= BREAKING_SLOPE) return;
     const u = velocity[crest];
-    this.emit((steepest - BREAKING_SLOPE) * 9 * dt, () => ({
-      x: (crest - Math.sign(u) * this.random() * 4) / CELLS,
-      y: Math.max(level[crest - 1], level[crest + 1]),
-      vx: u * (1 + this.random() * 0.5),
-      vy: 0.15 + this.random() * 0.45,
-      size: 0.4 + this.random() * 0.4,
+    // Plunging spray shoots forward and curves downward off the curling lip.
+    this.emit((steepest - BREAKING_SLOPE) * 22 * dt, () => ({
+      x: Math.min(0.995, (crest + Math.sign(u) * (this.random() * 6 - 2)) / CELLS),
+      y: Math.max(level[crest - 1], level[crest + 1]) * (0.9 + this.random() * 0.16),
+      vx: u * (1.2 + this.random() * 0.9),
+      vy: 0.05 + this.random() * 0.62,
+      size: 0.4 + this.random() * 0.65,
     }));
   }
 
