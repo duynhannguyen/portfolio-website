@@ -176,7 +176,8 @@
     scale var(--dur-fast) var(--ease-out);
 }
 
-.work-experience[data-layout="narrow"] .work-exp-jump-btn {
+/* :where() keeps this at the base rule's specificity so :hover and [data-active] still win. */
+:where(.work-experience[data-layout="narrow"]) .work-exp-jump-btn {
   width: auto;
   min-height: 44px;
   border-color: var(--border-subtle);
