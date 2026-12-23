@@ -13,6 +13,7 @@ import {
   projectList,
 } from "../../constants/constants";
 import WelcomePage from "../welcomePage/WelcomePage";
+import WorkExperience from "../workExperience/WorkExperience";
 import ContactForm from "../contactForm/ContactForm";
 import {
   OpenableFileKey,
@@ -39,7 +40,10 @@ const VIEW_FILE: Record<string, OpenableFileKey | undefined> = {
   [mainPage.contact]: "contact",
 };
 
-const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
+const createWorkspaceTab = (
+  fileKey: OpenableFileKey,
+  onOpenWorkExperience: () => void
+): ChildrenType => {
   const { filename } = WORKSPACE_FILES[fileKey];
   switch (fileKey) {
     case "projects":
@@ -57,11 +61,16 @@ const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
       return {
         key: fileKey,
         title: filename,
-        component: <AboutMe />,
+        component: <AboutMe onOpenWorkExperience={onOpenWorkExperience} />,
         isActive: true,
       };
     case "work-experience":
-      return { key: fileKey, title: filename, isActive: true };
+      return {
+        key: fileKey,
+        title: filename,
+        component: <WorkExperience />,
+        isActive: true,
+      };
   }
 };
 
@@ -108,7 +117,12 @@ const MainSection = ({
   };
 
   const openTabFor = (fileKey: OpenableFileKey) =>
-    setTabs((current) => openOrFocusTab(current, createWorkspaceTab(fileKey)));
+    setTabs((current) =>
+      openOrFocusTab(
+        current,
+        createWorkspaceTab(fileKey, handleOpenWorkExperience)
+      )
+    );
 
   /** Welcome actions: on narrow screens the sidebar is a drawer, so keep it closed. */
   const openWorkspaceFile = (fileKey: OpenableFileKey) => {
@@ -117,6 +131,9 @@ const MainSection = ({
       setFolderTitle(WORKSPACE_FILES[fileKey].sidebarSection);
     }
   };
+
+  // Stored inside the About Me tab, so it must only rely on state setters.
+  const handleOpenWorkExperience = () => openWorkspaceFile("work-experience");
 
   /** Explorer picks: the open drawer closes on narrow screens so the file is visible. */
   const openExplorerFile = (fileKey: OpenableFileKey) => {
@@ -134,9 +151,7 @@ const MainSection = ({
     setFolderTitle(title);
     const fileKey = VIEW_FILE[title];
     if (fileKey) {
-      setTabs((current) =>
-        openOrFocusTab(current, createWorkspaceTab(fileKey))
-      );
+      openTabFor(fileKey);
     }
   };
 

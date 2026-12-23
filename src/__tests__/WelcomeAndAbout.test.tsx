@@ -71,6 +71,33 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
   });
 
+  it("renders the Work Experience button only when a handler is given, and calls it on click", async () => {
+    const user = userEvent.setup();
+    const onOpenWorkExperience = vi.fn();
+    render(<AboutMe onOpenWorkExperience={onOpenWorkExperience} />);
+
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(onOpenWorkExperience).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens work-experience.tsx from AboutMe and focuses the existing tab on a second click", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    const workTab = () => screen.getByRole("tab", { name: "work-experience.tsx" });
+
+    await user.click(screen.getByRole("button", { name: /^about me$/i }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(workTab()).toHaveAttribute("aria-selected", "true");
+    expect(
+      screen.getByText(/Additional projects and features I worked on at UniqTech/)
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "about-me.md" }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(workTab()).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
+  });
+
   describe("container layouts", () => {
     let width: ReturnType<typeof installContainerWidth> | undefined;
 

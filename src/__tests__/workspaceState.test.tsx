@@ -348,6 +348,32 @@ describe("narrow viewport sidebar drawer", () => {
     expect(queryDrawer()).toBeInTheDocument();
   });
 
+  it("opens work-experience.tsx from the Explorer and closes the drawer on a narrow viewport", async () => {
+    setViewport(true);
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+
+    await user.click(screen.getByRole("button", { name: /personal info/i }));
+    await user.click(await screen.findByRole("treeitem", { name: "work-experience.tsx" }));
+    expect(screen.getByRole("tab", { name: "work-experience.tsx", selected: true })).toBeInTheDocument();
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("work-experience");
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
+  it("does not open the drawer from the AboutMe 'Work Experience' button on a narrow viewport", async () => {
+    setViewport(true);
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+
+    await user.click(screen.getByRole("button", { name: /about me/i }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(screen.getByRole("tab", { name: "work-experience.tsx", selected: true })).toBeInTheDocument();
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("work-experience");
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
   it("leaves the Activity Bar toggle unchanged on a narrow viewport", async () => {
     setViewport(true);
     const user = userEvent.setup();
