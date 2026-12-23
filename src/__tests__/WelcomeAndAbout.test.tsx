@@ -59,12 +59,13 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 
-  it("displays consolidated HUTECH education, career transition, and 1+ yr frontend summary in AboutMe", () => {
+  it("displays consolidated HUTECH education, career transition, and nearly 2 yr full-stack summary in AboutMe", () => {
     render(<AboutMe />);
     expect(screen.getByRole("heading", { name: /HUTECH/i })).toBeInTheDocument();
     expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /career transition/i })).toBeInTheDocument();
-    expect(screen.getByText(/1\+ year experience/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /MindX/i })).toBeInTheDocument();
+    expect(screen.getByText("Nearly 2 Years Experience")).toBeInTheDocument();
     expect(screen.queryByText(/myLife_dark\.png/i)).not.toBeInTheDocument();
     expect(document.querySelector("img")).toBeNull();
     expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", CV_PATH);

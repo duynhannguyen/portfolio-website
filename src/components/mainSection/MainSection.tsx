@@ -60,6 +60,8 @@ const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
         component: <AboutMe />,
         isActive: true,
       };
+    case "work-experience":
+      return { key: fileKey, title: filename, isActive: true };
   }
 };
 

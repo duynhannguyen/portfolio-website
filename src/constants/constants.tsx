@@ -23,6 +23,9 @@ import type {
   TabFileKey as PortfolioTabFileKey,
   TabLanguage as PortfolioTabLanguage,
   ThemeMode as PortfolioThemeMode,
+  WorkExperienceChapter as PortfolioWorkExperienceChapter,
+  WorkExperienceJumpItem as PortfolioWorkExperienceJumpItem,
+  WorkExperienceProject as PortfolioWorkExperienceProject,
   WorkspaceFileMeta as PortfolioWorkspaceFileMeta,
   ContactFormStatus as PortfolioContactFormStatus,
 } from "./portfolio.constant";
@@ -53,6 +56,9 @@ export {
   THEME_STORAGE_KEY,
   WELCOME_COPY,
   WORKSPACE_FILES,
+  WORK_EXPERIENCE_CHAPTERS,
+  WORK_EXPERIENCE_JUMP_ITEMS,
+  WORK_EXPERIENCE_META,
 } from "./portfolio.constant";
 
 export type ContactFormStatus = PortfolioContactFormStatus;
@@ -62,6 +68,9 @@ export type ProjectCounts = PortfolioProjectCounts;
 export type TabFileKey = PortfolioTabFileKey;
 export type TabLanguage = PortfolioTabLanguage;
 export type ThemeMode = PortfolioThemeMode;
+export type WorkExperienceChapter = PortfolioWorkExperienceChapter;
+export type WorkExperienceJumpItem = PortfolioWorkExperienceJumpItem;
+export type WorkExperienceProject = PortfolioWorkExperienceProject;
 export type WorkspaceFileMeta = PortfolioWorkspaceFileMeta;
 
 type FileListType = {
@@ -97,6 +106,11 @@ export const fileList: FileListType[] = [
       {
         title: "about-me.md",
         key: "about-me",
+        isActive: false,
+      },
+      {
+        title: "work-experience.tsx",
+        key: "work-experience",
         isActive: false,
       },
     ],
