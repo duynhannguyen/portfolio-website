@@ -3,12 +3,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import AboutMe from "../components/aboutMe/AboutMe";
 import ContactForm from "../components/contactForm/ContactForm";
 import Project from "../components/project/Project";
+import WorkExperience from "../components/workExperience/WorkExperience";
 import { projectList } from "../constants/constants";
 import { installContainerWidth } from "../test/containerWidth";
 
 const views = [
   ["Projects", () => <Project myProjects={projectList} />, ".project-view"],
   ["About Me", () => <AboutMe />, ".about-me"],
+  ["Work Experience", () => <WorkExperience />, ".work-experience"],
   ["Contact", () => <ContactForm />, ".contact-form"],
 ] as const;
 
