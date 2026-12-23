@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import indexHtml from "../../index.html?raw";
 import { toFileName, toIdentifier } from "../components/project/projectDisplay";
 import {
   ABOUT_ME_META,
@@ -163,4 +164,27 @@ describe("portfolio constants & consolidated IA", () => {
       }
     }
   });
+
+  it("positions the Welcome card and page head the way About Me does", () => {
+    expect(MY_LIFE_CODE_DATA.role).toBe("Full-Stack Developer");
+    expect(MY_LIFE_CODE_DATA.experience).toBe("nearly 2 years");
+    for (const text of [WELCOME_COPY.roleSubtitle, WELCOME_COPY.lead, indexHtml]) {
+      expect(text).not.toMatch(/1\+|growing into|Frontend →/i);
+    }
+    expect(indexHtml).toContain("Full-Stack Developer with nearly 2 years of experience");
+    expect(indexHtml).toContain("<title>Nguyen Duy Nhan — Full-Stack Developer Portfolio</title>");
+  });
+
+  it("keeps work-experience bullets short, plain, and free of CV repeats", () => {
+    const bullets = WORK_EXPERIENCE_CHAPTERS.flatMap((chapter) => chapter.projects).flatMap(
+      (project) => project.bullets
+    );
+    for (const bullet of bullets) {
+      expect(bullet.split(/\s+/).length).toBeLessThanOrEqual(30);
+      expect(bullet).not.toMatch(
+        /masked IP|special characters|wrong lesson|keyboard shortcut|moderation panel|Arabic|VIP skins|renewed early|chat mutes|token refresh|text encoding|pre-push|mode-change/i
+      );
+    }
+  });
 });
+

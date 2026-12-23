@@ -9,11 +9,11 @@ import { installContainerWidth } from "../test/containerWidth";
 import { stubCollapseDuration } from "../test/transitionDuration";
 
 describe("WelcomePage first viewport & consolidated AboutMe", () => {
-  it("renders 1+ yr positioning, theme-aware myLife.ts code card, and opens tabs without duplicating existing tabs", async () => {
+  it("renders full-stack positioning, theme-aware myLife.ts code card, and opens tabs without duplicating existing tabs", async () => {
     const user = userEvent.setup();
     render(<MainSection />);
 
-    expect(screen.getByText(/frontend → full-stack developer · 1\+ yr exp/i)).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack Developer · nearly 2 yrs exp")).toBeInTheDocument();
     expect(screen.getByText(/myLife\.ts/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
 
@@ -65,7 +65,7 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /career transition/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /MindX/i })).toBeInTheDocument();
-    expect(screen.getByText("Nearly 2 Years Experience")).toBeInTheDocument();
+    expect(screen.getByText("Nearly 2 Years of Experience")).toBeInTheDocument();
     expect(screen.queryByText(/myLife_dark\.png/i)).not.toBeInTheDocument();
     expect(document.querySelector("img")).toBeNull();
     expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", CV_PATH);

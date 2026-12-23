@@ -33,7 +33,7 @@ Adding `work-experience.tsx` directly below `about-me.md` inside the `bio/` Expl
 
 ### Anti-Goals (Failure Conditions Even If Code Works)
 - **Repeating existing `CV.pdf` bullets:** None of the bullets already printed on `NGUYENDUYNHAN_FRONTEND_DEVELOPER_CV.pdf` may be repeated here.
-- **Insider repo jargon or bragging metrics:** No commit counts, no line-of-code totals, no internal file/function/table identifiers (`sharedGet`, `CombatControl`, `PlayersGateway`, `nativeUpdateById`, `lumen-orm`, `utf8mb4`), and no dense niche jargon (`serialized`, `delta updates`, `live-ops`, `reward settlement`, `shader dissolve`, `atomic`, `AST`).
+- **Insider repo jargon or bragging metrics:** No commit counts, no line-of-code totals, no internal file, function, table, class or library names from private company code, and no dense niche jargon (`serialized`, `delta updates`, `live-ops`, `reward settlement`, `shader dissolve`, `atomic`, `AST`).
 - **AI-sounding prose (`humanizer` violations):** No inflated buzzwords (`spearheaded`, `architected`, `leveraged`, `seamless`, `robust`, `comprehensive`, `pivotal`, `crucial`, `showcasing`, `ensuring`), no em dashes in prose, no curly quotes, no bold-header-colon bullets, and no trailing `-ing` filler clauses.
 
 ---
@@ -72,13 +72,16 @@ Adding `work-experience.tsx` directly below `about-me.md` inside the `bio/` Expl
     1. `{ title: "about-me.md", key: "about-me", isActive: false }`
     2. `{ title: "work-experience.tsx", key: "work-experience", isActive: false }`
 - **Activity Bar `Personal info` button:** Continues opening/focusing `"about-me"` by default so existing navigation expectations remain unchanged.
-- **Quick Action inside `AboutMe.tsx`:** Optional `onOpenWorkExperience?: () => void` prop on `AboutMe`. When passed by `MainSection`, renders a secondary button (`"Work Experience"` + `FiArrowRight`) inside `.about-me-actions` next to `Download CV.pdf` that calls `openWorkspaceFile("work-experience")`.
+- **Quick Action inside `AboutMe.tsx`:** Optional `onOpenWorkExperience?: () => void` prop on `AboutMe`. When passed by `MainSection`, renders a secondary button (`"Work Experience"` + `FiArrowRight`) inside `.about-me-actions` next to `Download CV.pdf` that calls `openWorkspaceFile("work-experience")`, then moves focus to that tab.
+- **Shared panel:** switching tabs resets the workspace panel to the top.
+- **Welcome copy:** `WELCOME_COPY`, `MY_LIFE_CODE_DATA` and `index.html` use the same positioning as About Me (`"Full-Stack Developer"`, nearly 2 years).
 
 ### 5.2 Component Structure
 - `src/components/workExperience/WorkExperience.tsx`:
   - Uses `useContainerNarrow<HTMLElement>()` for `data-layout="wide|narrow"` and `useInterest()` for waving `Companion` when hovering/focusing `Download CV.pdf`.
   - Manages `activeJumpId` (defaults to first project `"work-exp-opp"`) and narrow-mode `openCardIds` (`Set<string>`, defaulting to `new Set(["work-exp-opp"])` so the first project starts open in narrow mode while remaining cards stay compact until tapped or jumped to).
-  - Clicking a `"Jump to project"` button sets `activeJumpId`, ensures that target card ID is added to `openCardIds` when `isNarrow` is true, and scrolls the card into view (`behavior: prefersReducedMotion ? "auto" : "smooth"`, `block: "start"`).
+  - Clicking a `"Jump to project"` button sets `activeJumpId`, ensures that target card ID is added to `openCardIds` when `isNarrow` is true, and scrolls the card into view (`behavior: prefersReducedMotion ? "auto" : "smooth"`, `block: "start"`). A card that was closed is scrolled to only after it has finished opening.
+  - In wide mode the sticky rail is never taller than the workspace pane (`100cqh`); it scrolls on its own when needed.
 - `src/components/workExperience/WorkExperienceCard.tsx`:
   - Props: `project: WorkExperienceProject`, `collapsible: boolean`, `isOpen: boolean`, `onToggle: () => void`.
   - Distinct DOM `id={project.anchorId}` (`work-exp-opp`, `work-exp-spacetime`, `work-exp-yuzunihon`, `work-exp-3rb-dev`, `work-exp-3rb-intern`) so the two `3rb.io` cards never collide.
@@ -116,30 +119,31 @@ Adding `work-experience.tsx` directly below `about-me.md` inside the `bio/` Expl
        - `"Fixed battle bugs where the mobile app and Java server showed different winners. Synced skill timings and shared Lua battle rules across both sides."`
        - `"Built a cross-server reward system in Java, MongoDB, and Redis so players on different servers receive event prizes once without duplicates."`
        - `"Built an admin web tool in Go and Vue so staff can schedule and update in-game events live without restarting the game servers."`
-       - `"Created custom summon animations in Unity 6 and wrote Python scripts with pre-push checks to automate adding new character skins."`
+       - `"Created custom summon animations in Unity 6 and wrote Python scripts that add new character skins and check them before code is shared."`
 
   3. **Yuzunihon** (`anchorId: "work-exp-yuzunihon"`, `subtitle: "JLPT Japanese learning site"`, `teamSize: 2`)
      - Stack: `NestJS`, `MongoDB`, `Next.js (SSR/ISR)`, `React 18`, `Redux Toolkit`, `Passport`, `CASL`, `next-i18next`, `Jest`, `Playwright`
      - Bullets:
        - `"Added quick Kanji and Vocabulary practice quizzes on lesson pages, an option for Vietnamese learners to hide English hints first, and search or filter controls saved in the URL."`
        - `"Redesigned News and Blog pages to share the same layout, table of contents, and related posts. Updated the Japanese text tool to detect grammar points inside English articles."`
-       - `"Added rate limits on post and comment likes, signed out other devices after a password change, and cleaned special characters in search boxes. Fixed a MongoDB bug that updated the wrong lesson's rating."`
-       - `"Improved keyboard navigation and screen-reader support across the site, translated legal and account pages into Vietnamese, and suggested local or international payment options (payOS or Paddle) based on location and time zone."`
+       - `"Limited how fast people can like posts and comments. A password change now signs out other devices."`
+       - `"Made the site easier to use with a keyboard or screen reader, and translated legal and account pages into Vietnamese."`
+       - `"Suggested a local or international payment option (payOS or Paddle) based on where the visitor is."`
 
   4. **3rb.io** (`anchorId: "work-exp-3rb-dev"`, `subtitle: "Browser multiplayer game"`, `teamSize: 2`)
      - Stack: `NestJS`, `TypeORM`, `MySQL`, `Socket.IO`, `Next.js 15`, `React 19`, `Zustand`, `React Hook Form`, `Zod`, `Tailwind CSS`
      - Bullets:
-       - `"Queued rapid login, disconnect, and mode-change events per player on the Socket.IO server to prevent data conflicts. Sent only small updates to the admin panel instead of reloading the full list."`
-       - `"Applied temporary and permanent chat mutes to both active players and spectators, removed their earlier chat messages, and added masked IP IDs so players can mute others locally."`
-       - `"Added automatic token refresh, signed out old sessions when an account logs in elsewhere, and built an in-game moderation panel opened with a keyboard shortcut."`
-       - `"Reset VIP skins back to default items automatically when a subscription ends or a user logs out. Updated MySQL text encoding so Arabic names save and display properly."`
+       - `"Handled each player's quick logins, disconnects, and game mode switches one at a time to avoid data mix-ups."`
+       - `"Made the admin panel update only what changed instead of reloading the whole list."`
+       - `"Let players mute others just for themselves. When a moderator mutes someone, their earlier messages are removed from chat."`
+       - `"Kept players signed in without interruptions, and signed out the old session when an account logs in somewhere else."`
 
 - **Timeline Chapter 2 — `Full-Stack Developer Intern` (`Mar 2025 - Jun 2025`):**
   5. **3rb.io** (`anchorId: "work-exp-3rb-intern"`, `subtitle: "Browser multiplayer game"`, `teamSize: 2`, `isInternMilestone: true`)
      - Stack: `React`, `JavaScript`, `PHP`, `MySQL`, `Xsolla`
      - Bullets:
-       - `"Tracked payment orders in MySQL from start to finish, added extra VIP time onto active subscriptions when users renewed early, and handled refunds or canceled checkouts."`
-       - `"Synced VIP status across game servers for gold chat names and locked skin previews. Blocked active VIP members from paying twice by mistake."`
+       - `"Tracked each payment order in MySQL from start to finish, including refunds and canceled checkouts."`
+       - `"Synced VIP status across game servers for gold chat names and locked skin previews. Checkout looks for an active plan first to avoid double payments."`
 
 
 ### 5.4 Approved Plain-English `AboutMe` Rewrite (`portfolio.constant.ts`)
@@ -155,7 +159,7 @@ Adding `work-experience.tsx` directly below `about-me.md` inside the `bio/` Expl
 - **`ABOUT_ME_SECTIONS`:**
   1. `id: "full-stack-focus"`
      - `heading`: `"What I Do Day to Day"`
-     - `period`: `"Nearly 2 Years Experience"`
+     - `period`: `"Nearly 2 Years of Experience"`
      - `summary`: `"I work across the frontend and backend with React, Next.js, TypeScript, NestJS, and SQL or NoSQL databases. Most of my time goes into making pages feel quick, keeping forms and mobile screens easy to use, and digging into tricky API or database bugs on my own before asking teammates for help."`
      - `highlights`: `["React, Next.js & TypeScript", "NestJS & REST APIs", "PostgreSQL, MongoDB & MySQL", "UI Performance & Testing"]`
   2. `id: "career-transition"`

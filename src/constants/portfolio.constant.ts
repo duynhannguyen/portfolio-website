@@ -263,8 +263,8 @@ export const TECH_NAMES = {
 
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
-  roleSubtitle: "Frontend → Full-Stack Developer · 1+ yr exp",
-  lead: "Building clean, responsive React & TypeScript interfaces, and growing into full-stack with NestJS & PostgreSQL.",
+  roleSubtitle: "Full-Stack Developer · nearly 2 yrs exp",
+  lead: "Building web apps with TypeScript, React, Next.js, NestJS & PostgreSQL, with a focus on clean interfaces and fast pages.",
   actions: {
     projects: "View Projects",
     about: "About Me",
@@ -278,8 +278,8 @@ export const WELCOME_COPY = {
 
 export const MY_LIFE_CODE_DATA = {
   name: "Nguyen Duy Nhan",
-  role: "Frontend → Full-Stack Developer",
-  experience: "1+ year",
+  role: "Full-Stack Developer",
+  experience: "nearly 2 years",
   location: "Ho Chi Minh City",
   coreStack: [
     TECH_NAMES.react,
@@ -304,7 +304,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
   {
     id: "full-stack-focus",
     heading: "What I Do Day to Day",
-    period: "Nearly 2 Years Experience",
+    period: "Nearly 2 Years of Experience",
     summary:
       "I work across the frontend and backend with React, Next.js, TypeScript, NestJS, and SQL or NoSQL databases. Most of my time goes into making pages feel quick, keeping forms and mobile screens easy to use, and digging into tricky API or database bugs on my own before asking teammates for help.",
     highlights: [
@@ -465,7 +465,7 @@ export const WORK_EXPERIENCE_CHAPTERS: readonly WorkExperienceChapter[] = [
           "Fixed battle bugs where the mobile app and Java server showed different winners. Synced skill timings and shared Lua battle rules across both sides.",
           "Built a cross-server reward system in Java, MongoDB, and Redis so players on different servers receive event prizes once without duplicates.",
           "Built an admin web tool in Go and Vue so staff can schedule and update in-game events live without restarting the game servers.",
-          "Created custom summon animations in Unity 6 and wrote Python scripts with pre-push checks to automate adding new character skins.",
+          "Created custom summon animations in Unity 6 and wrote Python scripts that add new character skins and check them before code is shared.",
         ],
       },
       {
@@ -488,8 +488,9 @@ export const WORK_EXPERIENCE_CHAPTERS: readonly WorkExperienceChapter[] = [
         bullets: [
           "Added quick Kanji and Vocabulary practice quizzes on lesson pages, an option for Vietnamese learners to hide English hints first, and search or filter controls saved in the URL.",
           "Redesigned News and Blog pages to share the same layout, table of contents, and related posts. Updated the Japanese text tool to detect grammar points inside English articles.",
-          "Added rate limits on post and comment likes, signed out other devices after a password change, and cleaned special characters in search boxes. Fixed a MongoDB bug that updated the wrong lesson's rating.",
-          "Improved keyboard navigation and screen-reader support across the site, translated legal and account pages into Vietnamese, and suggested local or international payment options (payOS or Paddle) based on location and time zone.",
+          "Limited how fast people can like posts and comments. A password change now signs out other devices.",
+          "Made the site easier to use with a keyboard or screen reader, and translated legal and account pages into Vietnamese.",
+          "Suggested a local or international payment option (payOS or Paddle) based on where the visitor is.",
         ],
       },
       {
@@ -510,10 +511,10 @@ export const WORK_EXPERIENCE_CHAPTERS: readonly WorkExperienceChapter[] = [
           TECH_NAMES.tailwind,
         ],
         bullets: [
-          "Queued rapid login, disconnect, and mode-change events per player on the Socket.IO server to prevent data conflicts. Sent only small updates to the admin panel instead of reloading the full list.",
-          "Applied temporary and permanent chat mutes to both active players and spectators, removed their earlier chat messages, and added masked IP IDs so players can mute others locally.",
-          "Added automatic token refresh, signed out old sessions when an account logs in elsewhere, and built an in-game moderation panel opened with a keyboard shortcut.",
-          "Reset VIP skins back to default items automatically when a subscription ends or a user logs out. Updated MySQL text encoding so Arabic names save and display properly.",
+          "Handled each player's quick logins, disconnects, and game mode switches one at a time to avoid data mix-ups.",
+          "Made the admin panel update only what changed instead of reloading the whole list.",
+          "Let players mute others just for themselves. When a moderator mutes someone, their earlier messages are removed from chat.",
+          "Kept players signed in without interruptions, and signed out the old session when an account logs in somewhere else.",
         ],
       },
     ],
@@ -538,8 +539,8 @@ export const WORK_EXPERIENCE_CHAPTERS: readonly WorkExperienceChapter[] = [
           TECH_NAMES.xsolla,
         ],
         bullets: [
-          "Tracked payment orders in MySQL from start to finish, added extra VIP time onto active subscriptions when users renewed early, and handled refunds or canceled checkouts.",
-          "Synced VIP status across game servers for gold chat names and locked skin previews. Blocked active VIP members from paying twice by mistake.",
+          "Tracked each payment order in MySQL from start to finish, including refunds and canceled checkouts.",
+          "Synced VIP status across game servers for gold chat names and locked skin previews. Checkout looks for an active plan first to avoid double payments.",
         ],
       },
     ],
