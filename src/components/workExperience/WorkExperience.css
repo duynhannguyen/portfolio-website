@@ -28,6 +28,19 @@
   position: sticky;
   top: 24px;
   align-self: start;
+  /* cqh is the workspace pane's height: a rail taller than the pane scrolls by itself,
+     so the jump buttons and the CV button stay reachable. */
+  box-sizing: border-box;
+  max-height: calc(100cqh - 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Room for the focus rings, which the scroll box would otherwise clip. */
+  margin: -4px;
+  padding: 4px;
+}
+
+.work-experience[data-layout="wide"] .work-exp-rail > * {
+  flex-shrink: 0;
 }
 
 .work-experience[data-layout="narrow"] .work-exp-rail {
@@ -67,10 +80,14 @@
 }
 
 .work-exp-company-meta {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+.work-exp-company-period {
+  font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .work-exp-roles {

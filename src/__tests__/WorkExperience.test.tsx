@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import WorkExperience from "../components/workExperience/WorkExperience";
@@ -145,7 +145,7 @@ describe("WorkExperience", () => {
       expect(within(spacetimeCard).getByText(spacetimeProject.bullets[0])).toBeInTheDocument();
       expect(spacetimeJump).toHaveAttribute("data-active", "true");
       expect(spacetimeJump).toHaveAttribute("aria-current", "location");
-      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
       expect(scrollIntoView.mock.instances[0]).toBe(spacetimeCard);
     } finally {
       HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
@@ -185,10 +185,102 @@ describe("WorkExperience", () => {
       expect(
         within(internCard).getByRole("button", { name: threeRbInternProject.title })
       ).toHaveAttribute("aria-expanded", "false");
-      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
       expect(scrollIntoView.mock.instances[0]).toBe(devCard);
     } finally {
       HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
     }
+  });
+
+  describe("jump scroll timing", () => {
+    const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+    let scrollIntoView: ReturnType<typeof vi.fn>;
+    let restoreDuration: (() => void) | undefined;
+
+    const setUp = (duration: string, reducedMotion = false) => {
+      vi.useFakeTimers();
+      restoreDuration = stubCollapseDuration(duration);
+      scrollIntoView = vi.fn();
+      HTMLElement.prototype.scrollIntoView = scrollIntoView;
+      window.matchMedia = vi.fn().mockReturnValue({
+        matches: reducedMotion,
+      }) as unknown as typeof window.matchMedia;
+      width = installContainerWidth(500);
+      return render(<WorkExperience />);
+    };
+
+    const jump = (name: string) => {
+      const nav = screen.getByRole("navigation", { name: WORK_EXPERIENCE_META.jumpNavLabel });
+      fireEvent.click(within(nav).getByRole("button", { name }));
+    };
+
+    const advance = (ms: number) =>
+      act(() => {
+        vi.advanceTimersByTime(ms);
+      });
+
+    afterEach(() => {
+      restoreDuration?.();
+      HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
+      // @ts-expect-error jsdom has no matchMedia; remove the test-only mock
+      delete window.matchMedia;
+      vi.useRealTimers();
+    });
+
+    it("waits for a closed card to finish opening, then scrolls smoothly", () => {
+      setUp("0.24s");
+      jump("3rb.io");
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      advance(200);
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      advance(200);
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+    });
+
+    it("waits for the real opening transition, however late the browser runs it", async () => {
+      setUp("0.24s");
+      let finish = () => {};
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+      HTMLElement.prototype.getAnimations = () => [{ finished } as unknown as Animation];
+      try {
+        jump("3rb.io");
+        advance(5000);
+        expect(scrollIntoView).not.toHaveBeenCalled();
+        await act(async () => finish());
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      } finally {
+        // @ts-expect-error jsdom has no getAnimations; remove the test-only stub
+        delete HTMLElement.prototype.getAnimations;
+      }
+    });
+
+    it("scrolls without smoothing under reduced motion, once the card is in the DOM", () => {
+      setUp("0s", true);
+      jump("3rb.io");
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      advance(0);
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
+    });
+
+    it("scrolls at once to a card that is already open", () => {
+      setUp("0.24s");
+      jump("On Pitch Performance");
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    });
+
+    it("drops a pending scroll when another project is picked first", () => {
+      const { container } = setUp("0.24s");
+      jump("3rb.io");
+      jump("On Pitch Performance");
+      advance(1000);
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView.mock.instances[0]).toBe(
+        container.querySelector(`#${oppProject.anchorId}`)
+      );
+    });
   });
 });

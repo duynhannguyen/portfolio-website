@@ -1,19 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { longestTransitionMs } from "./transition";
 import "./Collapse.css";
-
-/** The longest time in a computed `transition-duration` list ("0.18s, 120ms"), in ms. */
-const longestTransitionMs = (element: Element): number =>
-  Math.max(
-    0,
-    ...getComputedStyle(element)
-      .transitionDuration.split(",")
-      .map((part) => {
-        const value = parseFloat(part);
-        if (Number.isNaN(value)) return 0;
-        return part.trim().endsWith("ms") ? value : value * 1000;
-      })
-  );
 
 /**
  * Keeps closed content out of the DOM, as before, but lets it finish animating first.

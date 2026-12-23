@@ -1,4 +1,4 @@
-import { Key, useEffect, useMemo, useState } from "react";
+import { Key, useEffect, useMemo, useRef, useState } from "react";
 import AboutMe from "../aboutMe/AboutMe";
 import ContentSection from "../contentSection/ContentSection";
 import NavigateSection from "../navigateSection/NavigateSection";
@@ -19,6 +19,7 @@ import {
   OpenableFileKey,
   closeTab,
   getActiveFileKey,
+  getTabId,
   isTabFileKey,
   openOrFocusTab,
 } from "./workspaceTabs";
@@ -132,8 +133,19 @@ const MainSection = ({
     }
   };
 
-  // Stored inside the About Me tab, so it must only rely on state setters.
-  const handleOpenWorkExperience = () => openWorkspaceFile("work-experience");
+  // The About Me button leaves the page with its tab; focus follows to the opened tab.
+  const tabToFocus = useRef<TabFileKey | null>(null);
+  useEffect(() => {
+    if (!tabToFocus.current) return;
+    document.getElementById(getTabId(tabToFocus.current))?.focus();
+    tabToFocus.current = null;
+  }, [tabs]);
+
+  // Stored inside the About Me tab, so it must only rely on state setters and refs.
+  const handleOpenWorkExperience = () => {
+    tabToFocus.current = "work-experience";
+    openWorkspaceFile("work-experience");
+  };
 
   /** Explorer picks: the open drawer closes on narrow screens so the file is visible. */
   const openExplorerFile = (fileKey: OpenableFileKey) => {

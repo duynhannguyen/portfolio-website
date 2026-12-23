@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import {
   CV_PATH,
@@ -7,6 +7,7 @@ import {
   WORK_EXPERIENCE_META,
 } from "../../constants/constants";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
+import { longestTransitionMs } from "../collapse/transition";
 import Companion from "../companion/Companion";
 import { useInterest } from "../companion/useInterest";
 import WorkExperienceCard from "./WorkExperienceCard";
@@ -25,6 +26,59 @@ const WorkExperience = () => {
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(
     () => new Set([WORK_EXPERIENCE_JUMP_ITEMS[0].targetId])
   );
+
+  const scrollTimer = useRef<number>();
+  /** Counts jumps, so a card that finishes opening late cannot override a newer pick. */
+  const jumpCount = useRef(0);
+  useEffect(
+    () => () => {
+      jumpCount.current += 1;
+      window.clearTimeout(scrollTimer.current);
+    },
+    []
+  );
+
+  /**
+   * Scrolls to a project card. A card that is still opening is shorter than it will be,
+   * so the pane could not scroll far enough yet: wait until it has finished.
+   */
+  const scrollToCard = (targetId: string, isOpening: boolean) => {
+    window.clearTimeout(scrollTimer.current);
+    const jump = ++jumpCount.current;
+    const card = document.getElementById(targetId);
+    const scroll = () =>
+      card?.scrollIntoView?.({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+    if (!isOpening) {
+      scroll();
+      return;
+    }
+    // First let the card body mount, then wait for its opening transition (there is none
+    // under reduced motion). A busy or background page starts it late, so wait for the
+    // transition itself; the duration is the fallback where getAnimations is missing.
+    scrollTimer.current = window.setTimeout(() => {
+      const collapse = card?.querySelector(".collapse");
+      const animations = collapse?.getAnimations?.() ?? [];
+      if (animations.length > 0) {
+        Promise.all(animations.map((animation) => animation.finished)).then(
+          () => {
+            if (jump === jumpCount.current) scroll();
+          },
+          // Cancelled: the card was closed again before it finished opening.
+          () => {}
+        );
+        return;
+      }
+      const duration = collapse ? longestTransitionMs(collapse) : 0;
+      if (duration === 0) {
+        scroll();
+        return;
+      }
+      scrollTimer.current = window.setTimeout(scroll, duration + 50);
+    }, 0);
+  };
 
   const handleToggle = (anchorId: string) => {
     setOpenIds((prev) => {
@@ -46,10 +100,7 @@ const WorkExperience = () => {
       next.add(targetId);
       return next;
     });
-    document.getElementById(targetId)?.scrollIntoView?.({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
-    });
+    scrollToCard(targetId, isNarrow && !openIds.has(targetId));
   };
 
   return (
@@ -75,7 +126,8 @@ const WorkExperience = () => {
             {WORK_EXPERIENCE_META.company}
           </h2>
           <p className="work-exp-company-meta">
-            {WORK_EXPERIENCE_META.location} · {WORK_EXPERIENCE_META.period}
+            {WORK_EXPERIENCE_META.location} ·{" "}
+            <span className="work-exp-company-period">{WORK_EXPERIENCE_META.period}</span>
           </p>
           <ol className="work-exp-roles">
             {WORK_EXPERIENCE_CHAPTERS.map((chapter) => (
