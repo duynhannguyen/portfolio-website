@@ -348,6 +348,32 @@ describe("narrow viewport sidebar drawer", () => {
     expect(queryDrawer()).toBeInTheDocument();
   });
 
+  it("opens work-experience.tsx from the Explorer and closes the drawer on a narrow viewport", async () => {
+    setViewport(true);
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+
+    await user.click(screen.getByRole("button", { name: /personal info/i }));
+    await user.click(await screen.findByRole("treeitem", { name: "work-experience.tsx" }));
+    expect(screen.getByRole("tab", { name: "work-experience.tsx", selected: true })).toBeInTheDocument();
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("work-experience");
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
+  it("does not open the drawer from the AboutMe 'Work Experience' button on a narrow viewport", async () => {
+    setViewport(true);
+    const onActiveFileChange = vi.fn();
+    const user = userEvent.setup();
+    render(<MainSection onActiveFileChange={onActiveFileChange} />);
+
+    await user.click(screen.getByRole("button", { name: /about me/i }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(screen.getByRole("tab", { name: "work-experience.tsx", selected: true })).toBeInTheDocument();
+    expect(onActiveFileChange).toHaveBeenLastCalledWith("work-experience");
+    expect(queryDrawer()).not.toBeInTheDocument();
+  });
+
   it("leaves the Activity Bar toggle unchanged on a narrow viewport", async () => {
     setViewport(true);
     const user = userEvent.setup();
@@ -463,5 +489,37 @@ describe("view entrance and the Activity Bar marker", () => {
     await user.click(activityBar().getByRole("button", { name: "Personal info" }));
     expect(marker()).toHaveAttribute("data-visible", "true");
     expect(index()).toBe("0");
+  });
+});
+
+describe("switching views in the shared workspace panel", () => {
+  it("starts a newly selected tab at the top of the panel", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    await user.click(screen.getByRole("button", { name: /^projects$/i }));
+    const panel = screen.getByRole("tabpanel");
+    // jsdom does no scrolling, so give the panel a scrollTop that remembers writes.
+    Object.defineProperty(panel, "scrollTop", { value: 0, writable: true });
+
+    panel.scrollTop = 300;
+    await user.click(screen.getByRole("button", { name: /contact/i }));
+    expect(panel.scrollTop).toBe(0);
+
+    panel.scrollTop = 120;
+    await user.click(screen.getByRole("tab", { name: "projects.tsx" }));
+    expect(panel.scrollTop).toBe(0);
+  });
+
+  it("moves focus to the new tab after the About Me 'Work Experience' button", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    await user.click(screen.getByRole("button", { name: /^about me$/i }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(screen.getByRole("tab", { name: "work-experience.tsx" })).toHaveFocus();
+
+    // A second visit, with the tab already open, does the same.
+    await user.click(screen.getByRole("tab", { name: "about-me.md" }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(screen.getByRole("tab", { name: "work-experience.tsx" })).toHaveFocus();
   });
 });

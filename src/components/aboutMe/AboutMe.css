@@ -143,6 +143,7 @@
 
 .about-me-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 16px;
 }
@@ -182,6 +183,40 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .about-me-cv:active {
+    scale: 0.97;
+  }
+}
+
+.about-me-work-exp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out);
+}
+
+.about-me-work-exp:hover {
+  background-color: var(--bg-hover);
+}
+
+.about-me-work-exp:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-me-work-exp:active {
     scale: 0.97;
   }
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import {
   ABOUT_ME_META,
   ABOUT_ME_SECTIONS,
@@ -15,7 +15,9 @@ import "./AboutMe.css";
 /** The garment technology years: the stitching that every companion has comes from them. */
 const GARMENT_SECTION_ID = "hutech-education";
 
-const AboutMe = () => {
+export type AboutMeProps = { onOpenWorkExperience?: () => void };
+
+const AboutMe = ({ onOpenWorkExperience }: AboutMeProps) => {
   const { ref, isNarrow } = useContainerNarrow<HTMLElement>();
   const { isInterested: isCvInterest, interestHandlers } = useInterest();
   const [isAtGarment, setIsAtGarment] = useState(false);
@@ -44,6 +46,16 @@ const AboutMe = () => {
             ))}
           </ul>
           <div className="about-me-actions">
+            {onOpenWorkExperience && (
+              <button
+                type="button"
+                className="about-me-work-exp"
+                onClick={onOpenWorkExperience}
+              >
+                {ABOUT_ME_META.workExperienceButtonLabel}
+                <FiArrowRight aria-hidden="true" />
+              </button>
+            )}
             <a
               className="about-me-cv"
               href={CV_PATH}

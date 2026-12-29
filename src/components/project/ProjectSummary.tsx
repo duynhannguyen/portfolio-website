@@ -17,6 +17,7 @@ const ProjectSummary = ({ project, headingLevel, onLiveInterest }: ProjectSummar
   // The companion comes to the Live Demo button and waves while the visitor considers it.
   const { isInterested, interestHandlers } = useInterest(onLiveInterest);
   const Heading = `h${headingLevel}` as const;
+  const FeaturesHeading = `h${headingLevel + 1}` as "h3" | "h4";
 
   return (
     <div className="project-summary" data-heading-level={headingLevel}>
@@ -57,6 +58,18 @@ const ProjectSummary = ({ project, headingLevel, onLiveInterest }: ProjectSummar
         </a>
         {isInterested && <Companion mood="wave" className="project-summary__companion" />}
       </div>
+      {project.keyFeatures && (
+        <div className="project-summary__features">
+          <FeaturesHeading className="project-summary__features-title">
+            {PROJECTS_COPY.featuresTitle}
+          </FeaturesHeading>
+          <ul aria-label={PROJECTS_COPY.featuresAriaLabel(title)}>
+            {project.keyFeatures.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

@@ -90,7 +90,12 @@ export const CONTACT_PREVIEW_DATE_FORMAT = {
   options: { weekday: "short", day: "numeric", month: "short" },
 } as const satisfies { locale: string; options: Intl.DateTimeFormatOptions };
 
-export type TabFileKey = "welcome" | "about-me" | "projects" | "contact";
+export type TabFileKey =
+  | "welcome"
+  | "about-me"
+  | "work-experience"
+  | "projects"
+  | "contact";
 export type TabLanguage = "TSX" | "MD" | "TS";
 
 export type WorkspaceFileMeta = {
@@ -111,6 +116,12 @@ export const WORKSPACE_FILES: Record<TabFileKey, WorkspaceFileMeta> = {
     key: "about-me",
     filename: "about-me.md",
     language: "MD",
+    sidebarSection: "Personal info",
+  },
+  "work-experience": {
+    key: "work-experience",
+    filename: "work-experience.tsx",
+    language: "TSX",
     sidebarSection: "Personal info",
   },
   projects: {
@@ -164,6 +175,8 @@ export const IDE_CHROME_COPY = {
 
 export const PROJECTS_COPY = {
   liveDemoLabel: "Live Demo",
+  featuresTitle: "Key features",
+  featuresAriaLabel: (title: string) => `${title} key features`,
   sourceLabel: "Source",
   filterClearLabel: "Clear",
   filterCountLabel: (count: number) =>
@@ -201,7 +214,11 @@ export const PROJECTS_PEEK_TAG_LIMIT = 3;
  */
 export const TECH_NAMES = {
   react: "React",
+  react19: "React 19",
+  react18: "React 18",
   nextjs: "Next.js",
+  nextjs15: "Next.js 15",
+  nextjsSsrIsr: "Next.js (SSR/ISR)",
   typescript: "TypeScript",
   javascript: "JavaScript",
   html: "HTML",
@@ -211,18 +228,45 @@ export const TECH_NAMES = {
   antDesign: "Ant Design",
   redux: "Redux",
   reduxToolkit: "Redux Toolkit",
+  zustand: "Zustand",
+  reactHookForm: "React Hook Form",
+  zod: "Zod",
+  capacitor: "Capacitor",
+  jest: "Jest",
+  cypress: "Cypress",
+  playwright: "Playwright",
   express: "Express.js",
   nestjs: "NestJS",
+  passport: "Passport",
+  casl: "CASL",
+  nextI18next: "next-i18next",
+  typeorm: "TypeORM",
   postgres: "PostgreSQL",
+  postgres17: "PostgreSQL 17",
+  supabase: "Supabase",
   mongodb: "MongoDB",
+  mysql: "MySQL",
   socketio: "Socket.IO",
   stripe: "Stripe",
+  rust: "Rust",
+  php: "PHP",
+  xsolla: "Xsolla",
+  unity6: "Unity 6",
+  csharp: "C#",
+  lua: "Lua",
+  java: "Java",
+  netty: "Netty",
+  redis: "Redis",
+  protobuf: "Protobuf",
+  go: "Go",
+  vue: "Vue",
+  docker: "Docker",
 } as const;
 
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
-  roleSubtitle: "Frontend → Full-Stack Developer · 1+ yr exp",
-  lead: "Building clean, responsive React & TypeScript interfaces, and growing into full-stack with NestJS & PostgreSQL.",
+  roleSubtitle: "Full-Stack Developer · nearly 2 yrs exp",
+  lead: "Building web apps with TypeScript, React, Next.js, NestJS & PostgreSQL, with a focus on clean interfaces and fast pages.",
   actions: {
     projects: "View Projects",
     about: "About Me",
@@ -236,8 +280,8 @@ export const WELCOME_COPY = {
 
 export const MY_LIFE_CODE_DATA = {
   name: "Nguyen Duy Nhan",
-  role: "Frontend → Full-Stack Developer",
-  experience: "1+ year",
+  role: "Full-Stack Developer",
+  experience: "nearly 2 years",
   location: "Ho Chi Minh City",
   coreStack: [
     TECH_NAMES.react,
@@ -261,35 +305,35 @@ export type AboutMeSection = {
 export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
   {
     id: "full-stack-focus",
-    heading: "Frontend → Full-Stack Development",
-    period: "1+ Year Experience",
+    heading: "What I Do Day to Day",
+    period: "Nearly 2 Years of Experience",
     summary:
-      "Focused on building clean, responsive web interfaces with React, TypeScript, Next.js, Tailwind CSS, Ant Design, and REST APIs, and now growing into full-stack work with NestJS and PostgreSQL. I take a proactive approach to writing reusable code, researching unfamiliar problems independently before asking for help, and collaborating with teammates to ship dependable products.",
+      "I work on both the frontend and the backend: React, Next.js, TypeScript, NestJS, and SQL or NoSQL databases. Most days I'm speeding up a slow page, fixing a form that's awkward on a phone, or chasing an API or database bug. I dig into those on my own first, then ask teammates if I'm still stuck.",
     highlights: [
-      "React & TypeScript",
-      "Next.js & Tailwind CSS",
-      "Reusable UI & REST APIs",
-      "Growing into NestJS & PostgreSQL",
+      "React, Next.js & TypeScript",
+      "NestJS & REST APIs",
+      "PostgreSQL, MongoDB & MySQL",
+      "UI Performance & Testing",
     ],
   },
   {
     id: "career-transition",
-    heading: "Career Transition into Software Engineering",
-    period: "Self-Driven Pivot",
+    heading: "Career Transition & MindX Certificate",
+    period: "2023 - 2024 · Full-Stack Web Development",
     summary:
-      "First encountered programming when a friend asked for help generating data. Discovering how much I enjoyed solving problems with code led me to research software engineering deeply, complete a formal programming course, and continue advancing from frontend toward full-stack development.",
+      "A friend once asked me to help generate some data, and that's how I started programming. I liked solving it with code so much that I changed careers. I earned the Full-Stack Web Development certificate at MindX Technology & Startup School, and now I ship production apps.",
     highlights: [
-      "Programming Course Graduate",
-      "Continuous Self-Learning",
+      "MindX Full-Stack Certificate",
+      "Self-Driven Learning",
       "Independent Debugging",
     ],
   },
   {
     id: "hutech-education",
     heading: "Ho Chi Minh City University of Technology (HUTECH)",
-    period: "2017 – 2021 · 1.5 Years Pattern Design",
+    period: "2017 - 2021 · 1.5 Years as a Pattern Designer",
     summary:
-      "Graduated in Garment Technology at Ho Chi Minh City University of Technology (HUTECH, 2017–2021) with a GPA of 3.02, then worked for 1.5 years as a Pattern Designer. That background trained structural precision, measurement discipline, and patience for detail that carry directly into frontend component architecture.",
+      "Before software, I studied Garment Technology at HUTECH (GPA 3.02) and spent a year and a half as a pattern designer. I still check small details twice, and a complicated layout doesn't scare me.",
     highlights: [
       "Major: Garment Technology",
       "GPA: 3.02",
@@ -301,7 +345,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
 export const ABOUT_ME_META = {
   title: "About Me",
   intro:
-    "Frontend Developer in Ho Chi Minh City moving into full-stack, bringing engineering precision and calm visual craft from React & TypeScript interfaces to NestJS & PostgreSQL backends.",
+    "I'm a full-stack developer in Ho Chi Minh City. For nearly 2 years I've built web apps with TypeScript, React, Next.js, NestJS and PostgreSQL. I care about pages that load fast and screens that are easy to use. I use AI tools too, but I check what they write, because shipping quickly isn't much use if the code breaks.",
   coreStackHeading: "Core Stack",
   coreStack: [
     TECH_NAMES.react,
@@ -310,12 +354,197 @@ export const ABOUT_ME_META = {
     TECH_NAMES.javascript,
     TECH_NAMES.tailwind,
     TECH_NAMES.scss,
-    TECH_NAMES.antDesign,
     TECH_NAMES.redux,
     TECH_NAMES.nestjs,
-    TECH_NAMES.express,
     TECH_NAMES.postgres,
     TECH_NAMES.mongodb,
+    TECH_NAMES.mysql,
+    TECH_NAMES.supabase,
   ],
   cvButtonLabel: "Download CV.pdf",
+  workExperienceButtonLabel: "Work Experience",
 } as const;
+
+export type WorkExperienceProject = {
+  readonly anchorId: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly teamSize: number;
+  readonly isInternMilestone?: boolean;
+  readonly stack: readonly string[];
+  readonly bullets: readonly string[];
+};
+
+export type WorkExperienceChapter = {
+  readonly id: string;
+  readonly role: string;
+  readonly period: string;
+  readonly isCurrent: boolean;
+  readonly projects: readonly WorkExperienceProject[];
+};
+
+export type WorkExperienceJumpItem = {
+  readonly label: string;
+  readonly targetId: string;
+};
+
+export const WORK_EXPERIENCE_META = {
+  title: "Work Experience",
+  intro:
+    "Additional projects and features I worked on at UniqTech that didn't fit on my one-page CV.",
+  company: "UniqTech",
+  location: "Ho Chi Minh City, Vietnam",
+  period: "Mar 2025 - Present",
+  jumpNavLabel: "Jump to project",
+  timelineAriaLabel: "Work history timeline",
+  railAriaLabel: "Career summary and project navigation",
+  teamSizeLabel: (size: number) => `Team size: ${size}`,
+  techStackAriaLabel: (projectTitle: string) => `${projectTitle} tech stack`,
+  cvButtonLabel: "Download CV.pdf",
+} as const;
+
+export const WORK_EXPERIENCE_JUMP_ITEMS: readonly WorkExperienceJumpItem[] = [
+  { label: "On Pitch Performance", targetId: "work-exp-opp" },
+  { label: "Spacetime", targetId: "work-exp-spacetime" },
+  { label: "Yuzunihon", targetId: "work-exp-yuzunihon" },
+  { label: "3rb.io", targetId: "work-exp-3rb-dev" },
+] as const;
+
+export const WORK_EXPERIENCE_CHAPTERS: readonly WorkExperienceChapter[] = [
+  {
+    id: "software-developer",
+    role: "Software Developer",
+    period: "Jun 2025 - Present",
+    isCurrent: true,
+    projects: [
+      {
+        anchorId: "work-exp-opp",
+        title: "On Pitch Performance (OPP)",
+        subtitle: "Platform for managing football clubs",
+        teamSize: 4,
+        stack: [
+          TECH_NAMES.nextjs15,
+          TECH_NAMES.react19,
+          TECH_NAMES.typescript,
+          TECH_NAMES.postgres17,
+          TECH_NAMES.supabase,
+          TECH_NAMES.rust,
+          TECH_NAMES.zustand,
+          TECH_NAMES.reactHookForm,
+          TECH_NAMES.zod,
+          TECH_NAMES.capacitor,
+          TECH_NAMES.jest,
+          TECH_NAMES.cypress,
+        ],
+        bullets: [
+          "Moved 40+ login, tactic board, and nutrition APIs from Supabase to a Rust backend on PostgreSQL 17. Kept the same response format, so the web app needed no changes.",
+          "Built season and training planners with draft saving, conflict checks, and unsaved-change warnings so coaches don't overwrite each other's edits.",
+          "Built the club calendar with day, week, month, and year views, invites, and RSVPs. Kept all dates in each club's own time zone.",
+          "Built club network invites and drag-and-drop boards for moving players between clubs. Grouped physical test saves instead of sending 100+ requests one by one.",
+          "Packaged the web app for Android with Capacitor, built a command-line tool to import users from Excel, and wrote a script to generate route and database docs from code.",
+        ],
+      },
+      {
+        anchorId: "work-exp-spacetime",
+        title: "Spacetime",
+        subtitle: "Mobile turn-based RPG (client & server)",
+        teamSize: 4,
+        stack: [
+          TECH_NAMES.unity6,
+          TECH_NAMES.csharp,
+          TECH_NAMES.lua,
+          TECH_NAMES.java,
+          TECH_NAMES.netty,
+          TECH_NAMES.mongodb,
+          TECH_NAMES.redis,
+          TECH_NAMES.protobuf,
+          TECH_NAMES.go,
+          TECH_NAMES.vue,
+          TECH_NAMES.docker,
+        ],
+        bullets: [
+          "Reduced mobile game download files by 90% (704 MB to 70 MB) by removing duplicate effect images. Added a Python check in CI to catch new duplicates.",
+          "Fixed battle bugs where the mobile app and Java server showed different winners. Synced skill timings and shared Lua battle rules across both sides.",
+          "Built a cross-server reward system in Java, MongoDB, and Redis so players on different servers receive event prizes once without duplicates.",
+          "Built an admin web tool in Go and Vue so staff can schedule and update in-game events live without restarting the game servers.",
+          "Created custom summon animations in Unity 6 and wrote Python scripts that add new character skins and check them before code is shared.",
+        ],
+      },
+      {
+        anchorId: "work-exp-yuzunihon",
+        title: "Yuzunihon",
+        subtitle: "JLPT Japanese learning site",
+        teamSize: 2,
+        stack: [
+          TECH_NAMES.nestjs,
+          TECH_NAMES.mongodb,
+          TECH_NAMES.nextjsSsrIsr,
+          TECH_NAMES.react18,
+          TECH_NAMES.reduxToolkit,
+          TECH_NAMES.passport,
+          TECH_NAMES.casl,
+          TECH_NAMES.nextI18next,
+          TECH_NAMES.jest,
+          TECH_NAMES.playwright,
+        ],
+        bullets: [
+          "Added quick Kanji and Vocabulary practice quizzes on lesson pages, an option for Vietnamese learners to hide English hints first, and search or filter controls saved in the URL.",
+          "Redesigned News and Blog pages to share the same layout, table of contents, and related posts. Updated the Japanese text tool to detect grammar points inside English articles.",
+          "Limited how fast people can like posts and comments. A password change now signs out other devices.",
+          "Made the site easier to use with a keyboard or screen reader, and translated legal and account pages into Vietnamese.",
+          "Suggested a local or international payment option (payOS or Paddle) based on where the visitor is.",
+        ],
+      },
+      {
+        anchorId: "work-exp-3rb-dev",
+        title: "3rb.io",
+        subtitle: "Browser multiplayer game",
+        teamSize: 2,
+        stack: [
+          TECH_NAMES.nestjs,
+          TECH_NAMES.typeorm,
+          TECH_NAMES.mysql,
+          TECH_NAMES.socketio,
+          TECH_NAMES.nextjs15,
+          TECH_NAMES.react19,
+          TECH_NAMES.zustand,
+          TECH_NAMES.reactHookForm,
+          TECH_NAMES.zod,
+          TECH_NAMES.tailwind,
+        ],
+        bullets: [
+          "Handled each player's quick logins, disconnects, and game mode switches one at a time to avoid data mix-ups.",
+          "Made the admin panel update only what changed instead of reloading the whole list.",
+          "Let players mute others just for themselves. When a moderator mutes someone, their earlier messages are removed from chat.",
+          "Kept players signed in without interruptions, and signed out the old session when an account logs in somewhere else.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "full-stack-intern",
+    role: "Full-Stack Developer Intern",
+    period: "Mar 2025 - Jun 2025",
+    isCurrent: false,
+    projects: [
+      {
+        anchorId: "work-exp-3rb-intern",
+        title: "3rb.io",
+        subtitle: "Browser multiplayer game",
+        teamSize: 2,
+        isInternMilestone: true,
+        stack: [
+          TECH_NAMES.react,
+          TECH_NAMES.javascript,
+          TECH_NAMES.php,
+          TECH_NAMES.mysql,
+          TECH_NAMES.xsolla,
+        ],
+        bullets: [
+          "Tracked each payment order in MySQL from start to finish, including refunds and canceled checkouts.",
+          "Synced VIP status across game servers for gold chat names and locked skin previews. Checkout looks for an active plan first to avoid double payments.",
+        ],
+      },
+    ],
+  },
+] as const;

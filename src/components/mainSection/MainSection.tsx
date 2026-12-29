@@ -1,4 +1,4 @@
-import { Key, useEffect, useMemo, useState } from "react";
+import { Key, useEffect, useMemo, useRef, useState } from "react";
 import AboutMe from "../aboutMe/AboutMe";
 import ContentSection from "../contentSection/ContentSection";
 import NavigateSection from "../navigateSection/NavigateSection";
@@ -13,11 +13,13 @@ import {
   projectList,
 } from "../../constants/constants";
 import WelcomePage from "../welcomePage/WelcomePage";
+import WorkExperience from "../workExperience/WorkExperience";
 import ContactForm from "../contactForm/ContactForm";
 import {
   OpenableFileKey,
   closeTab,
   getActiveFileKey,
+  getTabId,
   isTabFileKey,
   openOrFocusTab,
 } from "./workspaceTabs";
@@ -39,7 +41,10 @@ const VIEW_FILE: Record<string, OpenableFileKey | undefined> = {
   [mainPage.contact]: "contact",
 };
 
-const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
+const createWorkspaceTab = (
+  fileKey: OpenableFileKey,
+  onOpenWorkExperience: () => void
+): ChildrenType => {
   const { filename } = WORKSPACE_FILES[fileKey];
   switch (fileKey) {
     case "projects":
@@ -57,7 +62,14 @@ const createWorkspaceTab = (fileKey: OpenableFileKey): ChildrenType => {
       return {
         key: fileKey,
         title: filename,
-        component: <AboutMe />,
+        component: <AboutMe onOpenWorkExperience={onOpenWorkExperience} />,
+        isActive: true,
+      };
+    case "work-experience":
+      return {
+        key: fileKey,
+        title: filename,
+        component: <WorkExperience />,
         isActive: true,
       };
   }
@@ -106,7 +118,12 @@ const MainSection = ({
   };
 
   const openTabFor = (fileKey: OpenableFileKey) =>
-    setTabs((current) => openOrFocusTab(current, createWorkspaceTab(fileKey)));
+    setTabs((current) =>
+      openOrFocusTab(
+        current,
+        createWorkspaceTab(fileKey, handleOpenWorkExperience)
+      )
+    );
 
   /** Welcome actions: on narrow screens the sidebar is a drawer, so keep it closed. */
   const openWorkspaceFile = (fileKey: OpenableFileKey) => {
@@ -114,6 +131,20 @@ const MainSection = ({
     if (!isNarrowViewport()) {
       setFolderTitle(WORKSPACE_FILES[fileKey].sidebarSection);
     }
+  };
+
+  // The About Me button leaves the page with its tab; focus follows to the opened tab.
+  const tabToFocus = useRef<TabFileKey | null>(null);
+  useEffect(() => {
+    if (!tabToFocus.current) return;
+    document.getElementById(getTabId(tabToFocus.current))?.focus();
+    tabToFocus.current = null;
+  }, [tabs]);
+
+  // Stored inside the About Me tab, so it must only rely on state setters and refs.
+  const handleOpenWorkExperience = () => {
+    tabToFocus.current = "work-experience";
+    openWorkspaceFile("work-experience");
   };
 
   /** Explorer picks: the open drawer closes on narrow screens so the file is visible. */
@@ -132,9 +163,7 @@ const MainSection = ({
     setFolderTitle(title);
     const fileKey = VIEW_FILE[title];
     if (fileKey) {
-      setTabs((current) =>
-        openOrFocusTab(current, createWorkspaceTab(fileKey))
-      );
+      openTabFor(fileKey);
     }
   };
 

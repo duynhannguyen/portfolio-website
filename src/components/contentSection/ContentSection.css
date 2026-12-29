@@ -13,6 +13,8 @@
   /* Reserve the classic scrollbar's width so it appearing cannot change the measured
      width of the view root and flip a container-width layout back and forth. */
   scrollbar-gutter: stable;
+  /* Lets a view size its sticky parts to the pane height (cqh). */
+  container-type: size;
 }
 
 /* The view that has just been selected arrives softly; the one it replaces leaves at once.

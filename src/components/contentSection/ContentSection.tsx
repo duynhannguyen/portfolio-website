@@ -1,4 +1,4 @@
-import { Key } from "react";
+import { Key, useLayoutEffect, useRef } from "react";
 import { ChildrenType, projectList } from "../../constants/constants";
 import TabBar from "../tabBar/TabBar";
 import "./ContentSection.css";
@@ -24,6 +24,12 @@ const ContentSection = ({
 }: ContentSectionProps) => {
   const activeTab = tabs.find((tab) => tab.isActive);
 
+  // All tabs share this scroll container, so a newly selected one must start at the top.
+  const panelRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [activeTab?.key]);
+
   return (
     <div className="content-section-container">
       <TabBar
@@ -32,6 +38,7 @@ const ContentSection = ({
         onCloseTab={onCloseTab}
       />
       <div
+        ref={panelRef}
         className="content-section-wrap"
         role="tabpanel"
         id={WORKSPACE_PANEL_ID}

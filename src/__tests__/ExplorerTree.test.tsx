@@ -20,6 +20,7 @@ const renderTree = (selectedKeys: string[] = []) => {
 
 const folderRow = () => screen.getByRole("treeitem", { name: "bio" });
 const fileRow = () => screen.getByRole("treeitem", { name: "about-me.md" });
+const workExpRow = () => screen.getByRole("treeitem", { name: "work-experience.tsx" });
 
 describe("ExplorerTree semantics", () => {
   it("exposes a labelled tree whose folder is open and whose file sits one level in", () => {
@@ -30,14 +31,19 @@ describe("ExplorerTree semantics", () => {
     expect(folderRow()).toHaveAttribute("aria-level", "1");
     expect(folderRow()).not.toHaveAttribute("aria-selected");
     expect(fileRow()).toHaveAttribute("aria-level", "2");
-    expect(fileRow()).toHaveAttribute("aria-setsize", "1");
+    expect(fileRow()).toHaveAttribute("aria-setsize", "2");
     expect(fileRow()).toHaveAttribute("aria-posinset", "1");
     expect(fileRow()).not.toHaveAttribute("aria-expanded");
+    expect(workExpRow()).toHaveAttribute("aria-level", "2");
+    expect(workExpRow()).toHaveAttribute("aria-setsize", "2");
+    expect(workExpRow()).toHaveAttribute("aria-posinset", "2");
+    expect(workExpRow()).not.toHaveAttribute("aria-expanded");
   });
 
   it("marks only the file of the active tab as selected", () => {
     const { rerender, onActivateFile } = renderTree();
     expect(fileRow()).toHaveAttribute("aria-selected", "false");
+    expect(workExpRow()).toHaveAttribute("aria-selected", "false");
 
     rerender(
       <ExplorerTree
@@ -48,6 +54,7 @@ describe("ExplorerTree semantics", () => {
       />
     );
     expect(fileRow()).toHaveAttribute("aria-selected", "true");
+    expect(workExpRow()).toHaveAttribute("aria-selected", "false");
   });
 
   it("keeps a single tab stop: the first row, or the selected file once there is one", () => {
@@ -73,11 +80,13 @@ describe("ExplorerTree keyboard and pointer", () => {
     expect(folderRow()).toHaveAttribute("tabindex", "-1");
 
     await user.keyboard("{ArrowDown}");
+    expect(workExpRow()).toHaveFocus();
+    await user.keyboard("{ArrowUp}");
     expect(fileRow()).toHaveFocus();
     await user.keyboard("{ArrowUp}");
     expect(folderRow()).toHaveFocus();
     await user.keyboard("{End}");
-    expect(fileRow()).toHaveFocus();
+    expect(workExpRow()).toHaveFocus();
     await user.keyboard("{Home}");
     expect(folderRow()).toHaveFocus();
   });

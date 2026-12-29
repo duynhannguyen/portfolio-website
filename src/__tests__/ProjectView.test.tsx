@@ -422,3 +422,30 @@ describe("Project screenshots", () => {
     paths.forEach((path) => expect(path).toMatch(/\.webp$/));
   });
 });
+
+describe.each([
+  ["wide", WIDE],
+  ["narrow", NARROW],
+])("Project key features (%s layout)", (_layout, width) => {
+  it("lists the key features of the flagship projects under their own name", async () => {
+    await openProjects(userEvent.setup(), width);
+    // Shop & Go is the first project, so it is already selected or open.
+    const shopAndGo = projectList.find((project) => project.projectName === "Shop & Go")!;
+    const list = screen.getByRole("list", {
+      name: PROJECTS_COPY.featuresAriaLabel("Shop & Go"),
+    });
+    expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual(
+      shopAndGo.keyFeatures
+    );
+  });
+});
+
+describe("Project key features data", () => {
+  it("covers Shop & Go and Issue Tracker, and draws no empty block for the others", () => {
+    expect(
+      projectList.filter((project) => project.keyFeatures).map((project) => project.projectName)
+    ).toEqual(["Shop & Go", "Issue Tracker"]);
+    render(<Project myProjects={projectList.filter((p) => p.projectName === "Todo List")} />);
+    expect(screen.queryByText(PROJECTS_COPY.featuresTitle)).toBeNull();
+  });
+});

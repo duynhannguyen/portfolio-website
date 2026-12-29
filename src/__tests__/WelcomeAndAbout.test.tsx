@@ -9,11 +9,11 @@ import { installContainerWidth } from "../test/containerWidth";
 import { stubCollapseDuration } from "../test/transitionDuration";
 
 describe("WelcomePage first viewport & consolidated AboutMe", () => {
-  it("renders 1+ yr positioning, theme-aware myLife.ts code card, and opens tabs without duplicating existing tabs", async () => {
+  it("renders full-stack positioning, theme-aware myLife.ts code card, and opens tabs without duplicating existing tabs", async () => {
     const user = userEvent.setup();
     render(<MainSection />);
 
-    expect(screen.getByText(/frontend → full-stack developer · 1\+ yr exp/i)).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack Developer · nearly 2 yrs exp")).toBeInTheDocument();
     expect(screen.getByText(/myLife\.ts/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
 
@@ -59,15 +59,43 @@ describe("WelcomePage first viewport & consolidated AboutMe", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 
-  it("displays consolidated HUTECH education, career transition, and 1+ yr frontend summary in AboutMe", () => {
+  it("displays consolidated HUTECH education, career transition, and nearly 2 yr full-stack summary in AboutMe", () => {
     render(<AboutMe />);
     expect(screen.getByRole("heading", { name: /HUTECH/i })).toBeInTheDocument();
     expect(screen.getByText("GPA: 3.02")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /career transition/i })).toBeInTheDocument();
-    expect(screen.getByText(/1\+ year experience/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /MindX/i })).toBeInTheDocument();
+    expect(screen.getByText("Nearly 2 Years of Experience")).toBeInTheDocument();
     expect(screen.queryByText(/myLife_dark\.png/i)).not.toBeInTheDocument();
     expect(document.querySelector("img")).toBeNull();
     expect(screen.getByRole("link", { name: /download cv\.pdf/i })).toHaveAttribute("href", CV_PATH);
+  });
+
+  it("renders the Work Experience button only when a handler is given, and calls it on click", async () => {
+    const user = userEvent.setup();
+    const onOpenWorkExperience = vi.fn();
+    render(<AboutMe onOpenWorkExperience={onOpenWorkExperience} />);
+
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(onOpenWorkExperience).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens work-experience.tsx from AboutMe and focuses the existing tab on a second click", async () => {
+    const user = userEvent.setup();
+    render(<MainSection />);
+    const workTab = () => screen.getByRole("tab", { name: "work-experience.tsx" });
+
+    await user.click(screen.getByRole("button", { name: /^about me$/i }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(workTab()).toHaveAttribute("aria-selected", "true");
+    expect(
+      screen.getByText(/Additional projects and features I worked on at UniqTech/)
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "about-me.md" }));
+    await user.click(screen.getByRole("button", { name: "Work Experience" }));
+    expect(workTab()).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
   });
 
   describe("container layouts", () => {

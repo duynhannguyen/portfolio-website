@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import indexHtml from "../../index.html?raw";
 import { toFileName, toIdentifier } from "../components/project/projectDisplay";
 import {
   ABOUT_ME_META,
@@ -14,6 +15,9 @@ import {
   THEME_STORAGE_KEY,
   WELCOME_COPY,
   WORKSPACE_FILES,
+  WORK_EXPERIENCE_CHAPTERS,
+  WORK_EXPERIENCE_JUMP_ITEMS,
+  WORK_EXPERIENCE_META,
   fileList,
   projectList,
   techList,
@@ -34,7 +38,7 @@ describe("portfolio constants & consolidated IA", () => {
   it("removes empty Explorer folders and placeholder tabs while keeping all 10 projects", () => {
     expect(fileList.every((folder) => folder.children.length > 0)).toBe(true);
     const titles = fileList.flatMap((f) => f.children.map((c) => c.title));
-    expect(titles).toEqual(["about-me.md"]);
+    expect(titles).toEqual(["about-me.md", "work-experience.tsx"]);
     expect(projectList).toHaveLength(10);
     const names = techList.map((t) => t.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
@@ -124,4 +128,63 @@ describe("portfolio constants & consolidated IA", () => {
     expect(MY_LIFE_CODE_DATA.coreStack).toEqual(expect.arrayContaining(["NestJS", "PostgreSQL"]));
     expect(ABOUT_ME_SECTIONS.length).toBeGreaterThanOrEqual(3);
   });
+
+  it("defines work-experience.tsx below about-me.md with unique anchors, known stack tags, and non-CV plain copy", () => {
+    expect(WORKSPACE_FILES["work-experience"]).toEqual({
+      key: "work-experience",
+      filename: "work-experience.tsx",
+      language: "TSX",
+      sidebarSection: "Personal info",
+    });
+    expect(ABOUT_ME_META.workExperienceButtonLabel).toBe("Work Experience");
+    expect(WORK_EXPERIENCE_META.company).toBe("UniqTech");
+
+    const projects = WORK_EXPERIENCE_CHAPTERS.flatMap((chapter) => chapter.projects);
+    expect(projects.map((p) => p.anchorId)).toEqual([
+      "work-exp-opp",
+      "work-exp-spacetime",
+      "work-exp-yuzunihon",
+      "work-exp-3rb-dev",
+      "work-exp-3rb-intern",
+    ]);
+    expect(new Set(projects.map((p) => p.anchorId)).size).toBe(projects.length);
+
+    const anchorSet = new Set(projects.map((p) => p.anchorId));
+    for (const item of WORK_EXPERIENCE_JUMP_ITEMS) {
+      expect(anchorSet.has(item.targetId)).toBe(true);
+    }
+
+    const knownTech = new Set<string>(Object.values(TECH_NAMES));
+    for (const project of projects) {
+      expect(project.bullets.length).toBeGreaterThanOrEqual(2);
+      for (const tag of project.stack) expect(knownTech).toContain(tag);
+      for (const bullet of project.bullets) {
+        expect(bullet).not.toMatch(/[—\u201c\u201d]/);
+        expect(bullet).not.toMatch(/SECURITY DEFINER|look-alike kanji|54 KB/i);
+      }
+    }
+  });
+
+  it("positions the Welcome card and page head the way About Me does", () => {
+    expect(MY_LIFE_CODE_DATA.role).toBe("Full-Stack Developer");
+    expect(MY_LIFE_CODE_DATA.experience).toBe("nearly 2 years");
+    for (const text of [WELCOME_COPY.roleSubtitle, WELCOME_COPY.lead, indexHtml]) {
+      expect(text).not.toMatch(/1\+|growing into|Frontend →/i);
+    }
+    expect(indexHtml).toContain("Full-Stack Developer with nearly 2 years of experience");
+    expect(indexHtml).toContain("<title>Nguyen Duy Nhan — Full-Stack Developer Portfolio</title>");
+  });
+
+  it("keeps work-experience bullets short, plain, and free of CV repeats", () => {
+    const bullets = WORK_EXPERIENCE_CHAPTERS.flatMap((chapter) => chapter.projects).flatMap(
+      (project) => project.bullets
+    );
+    for (const bullet of bullets) {
+      expect(bullet.split(/\s+/).length).toBeLessThanOrEqual(30);
+      expect(bullet).not.toMatch(
+        /masked IP|special characters|wrong lesson|keyboard shortcut|moderation panel|Arabic|VIP skins|renewed early|chat mutes|token refresh|text encoding|pre-push|mode-change/i
+      );
+    }
+  });
 });
+
