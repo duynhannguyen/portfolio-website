@@ -143,6 +143,8 @@ export type ProjectData = {
   readonly slug: string;
   readonly projectImg: { readonly front: string; readonly back: string };
   readonly projectDescr: string;
+  /** Short statements of what the app does; only flagship projects have them. */
+  readonly keyFeatures?: readonly string[];
   readonly projectLink: { readonly gitHub: string; readonly live?: string };
   /** Spelled with TECH_NAMES, which the Projects filter matches against exactly. */
   readonly projectTag: readonly string[];
@@ -158,6 +160,14 @@ export const projectList: ProjectData[] = [
     },
     projectDescr:
       "E-commerce website built with Next.js and integrated with Stripe.",
+    keyFeatures: [
+      "The server prices every order from the database and rejects checkout if the total rose above what the shopper saw.",
+      "Checkout holds stock for 30 minutes in one transaction, and stock never drops below zero.",
+      "The Stripe webhook and the confirmation page can both settle an order, and it is marked paid only once.",
+      "Vietnamese search ignores accents and tolerates typos, using Postgres alone.",
+      "A role-protected admin area, where a stock edit never overwrites a newer count.",
+      "Sign-in with email, Google or GitHub, with optional two-factor codes for password logins.",
+    ],
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/Ecommerce-NextJS",
       live: "https://shopandgo-ecommerce.vercel.app/",
@@ -178,6 +188,14 @@ export const projectList: ProjectData[] = [
       back: "../issue-tracker-img/issue-tracker-img-back.webp",
     },
     projectDescr: "Manage and track project issues.",
+    keyFeatures: [
+      "Kanban board with drag and drop that moves the card before the server replies.",
+      "Live updates through a separate Socket.IO server that receives only IDs, never issue text.",
+      "Groups with owner and member roles, plus rate-limited email invitations.",
+      "Row-locked issue edits that keep a history entry for every changed field.",
+      "Search and filters kept in the URL, and bulk actions on up to 50 issues.",
+      "A terminal CLI and MCP server that sign in with expiring, revocable API tokens.",
+    ],
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/issue-tracker",
       live: "https://issue-tracker-rose.vercel.app/",

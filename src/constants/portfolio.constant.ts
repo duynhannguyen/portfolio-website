@@ -175,6 +175,8 @@ export const IDE_CHROME_COPY = {
 
 export const PROJECTS_COPY = {
   liveDemoLabel: "Live Demo",
+  featuresTitle: "Key features",
+  featuresAriaLabel: (title: string) => `${title} key features`,
   sourceLabel: "Source",
   filterClearLabel: "Clear",
   filterCountLabel: (count: number) =>
@@ -306,7 +308,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
     heading: "What I Do Day to Day",
     period: "Nearly 2 Years of Experience",
     summary:
-      "I work across the frontend and backend with React, Next.js, TypeScript, NestJS, and SQL or NoSQL databases. Most of my time goes into making pages feel quick, keeping forms and mobile screens easy to use, and digging into tricky API or database bugs on my own before asking teammates for help.",
+      "I work on both the frontend and the backend: React, Next.js, TypeScript, NestJS, and SQL or NoSQL databases. Most days I'm speeding up a slow page, fixing a form that's awkward on a phone, or chasing an API or database bug. I dig into those on my own first, then ask teammates if I'm still stuck.",
     highlights: [
       "React, Next.js & TypeScript",
       "NestJS & REST APIs",
@@ -319,7 +321,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
     heading: "Career Transition & MindX Certificate",
     period: "2023 - 2024 · Full-Stack Web Development",
     summary:
-      "I got into programming after a friend asked me for help generating data. I enjoyed solving problems with code enough to switch careers, complete the Full-Stack Web Development certificate at MindX Technology & Startup School, and move into shipping real production apps.",
+      "A friend once asked me to help generate some data, and that's how I started programming. I liked solving it with code so much that I changed careers. I earned the Full-Stack Web Development certificate at MindX Technology & Startup School, and now I ship production apps.",
     highlights: [
       "MindX Full-Stack Certificate",
       "Self-Driven Learning",
@@ -331,7 +333,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
     heading: "Ho Chi Minh City University of Technology (HUTECH)",
     period: "2017 - 2021 · 1.5 Years as a Pattern Designer",
     summary:
-      "Before software, I studied Garment Technology at HUTECH (GPA 3.02) and worked for a year and a half as a pattern designer. Making garment patterns taught me to measure carefully, check small details twice, and stay patient with complex layouts.",
+      "Before software, I studied Garment Technology at HUTECH (GPA 3.02) and spent a year and a half as a pattern designer. I still check small details twice, and a complicated layout doesn't scare me.",
     highlights: [
       "Major: Garment Technology",
       "GPA: 3.02",
@@ -343,7 +345,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
 export const ABOUT_ME_META = {
   title: "About Me",
   intro:
-    "I'm a full-stack developer in Ho Chi Minh City with nearly 2 years of experience building web apps with TypeScript, React, Next.js, NestJS, and PostgreSQL. I focus on clean interfaces, fast page loads, and using AI tools carefully to write reliable software instead of just rushing code out.",
+    "I'm a full-stack developer in Ho Chi Minh City. For nearly 2 years I've built web apps with TypeScript, React, Next.js, NestJS and PostgreSQL. I care about pages that load fast and screens that are easy to use. I use AI tools too, but I check what they write, because shipping quickly isn't much use if the code breaks.",
   coreStackHeading: "Core Stack",
   coreStack: [
     TECH_NAMES.react,

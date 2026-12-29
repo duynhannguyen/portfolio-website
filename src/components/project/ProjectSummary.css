@@ -72,6 +72,29 @@
   outline-offset: 2px;
 }
 
+.project-summary__features-title {
+  margin: 4px 0 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.project-summary__features ul {
+  max-width: 65ch;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.project-summary__features li + li {
+  margin-top: 4px;
+}
+
+.project-summary__features li::marker {
+  color: var(--accent-text);
+}
+
 /* As tall as the buttons, so its arrival moves nothing. */
 .project-summary__companion {
   flex: none;
