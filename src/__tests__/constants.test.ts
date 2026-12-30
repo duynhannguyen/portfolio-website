@@ -172,13 +172,13 @@ describe("portfolio constants & consolidated IA", () => {
   });
 
   it("positions the Welcome card and page head the way About Me does", () => {
-    expect(MY_LIFE_CODE_DATA.role).toBe("Full-Stack Developer");
+    expect(MY_LIFE_CODE_DATA.role).toBe("Junior Full-Stack Web Developer");
     expect(MY_LIFE_CODE_DATA.experience).toBe("nearly 2 years");
     for (const text of [WELCOME_COPY.roleSubtitle, WELCOME_COPY.lead, indexHtml]) {
       expect(text).not.toMatch(/1\+|growing into|Frontend →/i);
     }
-    expect(indexHtml).toContain("Full-Stack Developer with nearly 2 years of experience");
-    expect(indexHtml).toContain("<title>Nguyen Duy Nhan — Full-Stack Developer Portfolio</title>");
+    expect(indexHtml).toContain("Junior Full-Stack Web Developer with nearly 2 years of experience");
+    expect(indexHtml).toContain("<title>Nguyen Duy Nhan — Junior Full-Stack Web Developer Portfolio</title>");
   });
 
   it("keeps work-experience bullets short, plain, and free of CV repeats", () => {

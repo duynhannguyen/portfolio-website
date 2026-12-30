@@ -29,3 +29,19 @@
   width: max-content;
   min-width: 100%;
 }
+
+/* A phone has room for the longest line (the role) only with a tighter gutter and smaller text. */
+@media (max-width: 480px) {
+  .code-card-body {
+    font-size: 0.75rem;
+  }
+
+  .code-card-body .code-line {
+    padding-right: 8px;
+  }
+
+  .code-card-body .code-line-number {
+    flex-basis: 2ch;
+    padding: 0 8px;
+  }
+}

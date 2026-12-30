@@ -266,7 +266,7 @@ export const TECH_NAMES = {
 
 export const WELCOME_COPY = {
   name: "Nguyen Duy Nhan",
-  roleSubtitle: "Full-Stack Developer · nearly 2 yrs exp",
+  roleSubtitle: "Junior Full-Stack Web Developer · nearly 2 yrs exp",
   lead: "Building web apps with TypeScript, React, Next.js, NestJS & PostgreSQL, with a focus on clean interfaces and fast pages.",
   actions: {
     projects: "View Projects",
@@ -281,7 +281,7 @@ export const WELCOME_COPY = {
 
 export const MY_LIFE_CODE_DATA = {
   name: "Nguyen Duy Nhan",
-  role: "Full-Stack Developer",
+  role: "Junior Full-Stack Web Developer",
   experience: "nearly 2 years",
   location: "Ho Chi Minh City",
   coreStack: [
@@ -346,7 +346,7 @@ export const ABOUT_ME_SECTIONS: readonly AboutMeSection[] = [
 export const ABOUT_ME_META = {
   title: "About Me",
   intro:
-    "I'm a full-stack developer in Ho Chi Minh City. For nearly 2 years I've built web apps with TypeScript, React, Next.js, NestJS and PostgreSQL. I care about pages that load fast and screens that are easy to use. I use AI tools too, but I check what they write, because shipping quickly isn't much use if the code breaks.",
+    "I'm a full-stack web developer in Ho Chi Minh City. For nearly 2 years I've built web apps with TypeScript, React, Next.js, NestJS and PostgreSQL. I care about pages that load fast and screens that are easy to use. I use AI tools too, but I check what they write, because shipping quickly isn't much use if the code breaks.",
   coreStackHeading: "Core Stack",
   coreStack: [
     TECH_NAMES.react,
