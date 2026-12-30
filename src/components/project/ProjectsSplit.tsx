@@ -12,9 +12,6 @@ import {
 } from "./projectDisplay";
 import "./ProjectsSplit.css";
 
-type Shot = "front" | "back";
-const SHOTS: readonly Shot[] = ["front", "back"];
-
 type ProjectsSplitProps = {
   projects: ProjectItem[];
   /** Name of the selected project; the first project is shown when it is not in `projects`. */
@@ -25,10 +22,10 @@ type ProjectsSplitProps = {
 const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps) => {
   const selected =
     projects.find((project) => project.projectName === selectedName) ?? projects[0];
-  // The thumbnail choice belongs to one project: a different selection starts on "front".
-  const [shotChoice, setShotChoice] = useState<{ name: string; shot: Shot }>({
+  // The thumbnail choice belongs to one project: a different selection starts on the first one.
+  const [shotChoice, setShotChoice] = useState<{ name: string; shot: number }>({
     name: selected?.projectName ?? "",
-    shot: "front",
+    shot: 0,
   });
   const [isInviting, setIsInviting] = useState(false);
   // The text under the screenshot fades in whenever a different project is selected, but
@@ -40,7 +37,8 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
     setIsInviting(false);
   }
   if (!selected) return null;
-  const shot = shotChoice.name === selected.projectName ? shotChoice.shot : "front";
+  const shot = shotChoice.name === selected.projectName ? shotChoice.shot : 0;
+  const { src, caption } = selected.projectShots[shot];
 
   const title = selected.projectName;
   const host = selected.projectLink.live
@@ -100,24 +98,26 @@ const ProjectsSplit = ({ projects, selectedName, onSelect }: ProjectsSplitProps)
               <div className="projects-split__screen">
                 {/* The visible preview loads eagerly; only the thumbnails below defer. */}
                 <FadeImage
-                  src={selected.projectImg[shot]}
+                  src={src}
                   alt={PROJECTS_COPY.screenshotAlt(title)}
                 />
               </div>
             </div>
           </div>
 
+          {caption && <p className="projects-split__caption">{caption}</p>}
+
           <div className="projects-split__thumbs">
-            {SHOTS.map((key, index) => (
+            {selected.projectShots.map((item, index) => (
               <button
-                key={key}
+                key={item.src}
                 type="button"
                 className="projects-split__thumb"
-                aria-pressed={shot === key}
-                aria-label={PROJECTS_COPY.thumbnailAriaLabel(title, index + 1)}
-                onClick={() => setShotChoice({ name: selected.projectName, shot: key })}
+                aria-pressed={shot === index}
+                aria-label={PROJECTS_COPY.thumbnailAriaLabel(title, index + 1, item.caption)}
+                onClick={() => setShotChoice({ name: selected.projectName, shot: index })}
               >
-                <FadeImage src={selected.projectImg[key]} alt="" loading="lazy" />
+                <FadeImage src={item.src} alt="" loading="lazy" />
               </button>
             ))}
           </div>

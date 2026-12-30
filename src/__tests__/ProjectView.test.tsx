@@ -47,7 +47,7 @@ describe.each([
     await openProjects(user, containerWidth);
 
     fireEvent(window, new Event("load"));
-    expect(screen.getAllByText(/Shop & Go/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Gấp Trang Bookshop/).length).toBeGreaterThan(0);
     expect(screen.getAllByText("Stripe").length).toBeGreaterThan(0);
   });
 
@@ -63,7 +63,7 @@ describe.each([
       screen.queryByRole("navigation", { name: PROJECTS_COPY.listLabel }),
     ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /clear filters/i }));
-    expect(projectCount()).toBe(10);
+    expect(projectCount()).toBe(12);
   });
 
   it("resets the sidebar checkboxes and list from the sidebar Clear button", async () => {
@@ -72,11 +72,11 @@ describe.each([
 
     await user.click(screen.getByLabelText("MongoDB"));
     expect(screen.getByLabelText("MongoDB")).toBeChecked();
-    expect(projectCount()).toBeLessThan(10);
+    expect(projectCount()).toBeLessThan(12);
 
     await user.click(screen.getByRole("button", { name: /^clear/i }));
     expect(screen.getByLabelText("MongoDB")).not.toBeChecked();
-    expect(projectCount()).toBe(10);
+    expect(projectCount()).toBe(12);
     expect(screen.queryByRole("button", { name: /^clear/i })).not.toBeInTheDocument();
   });
 
@@ -94,13 +94,13 @@ describe.each([
     const user = userEvent.setup();
     await openProjects(user, containerWidth);
 
-    expect(screen.getByAltText("Shop & Go screenshot")).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "Shop & Go tech stack" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Live Demo: Shop & Go" })).toHaveAttribute(
+    expect(screen.getByAltText("Gấp Trang Bookshop screenshot")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Gấp Trang Bookshop tech stack" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Live Demo: Gấp Trang Bookshop" })).toHaveAttribute(
       "rel",
       "noopener noreferrer",
     );
-    expect(screen.getByRole("link", { name: "Source code: Shop & Go" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source code: Gấp Trang Bookshop" })).toBeInTheDocument();
     expect(PROJECTS_COPY.sourceAriaLabel("X")).toBe("Source code: X");
 
     await user.click(screen.getByLabelText("MongoDB"));
@@ -110,12 +110,12 @@ describe.each([
 });
 
 describe("Projects wide layout (split pane)", () => {
-  it("lists 10 files, shows one detail, and switches the selection", async () => {
+  it("lists 12 files, shows one detail, and switches the selection", async () => {
     const user = userEvent.setup();
     await openProjects(user, WIDE);
 
-    expect(fileButtons()).toHaveLength(10);
-    expect(screen.getByRole("button", { name: "shopandgo.tsx" })).toHaveAttribute(
+    expect(fileButtons()).toHaveLength(12);
+    expect(screen.getByRole("button", { name: "gap-trang.tsx" })).toHaveAttribute(
       "aria-current",
       "true",
     );
@@ -125,7 +125,7 @@ describe("Projects wide layout (split pane)", () => {
       "aria-current",
       "true",
     );
-    expect(screen.getByRole("button", { name: "shopandgo.tsx" })).not.toHaveAttribute(
+    expect(screen.getByRole("button", { name: "gap-trang.tsx" })).not.toHaveAttribute(
       "aria-current",
     );
     expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
@@ -136,33 +136,52 @@ describe("Projects wide layout (split pane)", () => {
     const user = userEvent.setup();
     await openProjects(user, WIDE);
 
-    expect(screen.getByText("shopandgo.tsx", { selector: "strong" })).toBeInTheDocument();
+    expect(screen.getByText("gap-trang.tsx", { selector: "strong" })).toBeInTheDocument();
     expect(
       screen.getByText("shopandgo-ecommerce.vercel.app", { selector: ".projects-split__url" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("shopandgo", { selector: ".project-code__name" })).toBeInTheDocument();
+    expect(screen.getByText("gapTrang", { selector: ".project-code__name" })).toBeInTheDocument();
     expect(screen.getByText(/live:/)).toBeInTheDocument();
   });
 
-  it("switches the large screenshot with the two thumbnail buttons", async () => {
+  it("shows a project without a live site with its file name and no Live Demo link", async () => {
     const user = userEvent.setup();
     await openProjects(user, WIDE);
 
-    const first = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shop & Go", 1) });
-    const second = screen.getByRole("button", { name: PROJECTS_COPY.thumbnailAriaLabel("Shop & Go", 2) });
+    await user.click(screen.getByRole("button", { name: "code-flows.tsx" }));
+    expect(
+      screen.getByText("code-flows.tsx", { selector: ".projects-split__url" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /live demo/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: PROJECTS_COPY.sourceAriaLabel("Code Flows") }),
+    ).toHaveAttribute("href", "https://github.com/duynhannguyen/code-flows");
+    expect(screen.queryByText(/live:/)).not.toBeInTheDocument();
+  });
+
+  it("switches the large screenshot and its caption with the thumbnail buttons", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+
+    const [shot1, shot2] = projectList[0].projectShots;
+    const first = screen.getByRole("button", { name: `Gấp Trang Bookshop, view 1: ${shot1.caption}` });
+    const second = screen.getByRole("button", { name: `Gấp Trang Bookshop, view 2: ${shot2.caption}` });
+    expect(screen.getByText(shot1.caption!)).toBeInTheDocument();
     expect(first).toHaveAttribute("aria-pressed", "true");
     expect(second).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByAltText("Shop & Go screenshot")).toHaveAttribute(
+    expect(screen.getByAltText("Gấp Trang Bookshop screenshot")).toHaveAttribute(
       "src",
-      expect.stringContaining("front"),
+      shot1.src,
     );
 
     await user.click(second);
+    expect(screen.getByText(shot2.caption!)).toBeInTheDocument();
+    expect(screen.queryByText(shot1.caption!)).not.toBeInTheDocument();
     expect(second).toHaveAttribute("aria-pressed", "true");
     expect(first).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByAltText("Shop & Go screenshot")).toHaveAttribute(
+    expect(screen.getByAltText("Gấp Trang Bookshop screenshot")).toHaveAttribute(
       "src",
-      expect.stringContaining("back"),
+      shot2.src,
     );
   });
 
@@ -170,13 +189,13 @@ describe("Projects wide layout (split pane)", () => {
     const user = userEvent.setup();
     await openProjects(user, WIDE);
 
-    const main = screen.getByAltText("Shop & Go screenshot");
+    const main = screen.getByAltText("Gấp Trang Bookshop screenshot");
     expect(main).not.toHaveAttribute("loading");
     expect(main).toHaveAttribute("decoding", "async");
     const thumbs = screen
-      .getAllByRole("button", { name: /Shop & Go, view/ })
+      .getAllByRole("button", { name: /Gấp Trang Bookshop, view/ })
       .map((button) => within(button).getByRole("presentation"));
-    expect(thumbs).toHaveLength(2);
+    expect(thumbs).toHaveLength(projectList[0].projectShots.length);
     thumbs.forEach((thumb) => {
       expect(thumb).toHaveAttribute("loading", "lazy");
       expect(thumb).toHaveAttribute("decoding", "async");
@@ -192,13 +211,13 @@ describe("Projects wide layout (split pane)", () => {
 
     const files = fileButtons();
     expect(files.length).toBeGreaterThan(0);
-    expect(files.length).toBeLessThan(10);
+    expect(files.length).toBeLessThan(12);
     expect(screen.queryByRole("button", { name: "weather-app.tsx" })).not.toBeInTheDocument();
     expect(files[0]).toHaveAttribute("aria-current", "true");
     expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
 
     await user.click(screen.getByRole("button", { name: /^clear/i }));
-    expect(fileButtons()).toHaveLength(10);
+    expect(fileButtons()).toHaveLength(12);
     expect(screen.getAllByRole("button", { current: true })).toHaveLength(1);
   });
 });
@@ -216,11 +235,11 @@ describe("Projects narrow layout (peek list)", () => {
         .queryAllByRole("button", { expanded: true })
         .filter((button) => /\.tsx/.test(button.textContent ?? ""));
     expect(projectRows()).toHaveLength(1);
-    expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "true");
+    expect(rowByName("gap-trang.tsx")).toHaveAttribute("aria-expanded", "true");
     expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
 
     await user.click(rowByName("issue-tracker.tsx"));
-    expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "false");
+    expect(rowByName("gap-trang.tsx")).toHaveAttribute("aria-expanded", "false");
     expect(rowByName("issue-tracker.tsx")).toHaveAttribute("aria-expanded", "true");
     expect(rowByName("issue-tracker.tsx")).toHaveFocus();
     expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
@@ -236,29 +255,31 @@ describe("Projects narrow layout (peek list)", () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    const row = rowByName("shopandgo.tsx");
-    const peek = screen.getByRole("region", { name: "Shop & Go" });
+    const row = rowByName("gap-trang.tsx");
+    const peek = screen.getByRole("region", { name: "Gấp Trang Bookshop" });
     expect(row).toHaveAttribute("aria-controls", peek.id);
     expect(rowByName("issue-tracker.tsx")).not.toHaveAttribute("aria-controls");
-    expect(within(peek).getByRole("heading", { level: 2, name: "Shop & Go" })).toBeInTheDocument();
+    expect(within(peek).getByRole("heading", { level: 2, name: "Gấp Trang Bookshop" })).toBeInTheDocument();
     const heading = within(peek).getByRole("heading", { level: 2 });
-    const shot = within(peek).getByRole("img", { name: "Shop & Go screenshot" });
+    const shot = within(peek).getByRole("img", { name: "Gấp Trang Bookshop screenshot" });
     expect(
       heading.compareDocumentPosition(shot) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    // Two thumbnails, like the wide layout, instead of two full-size screenshots.
-    expect(within(peek).getAllByRole("button", { name: /^Shop & Go, view \d$/ })).toHaveLength(2);
+    // One thumbnail per screenshot, like the wide layout, instead of full-size screenshots.
+    expect(within(peek).getAllByRole("button", { name: /^Gấp Trang Bookshop, view \d/ })).toHaveLength(
+      projectList[0].projectShots.length,
+    );
   });
 
   it("loads the preview of the open peek eagerly and defers the thumbnails", async () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    const peek = screen.getByRole("region", { name: "Shop & Go" });
-    const preview = within(peek).getByRole("img", { name: "Shop & Go screenshot" });
+    const peek = screen.getByRole("region", { name: "Gấp Trang Bookshop" });
+    const preview = within(peek).getByRole("img", { name: "Gấp Trang Bookshop screenshot" });
     expect(preview).not.toHaveAttribute("loading");
     const thumbs = within(peek)
-      .getAllByRole("button", { name: /^Shop & Go, view \d$/ })
+      .getAllByRole("button", { name: /^Gấp Trang Bookshop, view \d/ })
       .map((button) => button.querySelector("img"));
     for (const thumb of thumbs) {
       expect(thumb).toHaveAttribute("loading", "lazy");
@@ -270,22 +291,22 @@ describe("Projects narrow layout (peek list)", () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    const peek = screen.getByRole("region", { name: "Shop & Go" });
-    const shopAndGo = projectList.find((project) => project.projectName === "Shop & Go")!;
-    await user.click(within(peek).getByRole("button", { name: "Shop & Go, view 2" }));
-    expect(within(peek).getByAltText("Shop & Go screenshot")).toHaveAttribute(
+    const peek = screen.getByRole("region", { name: "Gấp Trang Bookshop" });
+    const gapTrang = projectList.find((project) => project.projectName === "Gấp Trang Bookshop")!;
+    await user.click(within(peek).getByRole("button", { name: /^Gấp Trang Bookshop, view 2/ }));
+    expect(within(peek).getByAltText("Gấp Trang Bookshop screenshot")).toHaveAttribute(
       "src",
-      shopAndGo.projectImg.back,
+      gapTrang.projectShots[1].src,
     );
 
     const enlarge = within(peek).getByRole("button", {
-      name: PROJECTS_COPY.enlargeLabel("Shop & Go"),
+      name: PROJECTS_COPY.enlargeLabel("Gấp Trang Bookshop"),
     });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await user.click(enlarge);
 
-    const dialog = screen.getByRole("dialog", { name: "Shop & Go screenshot" });
-    expect(within(dialog).getByRole("img")).toHaveAttribute("src", shopAndGo.projectImg.back);
+    const dialog = screen.getByRole("dialog", { name: "Gấp Trang Bookshop screenshot" });
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", gapTrang.projectShots[1].src);
 
     await user.click(within(dialog).getByRole("button", { name: PROJECTS_COPY.closeImageLabel }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -295,8 +316,8 @@ describe("Projects narrow layout (peek list)", () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    // Shop & Go has 5 tags -> 3 shown, "+2"
-    expect(within(rowByName("shopandgo.tsx")).getByText("+2")).toBeInTheDocument();
+    // Gấp Trang Bookshop has 5 tags -> 3 shown, "+2"
+    expect(within(rowByName("gap-trang.tsx")).getByText("+2")).toBeInTheDocument();
   });
 
   it("keeps the project selected in the wide layout open after resizing to narrow", async () => {
@@ -307,7 +328,7 @@ describe("Projects narrow layout (peek list)", () => {
     width?.setWidth(NARROW);
 
     expect(rowByName("weather-app.tsx")).toHaveAttribute("aria-expanded", "true");
-    expect(rowByName("shopandgo.tsx")).toHaveAttribute("aria-expanded", "false");
+    expect(rowByName("gap-trang.tsx")).toHaveAttribute("aria-expanded", "false");
 
     width?.setWidth(WIDE);
     expect(screen.getByRole("button", { name: "weather-app.tsx" })).toHaveAttribute(
@@ -358,7 +379,7 @@ describe("Projects effective selection is shared by both layouts", () => {
     const user = userEvent.setup();
     await openProjects(user, NARROW);
 
-    await user.click(rowByName("shopandgo.tsx"));
+    await user.click(rowByName("gap-trang.tsx"));
     expect(openRows()).toHaveLength(0);
     await user.click(screen.getByLabelText("HTML"));
     expect(openRows()).toHaveLength(0);
@@ -373,12 +394,12 @@ describe("Projects effective selection is shared by both layouts", () => {
     await openProjects(user, WIDE);
 
     const thumb = (view: number) =>
-      screen.getByRole("button", { name: new RegExp(`view ${view}$`) });
+      screen.getByRole("button", { name: new RegExp(`view ${view}\\b`) });
     await user.click(thumb(2));
     expect(thumb(2)).toHaveAttribute("aria-pressed", "true");
 
     await user.click(screen.getByLabelText("HTML"));
-    expect(screen.queryByRole("button", { name: "shopandgo.tsx" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "gap-trang.tsx" })).not.toBeInTheDocument();
     expect(thumb(1)).toHaveAttribute("aria-pressed", "true");
     expect(thumb(2)).toHaveAttribute("aria-pressed", "false");
   });
@@ -391,12 +412,12 @@ describe("Projects mounted with a filter that matches nothing", () => {
     expect(screen.getByText(/no projects match/i)).toBeInTheDocument();
 
     rerender(<Project myProjects={projectList} />);
-    expect(screen.getByRole("button", { name: /^shopandgo\.tsx/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /^gap-trang\.tsx/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
     expect(screen.getAllByRole("link", { name: /live demo/i })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: "Source code: Shop & Go" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source code: Gấp Trang Bookshop" })).toBeInTheDocument();
   });
 });
 
@@ -416,10 +437,16 @@ describe("Projects empty state keeps a measurable root", () => {
 });
 
 describe("Project screenshots", () => {
-  it("points every front and back image at a WebP file", () => {
-    const paths = projectList.flatMap((project) => [project.projectImg.front, project.projectImg.back]);
-    expect(paths).toHaveLength(20);
-    paths.forEach((path) => expect(path).toMatch(/\.webp$/));
+  it("gives every project two or more WebP files, with a caption on all of them or on none", () => {
+    for (const { projectShots } of projectList) {
+      expect(projectShots.length).toBeGreaterThanOrEqual(2);
+      projectShots.forEach(({ src }) => expect(src).toMatch(/\.webp$/));
+      expect([0, projectShots.length]).toContain(projectShots.filter((shot) => shot.caption).length);
+    }
+    const paths = projectList.flatMap((project) => project.projectShots.map((shot) => shot.src));
+    expect(new Set(paths).size).toBe(paths.length);
+    const files = Object.keys(import.meta.glob("/public/**/*.webp"));
+    paths.forEach((path) => expect(files).toContain(path.replace("..", "/public")));
   });
 });
 
@@ -429,22 +456,22 @@ describe.each([
 ])("Project key features (%s layout)", (_layout, width) => {
   it("lists the key features of the flagship projects under their own name", async () => {
     await openProjects(userEvent.setup(), width);
-    // Shop & Go is the first project, so it is already selected or open.
-    const shopAndGo = projectList.find((project) => project.projectName === "Shop & Go")!;
+    // Gấp Trang Bookshop is the first project, so it is already selected or open.
+    const gapTrang = projectList.find((project) => project.projectName === "Gấp Trang Bookshop")!;
     const list = screen.getByRole("list", {
-      name: PROJECTS_COPY.featuresAriaLabel("Shop & Go"),
+      name: PROJECTS_COPY.featuresAriaLabel("Gấp Trang Bookshop"),
     });
     expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-      shopAndGo.keyFeatures
+      gapTrang.keyFeatures
     );
   });
 });
 
 describe("Project key features data", () => {
-  it("covers Shop & Go and Issue Tracker, and draws no empty block for the others", () => {
+  it("covers the flagship projects and the developer tools, and draws no empty block for the others", () => {
     expect(
       projectList.filter((project) => project.keyFeatures).map((project) => project.projectName)
-    ).toEqual(["Shop & Go", "Issue Tracker"]);
+    ).toEqual(["Gấp Trang Bookshop", "Issue Tracker", "Code Flows", "Quick Notes"]);
     render(<Project myProjects={projectList.filter((p) => p.projectName === "Todo List")} />);
     expect(screen.queryByText(PROJECTS_COPY.featuresTitle)).toBeNull();
   });

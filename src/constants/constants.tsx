@@ -136,12 +136,19 @@ export const iconList = [
   },
 ];
 
+export type ProjectShot = {
+  readonly src: string;
+  /** What the screenshot shows. Give it to every screenshot of a project or to none. */
+  readonly caption?: string;
+};
+
 export type ProjectData = {
   /** Display title. */
   readonly projectName: string;
-  /** Stable file stem behind `<slug>.tsx` and the snippet identifier; never derived from the title. */
+  /** File stem behind `<slug>.tsx` and the snippet identifier; never derived from the title. */
   readonly slug: string;
-  readonly projectImg: { readonly front: string; readonly back: string };
+  /** Screenshots in the order of the thumbnails; the first one is shown at start. */
+  readonly projectShots: readonly [ProjectShot, ...ProjectShot[]];
   readonly projectDescr: string;
   /** Short statements of what the app does; only flagship projects have them. */
   readonly keyFeatures?: readonly string[];
@@ -152,14 +159,36 @@ export type ProjectData = {
 
 export const projectList: ProjectData[] = [
   {
-    projectName: "Shop & Go",
-    slug: "shopandgo",
-    projectImg: {
-      front: "../ecommerce-nextjs-img/ecommerce-nextjs-front.webp",
-      back: "../ecommerce-nextjs-img/ecommerce-nextjs-back.webp",
-    },
+    projectName: "Gấp Trang Bookshop",
+    slug: "gap-trang",
+    projectShots: [
+      {
+        src: "../gap-trang-img/storefront.webp",
+        caption: "Storefront with category tiles and a banner that the owner can edit",
+      },
+      {
+        src: "../gap-trang-img/search.webp",
+        caption: "Search finds “Thói Quen” when the shopper types “thoi quen” without accents",
+      },
+      {
+        src: "../gap-trang-img/cart.webp",
+        caption: "Cart drawer that opens on any page",
+      },
+      {
+        src: "../gap-trang-img/checkout.webp",
+        caption: "Checkout with a coupon field, a delivery address and a Stripe card form",
+      },
+      {
+        src: "../gap-trang-img/admin-orders.webp",
+        caption: "Admin: filter the orders by status, start a delivery or cancel an order",
+      },
+      {
+        src: "../gap-trang-img/admin-stock.webp",
+        caption: "Admin: edit the stock of each product variant in the list",
+      },
+    ],
     projectDescr:
-      "E-commerce website built with Next.js and integrated with Stripe.",
+      "Online book and stationery shop for Vietnamese customers, built with Next.js and Stripe.",
     keyFeatures: [
       "The server prices every order from the database and rejects checkout if the total rose above what the shopper saw.",
       "Checkout holds stock for 30 minutes in one transaction, and stock never drops below zero.",
@@ -183,10 +212,32 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Issue Tracker",
     slug: "issue-tracker",
-    projectImg: {
-      front: "../issue-tracker-img/issue-tracker-img-front.webp",
-      back: "../issue-tracker-img/issue-tracker-img-back.webp",
-    },
+    projectShots: [
+      {
+        src: "../issue-tracker-img/board.webp",
+        caption: "Kanban board with drag and drop",
+      },
+      {
+        src: "../issue-tracker-img/list.webp",
+        caption: "Issue list with search, filters and bulk actions",
+      },
+      {
+        src: "../issue-tracker-img/activity.webp",
+        caption: "Issue activity with replies, reactions and a history of every change",
+      },
+      {
+        src: "../issue-tracker-img/members.webp",
+        caption: "Group members with roles, and invitations by email",
+      },
+      {
+        src: "../issue-tracker-img/badges.webp",
+        caption: "50 achievement badges with progress",
+      },
+      {
+        src: "../issue-tracker-img/cli.webp",
+        caption: "Setup page of the terminal CLI, which is also an MCP server for AI agents",
+      },
+    ],
     projectDescr: "Manage and track project issues.",
     keyFeatures: [
       "Kanban board with drag and drop that moves the card before the server replies.",
@@ -209,12 +260,66 @@ export const projectList: ProjectData[] = [
     ],
   },
   {
+    projectName: "Code Flows",
+    slug: "code-flows",
+    projectShots: [
+      {
+        src: "../code-flows-img/code-flows-front.webp",
+        caption: "Step 1 of a checkout feature: the diagram, the tinted function and the marked calls",
+      },
+      {
+        src: "../code-flows-img/code-flows-back.webp",
+        caption: "Part 2 of the same feature: the job that sends the receipt",
+      },
+    ],
+    projectDescr:
+      "VS Code extension that walks you through a feature, function by function.",
+    keyFeatures: [
+      "Draws a feature as a diagram in the sidebar, from a JSON file that an AI agent writes.",
+      "Tints every function of the feature in the editor and marks the call that leads to the next step.",
+      "Splits a long feature into parts, with a button at the end of each part that opens the next one.",
+      "Saves a hash of each function on first open, and warns when the code changes later.",
+      "Keeps its files outside the repository, so it never adds anything to a project.",
+      "Unit tests with Vitest, plus integration tests that run in a real VS Code window.",
+    ],
+    projectLink: {
+      gitHub: "https://github.com/duynhannguyen/code-flows",
+    },
+    projectTag: [TECH_NAMES.typescript, TECH_NAMES.css],
+  },
+  {
+    projectName: "Quick Notes",
+    slug: "quick-notes",
+    projectShots: [
+      {
+        src: "../quick-notes-img/quick-notes-front.webp",
+        caption: "Notes pane above the prompt, with priority, tags and due dates",
+      },
+      {
+        src: "../quick-notes-img/quick-notes-back.webp",
+        caption: "Notes pane beside the chat, with the actions of one note open",
+      },
+    ],
+    projectDescr:
+      "Claude Code plugin with a to-do list that both you and Claude can edit.",
+    keyFeatures: [
+      "Adds a note from the prompt with /note, without calling the AI model.",
+      "Reads priority, tags and due dates from the text, such as “! Fix login #bug @fri”.",
+      "Gives Claude four tools to add, list, change and delete notes, and each one goes through the permission check.",
+      "One list for every session and project, with a trash that keeps deleted notes for 30 days.",
+    ],
+    projectLink: {
+      gitHub: "https://github.com/duynhannguyen/quick-notes",
+    },
+    projectTag: [TECH_NAMES.typescript],
+  },
+  {
     projectName: "Weather App",
     slug: "weather-app",
-    projectImg: {
-      front: "../weather-app-img/weather-app-front.webp",
-      back: "../weather-app-img/weather-app-back.webp",
-    },
+    projectShots: [
+      { src: "../weather-app-img/weather-app-front.webp" },
+      { src: "../weather-app-img/weather-app-back.webp" },
+    ],
     projectDescr:
       "Search and monitor weather, UV index, and air pollution across cities worldwide.",
     projectLink: {
@@ -231,10 +336,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Simple Calendar",
     slug: "simple-calendar",
-    projectImg: {
-      front: "../calendar-app-img/calendar-app-front.webp",
-      back: "../calendar-app-img/calendar-app-back.webp",
-    },
+    projectShots: [
+      { src: "../calendar-app-img/calendar-app-front.webp" },
+      { src: "../calendar-app-img/calendar-app-back.webp" },
+    ],
     projectDescr:
       "A simple calendar that allows adding events.",
     projectLink: {
@@ -246,10 +351,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Password Generator",
     slug: "password-generator",
-    projectImg: {
-      front: "../password-generator-img/password-generator-front.webp",
-      back: "../password-generator-img/password-generator-back.webp",
-    },
+    projectShots: [
+      { src: "../password-generator-img/password-generator-front.webp" },
+      { src: "../password-generator-img/password-generator-back.webp" },
+    ],
     projectDescr:
       "Generate a password based on specific options.",
     projectLink: {
@@ -261,10 +366,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Photo Community Template",
     slug: "photo-community-template",
-    projectImg: {
-      front: "../photo-community-img/photo-commu-front.webp",
-      back: "../photo-community-img/photo-commu-back.webp",
-    },
+    projectShots: [
+      { src: "../photo-community-img/photo-commu-front.webp" },
+      { src: "../photo-community-img/photo-commu-back.webp" },
+    ],
     projectDescr: "A landing page for a photo community.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/photo-community-template",
@@ -275,10 +380,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Social Editor Template",
     slug: "social-editor-template",
-    projectImg: {
-      front: "../social-editor-img/social-editor-front-img.webp",
-      back: "../social-editor-img/social-editor-back-img.webp",
-    },
+    projectShots: [
+      { src: "../social-editor-img/social-editor-front-img.webp" },
+      { src: "../social-editor-img/social-editor-back-img.webp" },
+    ],
     projectDescr: "A template of an image editor.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/social-editor-template",
@@ -289,10 +394,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Test Bank",
     slug: "test-bank",
-    projectImg: {
-      front: "../test-bank-img/test_bank_img_front.webp",
-      back: "../test-bank-img/test_bank_img_back.webp",
-    },
+    projectShots: [
+      { src: "../test-bank-img/test_bank_img_front.webp" },
+      { src: "../test-bank-img/test_bank_img_back.webp" },
+    ],
     projectDescr:
       "Website for creating exams, organizing exams, and more.",
     projectLink: {
@@ -312,10 +417,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Todo List",
     slug: "todo-list",
-    projectImg: {
-      front: "../todo-list-img/todo-list-front.webp",
-      back: "../todo-list-img/todo-list-back.webp",
-    },
+    projectShots: [
+      { src: "../todo-list-img/todo-list-front.webp" },
+      { src: "../todo-list-img/todo-list-back.webp" },
+    ],
     projectDescr: "A simple to-do list.",
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/todo-list",
@@ -326,10 +431,10 @@ export const projectList: ProjectData[] = [
   {
     projectName: "Beat Maker",
     slug: "beat-maker",
-    projectImg: {
-      front: "../beat-maker-img/beat-maker-front.webp",
-      back: "../beat-maker-img/beat-maker-back.webp",
-    },
+    projectShots: [
+      { src: "../beat-maker-img/beat-maker-front.webp" },
+      { src: "../beat-maker-img/beat-maker-back.webp" },
+    ],
     projectDescr:
       "Make beats from given sounds.",
     projectLink: {

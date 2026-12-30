@@ -35,19 +35,21 @@ describe("portfolio constants & consolidated IA", () => {
     expect(WORKSPACE_FILES.contact.language).toBe("TS");
   });
 
-  it("removes empty Explorer folders and placeholder tabs while keeping all 10 projects", () => {
+  it("removes empty Explorer folders and placeholder tabs while keeping all 12 projects", () => {
     expect(fileList.every((folder) => folder.children.length > 0)).toBe(true);
     const titles = fileList.flatMap((f) => f.children.map((c) => c.title));
     expect(titles).toEqual(["about-me.md", "work-experience.tsx"]);
-    expect(projectList).toHaveLength(10);
+    expect(projectList).toHaveLength(12);
     const names = techList.map((t) => t.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
 
   it("gives every project one display title, with a stable slug behind its file name and identifier", () => {
     expect(projectList.map((p) => p.projectName)).toEqual([
-      "Shop & Go",
+      "Gấp Trang Bookshop",
       "Issue Tracker",
+      "Code Flows",
+      "Quick Notes",
       "Weather App",
       "Simple Calendar",
       "Password Generator",
@@ -59,8 +61,10 @@ describe("portfolio constants & consolidated IA", () => {
     ]);
     // The slugs are what visitors see as file names and snippet identifiers; they must not drift with titles.
     expect(projectList.map((p) => toFileName(p.slug))).toEqual([
-      "shopandgo.tsx",
+      "gap-trang.tsx",
       "issue-tracker.tsx",
+      "code-flows.tsx",
+      "quick-notes.tsx",
       "weather-app.tsx",
       "simple-calendar.tsx",
       "password-generator.tsx",
@@ -71,8 +75,10 @@ describe("portfolio constants & consolidated IA", () => {
       "beat-maker.tsx",
     ]);
     expect(projectList.map((p) => toIdentifier(p.slug))).toEqual([
-      "shopandgo",
+      "gapTrang",
       "issueTracker",
+      "codeFlows",
+      "quickNotes",
       "weatherApp",
       "simpleCalendar",
       "passwordGenerator",

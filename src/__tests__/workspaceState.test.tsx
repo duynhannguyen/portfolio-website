@@ -87,16 +87,16 @@ describe("visible project counts", () => {
     render(<MainSection onVisibleProjectsChange={onVisibleProjectsChange} />);
 
     await user.click(screen.getByRole("button", { name: /^projects$/i }));
-    expect(onVisibleProjectsChange).toHaveBeenLastCalledWith({ shown: 10, total: 10 });
+    expect(onVisibleProjectsChange).toHaveBeenLastCalledWith({ shown: 12, total: 12 });
 
     await user.click(screen.getByLabelText("MongoDB"));
     const { shown, total } = onVisibleProjectsChange.mock.lastCall![0];
-    expect(total).toBe(10);
+    expect(total).toBe(12);
     expect(shown).toBeGreaterThan(0);
-    expect(shown).toBeLessThan(10);
+    expect(shown).toBeLessThan(12);
 
     await user.click(screen.getByLabelText("MongoDB"));
-    expect(onVisibleProjectsChange).toHaveBeenLastCalledWith({ shown: 10, total: 10 });
+    expect(onVisibleProjectsChange).toHaveBeenLastCalledWith({ shown: 12, total: 12 });
   });
 });
 
@@ -109,17 +109,17 @@ describe("status bar project count in App", () => {
     expect(footer().queryByText(/ projects$/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^projects$/i }));
-    expect(footer().getByText("10 / 10 projects")).toBeInTheDocument();
+    expect(footer().getByText("12 / 12 projects")).toBeInTheDocument();
 
     await user.click(screen.getByLabelText("MongoDB"));
-    const label = footer().getByText(/^\d+ \/ 10 projects$/);
-    expect(label).not.toHaveTextContent("10 / 10");
+    const label = footer().getByText(/^\d+ \/ 12 projects$/);
+    expect(label).not.toHaveTextContent("12 / 12");
 
     await user.click(screen.getByRole("button", { name: /contact/i }));
     expect(footer().queryByText(/ projects$/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: "projects.tsx" }));
-    expect(footer().getByText(/^\d+ \/ 10 projects$/)).toBeInTheDocument();
+    expect(footer().getByText(/^\d+ \/ 12 projects$/)).toBeInTheDocument();
   });
 });
 

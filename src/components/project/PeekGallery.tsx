@@ -6,9 +6,6 @@ import ImageLightbox from "./ImageLightbox";
 import { liveHost, toFileName, type ProjectItem } from "./projectDisplay";
 import "./PeekGallery.css";
 
-type Shot = "front" | "back";
-const SHOTS: readonly Shot[] = ["front", "back"];
-
 type PeekGalleryProps = {
   project: ProjectItem;
   /** True while the companion is at the Live Demo button, in the summary above. */
@@ -17,11 +14,12 @@ type PeekGalleryProps = {
 
 /** A small copy of the wide layout's preview: one screenshot, thumbnails, tap to enlarge. */
 const PeekGallery = ({ project, companionAway }: PeekGalleryProps) => {
-  const [shot, setShot] = useState<Shot>("front");
+  const [shot, setShot] = useState(0);
   const [enlarged, setEnlarged] = useState(false);
 
   const title = project.projectName;
   const host = project.projectLink.live ? liveHost(project.projectLink.live) : null;
+  const { src, caption } = project.projectShots[shot];
   const alt = PROJECTS_COPY.screenshotAlt(title);
 
   return (
@@ -43,29 +41,31 @@ const PeekGallery = ({ project, companionAway }: PeekGalleryProps) => {
             aria-label={PROJECTS_COPY.enlargeLabel(title)}
             onClick={() => setEnlarged(true)}
           >
-            <FadeImage src={project.projectImg[shot]} alt={alt} />
+            <FadeImage src={src} alt={alt} />
           </button>
         </div>
       </div>
 
+      {caption && <p className="peek-gallery__caption">{caption}</p>}
+
       <div className="peek-gallery__thumbs">
-        {SHOTS.map((key, index) => (
+        {project.projectShots.map((item, index) => (
           <button
-            key={key}
+            key={item.src}
             type="button"
             className="peek-gallery__thumb"
-            aria-pressed={shot === key}
-            aria-label={PROJECTS_COPY.thumbnailAriaLabel(title, index + 1)}
-            onClick={() => setShot(key)}
+            aria-pressed={shot === index}
+            aria-label={PROJECTS_COPY.thumbnailAriaLabel(title, index + 1, item.caption)}
+            onClick={() => setShot(index)}
           >
-            <FadeImage src={project.projectImg[key]} alt="" loading="lazy" />
+            <FadeImage src={item.src} alt="" loading="lazy" />
           </button>
         ))}
       </div>
 
       {enlarged && (
         <ImageLightbox
-          src={project.projectImg[shot]}
+          src={src}
           alt={alt}
           onClose={() => setEnlarged(false)}
         />
