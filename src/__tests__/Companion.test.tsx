@@ -134,16 +134,16 @@ describe("companion and welcome tide", () => {
   it("ducks for a new project, glances at a new screenshot, then goes back to idling", () => {
     vi.useFakeTimers();
     try {
-      const view = (name: string, shot: string) => (
+      const view = (name: string, shot: number) => (
         <ProjectCompanion projectName={name} shot={shot} away={false} />
       );
-      const { container, rerender } = render(view("A", "front"));
+      const { container, rerender } = render(view("A", 0));
       const mood = () => container.querySelector(".companion")?.getAttribute("data-mood");
       expect(mood()).toBe("idle");
 
-      rerender(view("A", "back"));
+      rerender(view("A", 1));
       expect(mood()).toBe("glance");
-      rerender(view("B", "front"));
+      rerender(view("B", 0));
       expect(mood()).toBe("duck");
       act(() => void vi.advanceTimersByTime(1300));
       expect(mood()).toBe("idle");

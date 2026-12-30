@@ -127,12 +127,12 @@ describe("ProjectsSplit preview swap", () => {
 
     swaps(container).forEach((node) => expect(node).toHaveAttribute("data-swapped", "true"));
     const [under, top] = screenImages(container);
-    expect(under).toHaveAttribute("src", projectList[0].projectImg.front);
-    expect(top).toHaveAttribute("src", weather.projectImg.front);
+    expect(under).toHaveAttribute("src", projectList[0].projectShots[0].src);
+    expect(top).toHaveAttribute("src", weather.projectShots[0].src);
     expect(screen.getByRole("heading", { level: 2, name: weather.projectName })).toBeInTheDocument();
   });
 
-  it("crossfades between the front and back screenshot, with a single labelled image", async () => {
+  it("crossfades between two screenshots, with a single labelled image", async () => {
     stubComplete(true);
     const user = userEvent.setup();
     const { container } = render(<Harness />);
@@ -140,8 +140,8 @@ describe("ProjectsSplit preview swap", () => {
     await user.click(screen.getAllByRole("button", { pressed: false })[0]);
 
     const [under, top] = screenImages(container);
-    expect(under).toHaveAttribute("src", projectList[0].projectImg.front);
-    expect(top).toHaveAttribute("src", projectList[0].projectImg.back);
+    expect(under).toHaveAttribute("src", projectList[0].projectShots[0].src);
+    expect(top).toHaveAttribute("src", projectList[0].projectShots[1].src);
     expect(
       screen.getAllByRole("img", { name: new RegExp(projectList[0].projectName) })
     ).toHaveLength(1);

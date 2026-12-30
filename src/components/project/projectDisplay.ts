@@ -4,8 +4,8 @@ export type ProjectItem = (typeof projectList)[number];
 
 /**
  * A project's title (`projectName`) is free text for people. Its `slug` is the
- * stable id behind the file name and the code identifier shown in the UI, so
- * renaming a title never renames `shopandgo.tsx`.
+ * separate id behind the file name and the code identifier shown in the UI, so
+ * a title can have spaces and accents: "Gấp Trang Bookshop" is `gap-trang.tsx`.
  */
 export const toFileName = (slug: string): string => `${slug}.tsx`;
 

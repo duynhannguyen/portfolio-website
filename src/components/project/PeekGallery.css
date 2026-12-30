@@ -79,8 +79,16 @@
   cursor: zoom-in;
 }
 
+.peek-gallery__caption {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .peek-gallery__thumbs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 

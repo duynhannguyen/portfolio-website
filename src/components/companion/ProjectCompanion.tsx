@@ -10,7 +10,7 @@ type Reaction = { mood: keyof typeof REACTION_MS; id: number };
 type ProjectCompanionProps = {
   projectName: string;
   /** Which screenshot is shown; a change makes the companion look down at it. */
-  shot: string;
+  shot: number;
   /** True while the companion stands at the Live Demo button instead (see ProjectSummary). */
   away: boolean;
   /** Comes out of its shell when it first appears, for a panel that has just opened. */

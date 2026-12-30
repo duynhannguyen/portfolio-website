@@ -12,7 +12,7 @@ web
 
 ## Product Purpose
 
-Personal developer portfolio for **Nguyen Duy Nhan** (`nguyen-duy-nhan`), presenting 10 shipped web projects, his career transition story and education, technical stack filtering, and a live-preview contact workflow inside a calm, single-viewport IDE workspace. Success means an evaluator immediately understands his Frontend Developer positioning (1+ year experience), explores real live/GitHub projects without friction, and reaches out or opens his CV in one click.
+Personal developer portfolio for **Nguyen Duy Nhan** (`nguyen-duy-nhan`), presenting 12 projects (10 web apps and 2 developer tools), his career transition story and education, technical stack filtering, and a live-preview contact workflow inside a calm, single-viewport IDE workspace. Success means an evaluator immediately understands his Frontend Developer positioning (1+ year experience), explores real live/GitHub projects without friction, and reaches out or opens his CV in one click.
 
 ## Positioning
 
@@ -21,14 +21,14 @@ Frames a Frontend Developer's body of work inside an authentic, interactive sing
 ## Operating Context
 
 - **Runtime & Stack:** React 18, TypeScript, Vite, plain CSS + custom properties, a custom ARIA tree for the Explorer, `react-hook-form`, and Axios mail API integration, deployed on Vercel.
-- **Evaluation Scene:** Reviewers arrive cold at the root URL (`WelcomePage`). They expect immediate role clarity, one-click navigation to flagship projects (`Shop & Go`, `Issue Tracker`, `Test Bank`), responsive mobile/tablet fallback when opening links on phones, and zero broken or placeholder tabs.
+- **Evaluation Scene:** Reviewers arrive cold at the root URL (`WelcomePage`). They expect immediate role clarity, one-click navigation to flagship projects (`Gấp Trang Bookshop`, `Issue Tracker`, `Test Bank`), responsive mobile/tablet fallback when opening links on phones, and zero broken or placeholder tabs.
 
 ## Capabilities and Constraints
 
 - **Preserved IDE Architecture:** Single-viewport (`100dvh` on desktop, fluid drawer/stack on mobile) IDE workspace comprising Titlebar (`Header`), Activity Bar (`NavigateSection`), collapsible contextual Sidebar (`FolderStructure`, `ProjectFillter`, `ContactSection`), Multi-tab Editor (`TabBar` + `ContentSection`), and IDE Status Bar (`Footer`).
 - **Consolidated Navigation (Zero Placeholders):** Education background (Ho Chi Minh City University of Technology — HUTECH, Garment Technology 2017–2021, GPA 3.02, and 1.5 years as a Pattern Designer prior to software engineering) is consolidated into `about-me.md` (`AboutMe`). Empty folders (`Interests`, top-level empty `Education`) and `"I will update soon"` placeholder tabs (`My resume`, `Education`) are removed.
 - **CV Handoff Slot:** Exposes a `CV.pdf` action linking to `/cv.pdf` so the owner can drop `public/cv.pdf` into place later without code changes.
-- **Project & Contact Preservation:** Retains all 10 existing projects with front/back hover previews, stack tag filtering, GitHub + Live Demo links, and the split contact form with real-time JavaScript code preview and honest submission/error states.
+- **Project & Contact Preservation:** Retains all 12 projects with two or more screenshots each (six with captions for `Gấp Trang Bookshop` and `Issue Tracker`), stack tag filtering, GitHub links and, for the web apps, Live Demo links, and the split contact form with real-time JavaScript code preview and honest submission/error states.
 
 ## Brand Commitments
 
@@ -39,7 +39,7 @@ Frames a Frontend Developer's body of work inside an authentic, interactive sing
 
 ## Evidence on Hand
 
-- **Projects (`src/constants/constants.tsx` & `public/*-img/`):** 10 real projects (`Shop & Go`, `Issue Tracker`, `Weather App`, `Simple Calendar`, `Password Generator`, `Photo Community Template`, `Social Editor Template`, `Test Bank`, `Todo List`, `Beat Maker`) with front/back screenshots, stack tags, GitHub repositories, and live URLs.
+- **Projects (`src/constants/constants.tsx` & `public/*-img/`):** 12 real projects (`Gấp Trang Bookshop`, `Issue Tracker`, `Code Flows`, `Quick Notes`, `Weather App`, `Simple Calendar`, `Password Generator`, `Photo Community Template`, `Social Editor Template`, `Test Bank`, `Todo List`, `Beat Maker`) with screenshots, stack tags, GitHub repositories, and live URLs (`Code Flows` and `Quick Notes` are developer tools and have none).
 - **Biography (`src/components/aboutMe/AboutMe.tsx`):** Verified HUTECH academic record (2017–2021, GPA 3.02), 1.5 years Pattern Designer experience, career-switch origin story, and current 1+ year Frontend Developer positioning.
 - **Deliberate Absences (Do Not Fabricate):** `public/cv.pdf` binary file (owner will supply later), specific employer names/dates for the 1+ year frontend work history (not provided; must not be invented), client testimonials, or commercial KPI claims.
 

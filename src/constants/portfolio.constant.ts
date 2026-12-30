@@ -194,7 +194,8 @@ export const PROJECTS_COPY = {
   breadcrumbRoot: "projects",
   enlargeLabel: (title: string) => `View ${title} screenshot full size`,
   closeImageLabel: "Close full size image",
-  thumbnailAriaLabel: (title: string, view: number) => `${title}, view ${view}`,
+  thumbnailAriaLabel: (title: string, view: number, caption?: string) =>
+    `${title}, view ${view}${caption ? `: ${caption}` : ""}`,
   peekRegionLabel: (title: string) => title,
   moreTagsLabel: (count: number) => `+${count}`,
   snippet: {
