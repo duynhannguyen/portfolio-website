@@ -159,6 +159,20 @@ describe("Projects wide layout (split pane)", () => {
     expect(screen.queryByText(/live:/)).not.toBeInTheDocument();
   });
 
+  it("links to the Marketplace only for a project that is a published extension", async () => {
+    const user = userEvent.setup();
+    await openProjects(user, WIDE);
+    expect(screen.queryByRole("link", { name: /marketplace/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "code-flows.tsx" }));
+    expect(
+      screen.getByRole("link", { name: PROJECTS_COPY.marketplaceAriaLabel("Code Flows") }),
+    ).toHaveAttribute(
+      "href",
+      "https://marketplace.visualstudio.com/items?itemName=duynhannguyen.code-flows",
+    );
+  });
+
   it("switches the large screenshot and its caption with the thumbnail buttons", async () => {
     const user = userEvent.setup();
     await openProjects(user, WIDE);

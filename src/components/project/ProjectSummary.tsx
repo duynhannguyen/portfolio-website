@@ -47,6 +47,18 @@ const ProjectSummary = ({ project, headingLevel, onLiveInterest }: ProjectSummar
             <FiArrowUpRight aria-hidden="true" />
           </a>
         )}
+        {project.projectLink.marketplace && (
+          <a
+            className="project-summary__btn project-summary__btn--live"
+            href={project.projectLink.marketplace}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={PROJECTS_COPY.marketplaceAriaLabel(title)}
+          >
+            {PROJECTS_COPY.marketplaceLabel}
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
         <a
           className="project-summary__btn project-summary__btn--source"
           href={project.projectLink.gitHub}
