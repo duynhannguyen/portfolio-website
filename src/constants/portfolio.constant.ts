@@ -175,6 +175,7 @@ export const IDE_CHROME_COPY = {
 
 export const PROJECTS_COPY = {
   liveDemoLabel: "Live Demo",
+  marketplaceLabel: "VS Code Marketplace",
   featuresTitle: "Key features",
   featuresAriaLabel: (title: string) => `${title} key features`,
   sourceLabel: "Source",
@@ -186,6 +187,7 @@ export const PROJECTS_COPY = {
   clearFiltersLabel: "Clear filters",
   selectedTagsAriaLabel: "Selected tags",
   liveAriaLabel: (title: string) => `Live Demo: ${title}`,
+  marketplaceAriaLabel: (title: string) => `VS Code Marketplace: ${title}`,
   sourceAriaLabel: (title: string) => `Source code: ${title}`,
   screenshotAlt: (title: string) => `${title} screenshot`,
   tagsAriaLabel: (title: string) => `${title} tech stack`,

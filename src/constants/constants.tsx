@@ -152,7 +152,12 @@ export type ProjectData = {
   readonly projectDescr: string;
   /** Short statements of what the app does; only flagship projects have them. */
   readonly keyFeatures?: readonly string[];
-  readonly projectLink: { readonly gitHub: string; readonly live?: string };
+  readonly projectLink: {
+    readonly gitHub: string;
+    readonly live?: string;
+    /** Page of a VS Code extension on the Marketplace. */
+    readonly marketplace?: string;
+  };
   /** Spelled with TECH_NAMES, which the Projects filter matches against exactly. */
   readonly projectTag: readonly string[];
 };
@@ -284,6 +289,8 @@ export const projectList: ProjectData[] = [
     ],
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/code-flows",
+      marketplace:
+        "https://marketplace.visualstudio.com/items?itemName=duynhannguyen.code-flows",
     },
     projectTag: [TECH_NAMES.typescript, TECH_NAMES.css],
   },
