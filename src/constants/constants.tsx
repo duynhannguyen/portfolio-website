@@ -201,6 +201,8 @@ export const projectList: ProjectData[] = [
       "Vietnamese search ignores accents and tolerates typos, using Postgres alone.",
       "A role-protected admin area, where a stock edit never overwrites a newer count.",
       "Sign-in with email, Google or GitHub, with optional two-factor codes for password logins.",
+      "A walkable 3D town built with React Three Fiber, tuned on integrated graphics from 33–39 to 55–65 frames per second.",
+      "The town loads a product picture as the character walks up, and a loaded picture shows about 20 ms after the click.",
     ],
     projectLink: {
       gitHub: "https://github.com/duynhannguyen/Ecommerce-NextJS",
